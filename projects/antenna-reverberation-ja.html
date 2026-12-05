@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>残響室でのアンテナ放射効率 — Vincent Poitier</title>
+<meta name="description" content="残響室でネットワークアナライザにより記録したSパラメータから、小型パッチアンテナの放射効率を測定。">
+<meta property="og:title" content="残響室でのアンテナ放射効率 — Vincent Poitier">
+<meta property="og:description" content="残響室でネットワークアナライザにより記録したSパラメータから、小型パッチアンテナの放射効率を測定。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/card-antenna.jpg">
+<link rel="alternate" hreflang="en" href="antenna-reverberation.html">
+<link rel="alternate" hreflang="fr" href="antenna-reverberation-fr.html">
+<link rel="alternate" hreflang="es" href="antenna-reverberation-es.html">
+<link rel="alternate" hreflang="ar" href="antenna-reverberation-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#projects">プロジェクト一覧</a>
+      <span class="lang"><a href="antenna-reverberation.html" hreflang="en" lang="en">EN</a><a href="antenna-reverberation-fr.html" hreflang="fr" lang="fr">FR</a><a href="antenna-reverberation-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="antenna-reverberation-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#projects">← プロジェクト一覧へ戻る</a></p>
+<p class="kicker">学士卒業プロジェクト · ESYCOM研究所（ギュスターヴ・エッフェル大学） · 2020〜2021年 · 指導 F. サラザン · J. アルファロと共同</p>
+<h1>残響室でのアンテナ放射効率</h1>
+<p class="chips"><span class="chip">RF計測</span><span class="chip">自動データ収集</span><span class="chip">MATLAB</span></p>
+<figure class="pcover"><img src="../images/projects/card-antenna.jpg" alt="残響室でのアンテナ放射効率"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>残響室は回転するかくはん器を備えた金属製の部屋で、内部の電磁界が統計的に一様になるため、高価な電波暗室なしでアンテナを評価できます。小型パッチアンテナ（被試験アンテナ）の<b>放射効率</b>を、対数周期型の基準アンテナと比較して1.2〜3.2 GHzで測定しました。</p>
+<p>測定系は完全に自動化しました。4ポートの<b>ベクトルネットワークアナライザ</b>が、アンテナ24位置 × かくはん器72位置のそれぞれで10,001周波数を掃引し（約8時間の取得）、Sパラメータの3次元行列をMATLABで処理しました。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>ネットワークアナライザの校正（オープン／ショート／整合負荷）、直接結合を避けるアンテナ配置、機械的かくはんと音源かくはん、そしてデータの確認を行いました。ランダムなかくはん器位置での結果を描き、かくはん方法を基準に対する<b>平均二乗誤差</b>で比較し、最後に電波暗室での測定と比較しました。人の介入を3段階に抑えたことが、この方法の精度を支えています。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>24 × 72 × 10,001回のSパラメータ測定を自動取得</li><li>集合平均：MSE ≈ 2×10⁻⁴（機械的かくはんのみでは0.67）</li><li>効率は1.8 GHzまで周波数とともに上昇し、その後ほぼ一定。電波暗室の結果と整合</li></ul><div class="cta col"><a class="btn" href="../docs/antenna_reverberation_chamber.pdf">プロジェクト報告書（英語、PDF）</a></div></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>残響室のQ値は受信電力と放射電力を結びつけます：</p>$$Q=\frac{\omega U}{P_d},\qquad \langle P_{\text{rec}}\rangle=\frac{Q\,\lambda^{3}}{16\pi^{2}V}\,P_{\text{rad}}$$<p>\(Q\) は残響室に固有なので、両アンテナが見るQ値から、既知の \(\eta_2\) を用いて未知の効率 \(\eta_1\) が求まります：</p>$$\eta_1=\eta_2\sqrt{\frac{\langle|S_{11}-\langle S_{11}\rangle|^2\rangle}{\langle|S_{22}-\langle S_{22}\rangle|^2\rangle}}\;\frac{1-|\langle S_{22}\rangle|^2}{1-|\langle S_{11}\rangle|^2}$$<p>かくはん方法は \(\mathrm{MSE}=\frac{1}{N}\sum_k|S_{11}(f_k)-\hat S_{11}(f_k)|^2\) で比較し、Q値は表皮深さ \(\delta=\sqrt{2/(\omega\mu\sigma)}\) に従います。</p></div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/antenna-chamber-photos.jpg"><img src="../images/projects/antenna-chamber-photos.jpg" alt="ESYCOMの残響室と機械的かくはん器。" loading="lazy"></a><figcaption>ESYCOMの残響室と機械的かくはん器。</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-vna.jpg"><img src="../images/projects/antenna-vna.jpg" alt="自動周波数掃引に使用したベクトルネットワークアナライザ。" loading="lazy"></a><figcaption>自動周波数掃引に使用したベクトルネットワークアナライザ。</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-s11-raw.jpg"><img src="../images/projects/antenna-s11-raw.jpg" alt="ランダムなかくはん器位置で測定した反射係数 S11(f)。" loading="lazy"></a><figcaption>ランダムなかくはん器位置で測定した反射係数 S11(f)。</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-s11-stirring.jpg"><img src="../images/projects/antenna-s11-stirring.jpg" alt="電波暗室の基準に対するかくはん方法の効果。" loading="lazy"></a><figcaption>電波暗室の基準に対するかくはん方法の効果。</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-q.jpg"><img src="../images/projects/antenna-q.jpg" alt="残響室のQ値の測定結果：予想どおり周波数とともに増加。" loading="lazy"></a><figcaption>残響室のQ値の測定結果：予想どおり周波数とともに増加。</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-efficiency.jpg"><img src="../images/projects/antenna-efficiency.jpg" alt="結果：パッチアンテナの放射効率、1.2〜3.2 GHz。" loading="lazy"></a><figcaption>結果：パッチアンテナの放射効率、1.2〜3.2 GHz。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="gas-marbles-ja.html">← ガスマーブル用の計測実験装置</a><a class="next" href="lidar-afm-ja.html">飛行時間型LIDARと手作りAFM →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

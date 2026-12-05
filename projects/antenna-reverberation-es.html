@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eficiencia de antenas en cámara reverberante — Vincent Poitier</title>
+<meta name="description" content="Medida de la eficiencia de radiación de una antena de parche miniatura a partir de parámetros S registrados con un analizador de redes en cámara reverberante.">
+<meta property="og:title" content="Eficiencia de antenas en cámara reverberante — Vincent Poitier">
+<meta property="og:description" content="Medida de la eficiencia de radiación de una antena de parche miniatura a partir de parámetros S registrados con un analizador de redes en cámara reverberante.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/card-antenna.jpg">
+<link rel="alternate" hreflang="en" href="antenna-reverberation.html">
+<link rel="alternate" hreflang="fr" href="antenna-reverberation-fr.html">
+<link rel="alternate" hreflang="ja" href="antenna-reverberation-ja.html">
+<link rel="alternate" hreflang="ar" href="antenna-reverberation-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#projects">Todos los proyectos</a>
+      <span class="lang"><a href="antenna-reverberation.html" hreflang="en" lang="en">EN</a><a href="antenna-reverberation-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="antenna-reverberation-ja.html" hreflang="ja" lang="ja">日本語</a><a href="antenna-reverberation-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#projects">← Volver a los proyectos</a></p>
+<p class="kicker">Proyecto de fin de grado · Laboratorio ESYCOM, Université Gustave Eiffel · 2020–2021 · tutor F. Sarrazin · con J. Alfaro</p>
+<h1>Eficiencia de antenas en cámara reverberante</h1>
+<p class="chips"><span class="chip">Medidas RF</span><span class="chip">Adquisición automatizada</span><span class="chip">MATLAB</span></p>
+<figure class="pcover"><img src="../images/projects/card-antenna.jpg" alt="Eficiencia de antenas en cámara reverberante"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>Una cámara reverberante es una sala metálica con un agitador giratorio: el campo en su interior se vuelve estadísticamente uniforme, lo que permite caracterizar una antena sin una costosa cámara anecoica. Medimos la <b>eficiencia de radiación</b> de una antena de parche miniatura (antena bajo prueba) frente a una antena log-periódica de referencia, de 1,2 a 3,2 GHz.</p>
+<p>La cadena de medida estaba totalmente automatizada: un <b>analizador vectorial de redes</b> de 4 puertos barría 10 001 frecuencias para cada una de las 24 posiciones de antena × 72 posiciones del agitador (unas 8 horas de adquisición), generando matrices 3D de parámetros S procesadas en MATLAB.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Calibración del analizador (circuito abierto / cortocircuito / carga adaptada), colocación de las antenas para evitar el acoplamiento directo, agitación mecánica y de fuente, y después controles de los datos: trazado de configuraciones aleatorias del agitador, comparación de los métodos de agitación por su <b>error cuadrático medio</b> frente a una referencia y, por último, comparación con una medida en cámara anecoica. La intervención humana se redujo a tres pasos, lo que da precisión al método.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>24 × 72 × 10 001 medidas de parámetros S adquiridas automáticamente</li><li>Promedio de conjunto: MSE ≈ 2×10⁻⁴ frente a 0,67 con solo agitación mecánica</li><li>La eficiencia crece con la frecuencia hasta 1,8 GHz y luego se mantiene casi constante; coherente con la cámara anecoica</li></ul><div class="cta col"><a class="btn" href="../docs/antenna_reverberation_chamber.pdf">Informe del proyecto (inglés, PDF)</a></div></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>El factor de calidad de la cámara relaciona la potencia recibida con la radiada:</p>$$Q=\frac{\omega U}{P_d},\qquad \langle P_{\text{rec}}\rangle=\frac{Q\,\lambda^{3}}{16\pi^{2}V}\,P_{\text{rad}}$$<p>Como \(Q\) es intrínseco a la cámara, los factores de calidad vistos por ambas antenas dan la eficiencia desconocida \(\eta_1\) a partir de la conocida \(\eta_2\):</p>$$\eta_1=\eta_2\sqrt{\frac{\langle|S_{11}-\langle S_{11}\rangle|^2\rangle}{\langle|S_{22}-\langle S_{22}\rangle|^2\rangle}}\;\frac{1-|\langle S_{22}\rangle|^2}{1-|\langle S_{11}\rangle|^2}$$<p>Los métodos de agitación se comparan con \(\mathrm{MSE}=\frac{1}{N}\sum_k|S_{11}(f_k)-\hat S_{11}(f_k)|^2\), y el factor de calidad sigue la profundidad de penetración \(\delta=\sqrt{2/(\omega\mu\sigma)}\).</p></div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/antenna-chamber-photos.jpg"><img src="../images/projects/antenna-chamber-photos.jpg" alt="Cámara reverberante del ESYCOM y su agitador mecánico." loading="lazy"></a><figcaption>Cámara reverberante del ESYCOM y su agitador mecánico.</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-vna.jpg"><img src="../images/projects/antenna-vna.jpg" alt="Analizador vectorial de redes usado para los barridos automatizados." loading="lazy"></a><figcaption>Analizador vectorial de redes usado para los barridos automatizados.</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-s11-raw.jpg"><img src="../images/projects/antenna-s11-raw.jpg" alt="Coeficiente de reflexión S11(f) medido para posiciones aleatorias del agitador." loading="lazy"></a><figcaption>Coeficiente de reflexión S11(f) medido para posiciones aleatorias del agitador.</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-s11-stirring.jpg"><img src="../images/projects/antenna-s11-stirring.jpg" alt="Efecto de los métodos de agitación frente a la referencia en cámara anecoica." loading="lazy"></a><figcaption>Efecto de los métodos de agitación frente a la referencia en cámara anecoica.</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-q.jpg"><img src="../images/projects/antenna-q.jpg" alt="Factor de calidad medido de la cámara: crece con la frecuencia, como se esperaba." loading="lazy"></a><figcaption>Factor de calidad medido de la cámara: crece con la frecuencia, como se esperaba.</figcaption></figure><figure class="pfig"><a href="../images/projects/antenna-efficiency.jpg"><img src="../images/projects/antenna-efficiency.jpg" alt="Resultado: eficiencia de radiación de la antena de parche, 1,2–3,2 GHz." loading="lazy"></a><figcaption>Resultado: eficiencia de radiación de la antena de parche, 1,2–3,2 GHz.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="gas-marbles-es.html">← Banco instrumentado para canicas de gas</a><a class="next" href="lidar-afm-es.html">LIDAR por tiempo de vuelo y un AFM casero →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

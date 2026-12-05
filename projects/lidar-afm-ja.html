@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飛行時間型LIDARと手作りAFM — Vincent Poitier</title>
+<meta name="description" content="飛行時間法による光速の測定（LIDARの原理）と、簡単な部品による原子間力顕微鏡の製作。">
+<meta property="og:title" content="飛行時間型LIDARと手作りAFM — Vincent Poitier">
+<meta property="og:description" content="飛行時間法による光速の測定（LIDARの原理）と、簡単な部品による原子間力顕微鏡の製作。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/card-lidar.jpg">
+<link rel="alternate" hreflang="en" href="lidar-afm.html">
+<link rel="alternate" hreflang="fr" href="lidar-afm-fr.html">
+<link rel="alternate" hreflang="es" href="lidar-afm-es.html">
+<link rel="alternate" hreflang="ar" href="lidar-afm-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#projects">プロジェクト一覧</a>
+      <span class="lang"><a href="lidar-afm.html" hreflang="en" lang="en">EN</a><a href="lidar-afm-fr.html" hreflang="fr" lang="fr">FR</a><a href="lidar-afm-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="lidar-afm-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#projects">← プロジェクト一覧へ戻る</a></p>
+<p class="kicker">実験プロジェクト · 高等師範学校（ENS）、パリ · 2021〜2022年 · F. バルビエ＝シェバと共同</p>
+<h1>飛行時間型LIDARと手作りAFM</h1>
+<p class="chips"><span class="chip">計測</span><span class="chip">不確かさの評価</span><span class="chip">校正</span></p>
+<figure class="pcover"><img src="../images/projects/card-lidar.jpg" alt="飛行時間型LIDARと手作りAFM"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p><b>LIDAR。</b>近赤外LED（870 nm）が2枚のレンズを通してフォトダイオードに矩形パルスを送り、オシロスコープで遅延を測ります。移動ロボットのLIDARが距離を測るのとまったく同じ原理です。最初の測定では速度が3倍も大きく出ました。ケーブルと電子回路の遅延が一定のオフセットを加えていたためです。光学プレートを動かし、距離と時間の<b>傾き</b>をフィッティングすることでこれを取り除きました。</p>
+<p><b>AFM。</b>ENSのFablabで、音叉、圧電アクチュエータ、加速度計から原子間力顕微鏡を製作し、校正したうえで、検出できる最小の外力を測定しました。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>どちらも、説明できる測定をするためのプロジェクトです。時間の読み取りを鋭くする信号波形の選択、長い距離で測るためのビームの集光、すべての量に対する<b>不確かさの伝播</b>、加速度計の校正（2gのステップ → 1 V）、そしてボード線図を描く前に取得時間が共振器の整定時間を上回っていることの確認。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>簡単な装置で、系統誤差を除いたうえで光速を3.5%の精度で測定</li><li>音叉の特性評価：f₀ = 2.063 kHz、Q ≈ 258、τ ≈ 20 ms</li><li>5 mN以上の力で、相対誤差1%未満のAFMによる力の測定</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p><b>飛行時間</b>：速度とその不確かさ：</p>$$c=\frac{\Delta x}{\Delta t},\qquad \frac{U(c)}{c}=\sqrt{\left(\frac{U(\Delta x)}{\Delta x}\right)^2+\left(\frac{U(\Delta t)}{\Delta t}\right)^2}$$<p>\(\Delta x=c\,\Delta t+b\) でフィッティングするとオフセット \(b\) が除かれ、\(c_{\text{exp}}=(2.89\pm0.12)\times10^{8}\ \mathrm{m\,s^{-1}}\) が得られます。基準値との差は3.5%以内です。</p><p><b>AFM</b>：音叉は強制減衰振動子です。探針–試料間の力 \(F_{\text{in}}=AX+B\dot X\) が共振とQ値をずらします：</p>$$\ddot X+\frac{\gamma}{m}\dot X+\frac{k}{m}X=\frac{F_{\text{ext}}}{m},\qquad \omega_0=\sqrt{k/m},\quad Q=\frac{\omega_0 m}{\gamma},\qquad \omega_0'^2=\frac{k-A}{m}$$</div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/lidar-setup.jpg"><img src="../images/projects/lidar-setup.jpg" alt="飛行時間測定の装置：信号発生器、赤外LED、レンズ2枚、フォトダイオード、オシロスコープ。" loading="lazy"></a><figcaption>飛行時間測定の装置：信号発生器、赤外LED、レンズ2枚、フォトダイオード、オシロスコープ。</figcaption></figure><figure class="pfig"><a href="../images/projects/lidar-scope.jpg"><img src="../images/projects/lidar-scope.jpg" alt="オシロスコープ：送信した矩形パルス（黄）とフォトダイオードの信号（青）。" loading="lazy"></a><figcaption>オシロスコープ：送信した矩形パルス（黄）とフォトダイオードの信号（青）。</figcaption></figure><figure class="pfig"><a href="../images/projects/lidar-fit.jpg"><img src="../images/projects/lidar-fit.jpg" alt="誤差棒付きの距離と飛行時間の関係と直線フィット：傾きがc。" loading="lazy"></a><figcaption>誤差棒付きの距離と飛行時間の関係と直線フィット：傾きがc。</figcaption></figure><figure class="pfig"><a href="../images/projects/afm-setup.jpg"><img src="../images/projects/afm-setup.jpg" alt="AFMの原理：圧電アクチュエータで駆動し、加速度計で読み取る音叉。" loading="lazy"></a><figcaption>AFMの原理：圧電アクチュエータで駆動し、加速度計で読み取る音叉。</figcaption></figure><figure class="pfig"><a href="../images/projects/afm-photo.jpg"><img src="../images/projects/afm-photo.jpg" alt="ENSのFablabで作った手作りAFM。" loading="lazy"></a><figcaption>ENSのFablabで作った手作りAFM。</figcaption></figure><figure class="pfig"><a href="../images/projects/afm-table.jpg"><img src="../images/projects/afm-table.jpg" alt="不確かさ付きの測定値と計算値（f₀ = 2.063 kHz、Q ≈ 258）。" loading="lazy"></a><figcaption>不確かさ付きの測定値と計算値（f₀ = 2.063 kHz、Q ≈ 258）。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="antenna-reverberation-ja.html">← 残響室でのアンテナ放射効率</a><a class="next" href="faraday-waves-ja.html">重力と閉じ込められたファラデー波 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

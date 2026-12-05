@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analizador térmico Hot Disk TPS 1500 — Vincent Poitier</title>
+<meta name="description" content="Puesta en marcha de un analizador térmico de fuente plana transitoria: recepción con un patrón certificado de acero inoxidable, elección de sondas y parámetros, procedimiento de medida.">
+<meta property="og:title" content="Analizador térmico Hot Disk TPS 1500 — Vincent Poitier">
+<meta property="og:description" content="Puesta en marcha de un analizador térmico de fuente plana transitoria: recepción con un patrón certificado de acero inoxidable, elección de sondas y parámetros, procedimiento de medida.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-hotdisk-holder.jpg">
+<link rel="alternate" hreflang="en" href="bench-hotdisk.html">
+<link rel="alternate" hreflang="fr" href="bench-hotdisk-fr.html">
+<link rel="alternate" hreflang="ja" href="bench-hotdisk-ja.html">
+<link rel="alternate" hreflang="ar" href="bench-hotdisk-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#work">Puesto actual</a>
+      <span class="lang"><a href="bench-hotdisk.html" hreflang="en" lang="en">EN</a><a href="bench-hotdisk-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="bench-hotdisk-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bench-hotdisk-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#work">← Volver al puesto actual</a></p>
+<p class="kicker">Puesta en marcha · Laboratorio MSME (UMR 8208 CNRS), Université Gustave Eiffel · proyecto HeatTransferID · 2026</p>
+<h1>Analizador térmico Hot Disk TPS 1500</h1>
+<p class="chips"><span class="chip">ISO 22007-2</span><span class="chip">Ensayo de recepción</span><span class="chip">Patrón certificado</span><span class="chip">Repetibilidad</span></p>
+<figure class="pcover"><img src="../images/projects/bench-hotdisk-holder.jpg" alt="Analizador térmico Hot Disk TPS 1500"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>El Hot Disk TPS 1500 mide cómo se propaga el calor en un material: en un solo ensayo de unas decenas de segundos da la <b>conductividad térmica</b>, la <b>difusividad</b> y la <b>capacidad calorífica volumétrica</b>. Una doble espiral de níquel muy fina, entre dos muestras idénticas, es a la vez el calefactor y el termómetro. El equipo sirve al proyecto colaborativo HeatTransferID (MSME, CERTES y THEMACS Ingénierie) sobre aislantes porosos, fibrosos, de origen biológico o reciclados.</p>
+<p>Lo puse en marcha en las instalaciones del socio industrial y redacté su cuaderno de laboratorio de 50 páginas: teoría, descripción del equipo, cómo elegir sonda, potencia y tiempo, procedimiento de medida y controles de recepción.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Recepción con un <b>patrón certificado de acero inoxidable AISI 316L</b>: 10 medidas a 21,66 °C dieron λ = 13,77 W/(m·K) (desviación típica 0,78 %), a = 3,606 mm²/s y ρCp = 3,816 MJ/(m³·K). Después se comprobó una por una cada vía del conmutador de sondas (de 13,61 a 13,78 W/(m·K)). El control de rutina antes de cada sesión: al menos tres medidas sobre el patrón, conforme si la desviación queda por debajo de la precisión anunciada del 5 % (1–2 % esperado en la práctica).</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Recepción con patrón 316L certificado: λ = 13,77 W/(m·K), desviación típica 0,78 % en 10 ensayos</li><li>Las cinco vías del conmutador de sondas verificadas (13,61–13,78 W/(m·K))</li><li>Cuaderno de laboratorio de 50 páginas con método de elección de parámetros y controles de rutina</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>La resistencia de la sonda da su temperatura media (TCR \(\alpha\approx0{,}005\ \mathrm{K^{-1}}\)), y el calentamiento sigue la solución de la fuente plana transitoria (\(P\): potencia de calentamiento, \(r\): radio de la sonda):</p>$$R(t)=R_0\left[1+\alpha\,\Delta T(t)\right],\qquad \Delta T(\tau)=\frac{P}{\pi^{3/2}\,r\,\lambda}\,D(\tau),\qquad \tau=\frac{\sqrt{a\,t}}{r},\qquad \rho C_p=\frac{\lambda}{a}$$<p>Elección del tiempo de medida: la relación tiempo total / tiempo característico debe quedar entre 0,33 y 1, y la profundidad sondeada debe quedar dentro de la muestra (\(L\), \(l\), \(e\): dimensiones de la muestra):</p>$$0.33\,\frac{r^{2}}{a}\le t\le\frac{r^{2}}{a},\qquad \Delta p=2\sqrt{a\,t}\ \le\ \min\left(e,\ \tfrac{L}{2}-r,\ \tfrac{l}{2}-r\right)$$</div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/bench-hotdisk-holder.jpg"><img src="../images/projects/bench-hotdisk-holder.jpg" alt="Portamuestras: sensor sujeto entre dos muestras." loading="lazy"></a><figcaption>Portamuestras: sensor sujeto entre dos muestras.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-unit.jpg"><img src="../images/projects/bench-hotdisk-unit.jpg" alt="Unidad de medida TPS 1500 y conmutador de sondas." loading="lazy"></a><figcaption>Unidad de medida TPS 1500 y conmutador de sondas.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-probe.jpg"><img src="../images/projects/bench-hotdisk-probe.jpg" alt="Sonda Kapton 5501 (r = 6,403 mm) sobre una muestra de fieltro de algodón." loading="lazy"></a><figcaption>Sonda Kapton 5501 (r = 6,403 mm) sobre una muestra de fieltro de algodón.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-bell.jpg"><img src="../images/projects/bench-hotdisk-bell.jpg" alt="Campana colocada sobre el montaje durante la medida." loading="lazy"></a><figcaption>Campana colocada sobre el montaje durante la medida.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-software.jpg"><img src="../images/projects/bench-hotdisk-software.jpg" alt="Parámetros de medida en el software Hot Disk." loading="lazy"></a><figcaption>Parámetros de medida en el software Hot Disk.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-biaxial-es.html">← Banco de tracción biaxial de 4 ejes</a><a class="next" href="bench-impedance-tube-es.html">Tubo de impedancia — absorción acústica →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

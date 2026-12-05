@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静的流れ抵抗の測定装置 — Vincent Poitier</title>
+<meta name="description" content="制御された層流（ISO 9053-1静的法）による多孔質材料の静的流れ抵抗率の測定。">
+<meta property="og:title" content="静的流れ抵抗の測定装置 — Vincent Poitier">
+<meta property="og:description" content="制御された層流（ISO 9053-1静的法）による多孔質材料の静的流れ抵抗率の測定。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-resist-setup.jpg">
+<link rel="alternate" hreflang="en" href="bench-resistivity.html">
+<link rel="alternate" hreflang="fr" href="bench-resistivity-fr.html">
+<link rel="alternate" hreflang="es" href="bench-resistivity-es.html">
+<link rel="alternate" hreflang="ar" href="bench-resistivity-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#work">現在の仕事</a>
+      <span class="lang"><a href="bench-resistivity.html" hreflang="en" lang="en">EN</a><a href="bench-resistivity-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-resistivity-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="bench-resistivity-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#work">← 現在の仕事へ戻る</a></p>
+<p class="kicker">試験装置 · MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 · 2026年</p>
+<h1>静的流れ抵抗の測定装置</h1>
+<p class="chips"><span class="chip">ISO 9053-1</span><span class="chip">ダルシーの法則</span><span class="chip">AcoustiFlow</span><span class="chip">両面での測定</span></p>
+<figure class="pcover"><img src="../images/projects/bench-resist-setup.jpg" alt="静的流れ抵抗の測定装置"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>ゆっくりと完全に制御された層流の空気を試料に通し、両面の圧力差を測ります。材料が空気を「ブレーキ」するほど、流れ抵抗率σは大きくなります。開孔多孔度とともに、σは音響管の測定から多孔質材料モデルを同定するために必要な2つの主要な入力の一つです。</p>
+<p>36ページの実験ノート（バージョン2.1）を作成しました。理論、AcoustiFlow流れ抵抗計とコンプレッサー、2種類の試料形状、手順（A面、次にB面）、結果の確認、特性評価ソフトRoKCellでの利用。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>ノートでは、値を信頼できるものにする条件を重視しています。<b>ダルシー領域</b>（圧力損失が速度に比例）にとどまること、複数の速度で測って規格の基準速度0.5 mm/sに換算すること、温度と気圧を記録すること（空気の粘度は1 °Cあたり約0.3%変わる）、各試料の両面を測ること、そして音響測定から得た推定値とσを照合すること。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>ISO 9053-1静的法に準拠した手順、試料ごとに両面測定</li><li>温度・気圧の記録と固有透過率k₀への換算</li><li>トラブルシューティングとセッションシート付きの36ページの実験ノート（v2.1）</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>ISO 9053-1は、厚さ \(e\)、断面積 \(S\) の試料を流量 \(Q\)（速度 \(v=Q/S\)）が圧力損失 \(\Delta P\) で通過するときの、入れ子になった3つの量を定義しています：</p>$$R=\frac{\Delta P}{Q},\qquad R_s=R\,S=\frac{\Delta P}{v},\qquad \sigma=\frac{R_s}{e}=\frac{\Delta P}{v\,e}\quad[\mathrm{N\,s\,m^{-4}}]$$<p>非常に低い速度では流れはダルシーの法則に従い、σは真に固有の量である静的粘性透過率 \(k_0\) と結びつきます（空気では \(\eta\approx1.8\times10^{-5}\) Pa·s）：</p>$$\mathbf{v}=-\frac{k_0}{\eta}\,\nabla P\quad\Longrightarrow\quad\frac{\Delta P}{e}=\sigma\,v,\qquad \sigma=\frac{\eta}{k_0}$$</div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/bench-resist-setup.jpg"><img src="../images/projects/bench-resist-setup.jpg" alt="装置：AcoustiFlow流れ抵抗計と試料ホルダー。" loading="lazy"></a><figcaption>装置：AcoustiFlow流れ抵抗計と試料ホルダー。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-resist-meter.jpg"><img src="../images/projects/bench-resist-meter.jpg" alt="AcoustiFlow流れ抵抗計。" loading="lazy"></a><figcaption>AcoustiFlow流れ抵抗計。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-resist-holder.jpg"><img src="../images/projects/bench-resist-holder.jpg" alt="試料ホルダーと支持グリッド。" loading="lazy"></a><figcaption>試料ホルダーと支持グリッド。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-resist-compressor.jpg"><img src="../images/projects/bench-resist-compressor.jpg" alt="装置に空気を送る静音コンプレッサー（最大8 bar）。" loading="lazy"></a><figcaption>装置に空気を送る静音コンプレッサー（最大8 bar）。</figcaption></figure><figure class="pfig wide"><a href="../images/projects/bench-resist-results.jpg"><img src="../images/projects/bench-resist-results.jpg" alt="複数の空気速度での測定と結果画面。" loading="lazy"></a><figcaption>複数の空気速度での測定と結果画面。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-impedance-tube-ja.html">← 音響管 — 吸音率</a><a class="next" href="bench-porosity-ja.html">開孔多孔度とかさ密度の測定装置 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

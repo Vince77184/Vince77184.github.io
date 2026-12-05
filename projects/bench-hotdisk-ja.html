@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>熱物性測定装置 Hot Disk TPS 1500 — Vincent Poitier</title>
+<meta name="description" content="過渡平面熱源法による熱物性測定装置の試運転：認証済みステンレス標準での受入試験、センサーとパラメータの選定、測定手順。">
+<meta property="og:title" content="熱物性測定装置 Hot Disk TPS 1500 — Vincent Poitier">
+<meta property="og:description" content="過渡平面熱源法による熱物性測定装置の試運転：認証済みステンレス標準での受入試験、センサーとパラメータの選定、測定手順。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-hotdisk-holder.jpg">
+<link rel="alternate" hreflang="en" href="bench-hotdisk.html">
+<link rel="alternate" hreflang="fr" href="bench-hotdisk-fr.html">
+<link rel="alternate" hreflang="es" href="bench-hotdisk-es.html">
+<link rel="alternate" hreflang="ar" href="bench-hotdisk-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#work">現在の仕事</a>
+      <span class="lang"><a href="bench-hotdisk.html" hreflang="en" lang="en">EN</a><a href="bench-hotdisk-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-hotdisk-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="bench-hotdisk-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#work">← 現在の仕事へ戻る</a></p>
+<p class="kicker">試運転 · MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 · HeatTransferIDプロジェクト · 2026年</p>
+<h1>熱物性測定装置 Hot Disk TPS 1500</h1>
+<p class="chips"><span class="chip">ISO 22007-2</span><span class="chip">受入試験</span><span class="chip">認証標準</span><span class="chip">再現性</span></p>
+<figure class="pcover"><img src="../images/projects/bench-hotdisk-holder.jpg" alt="熱物性測定装置 Hot Disk TPS 1500"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>Hot Disk TPS 1500は、材料の中を熱がどう広がるかを測ります。数十秒の1回の試験で<b>熱伝導率</b>、<b>熱拡散率</b>、<b>体積熱容量</b>が得られます。2つの同じ試料の間に挟んだ非常に薄いニッケルの二重らせんが、ヒーターと温度計を兼ねています。この装置は、多孔質・繊維質・バイオ由来・リサイクル断熱材を扱う共同プロジェクトHeatTransferID（MSME、CERTES、THEMACS Ingénierie）で使われています。</p>
+<p>産業パートナーの拠点で試運転を行い、50ページの実験ノートを作成しました。理論、装置の説明、センサー・出力・時間の選び方、測定手順、受入確認を収めています。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p><b>認証済みAISI 316Lステンレス標準</b>による受入試験：21.66 °Cでの10回の測定で、λ = 13.77 W/(m·K)（標準偏差0.78%）、a = 3.606 mm²/s、ρCp = 3.816 MJ/(m³·K)。続いてセンサー切替器の各チャンネルを1つずつ確認しました（13.61〜13.78 W/(m·K)）。毎回のセッション前の定期確認：標準で3回以上測定し、偏差が公称精度5%未満なら合格（実際には1〜2%を想定）。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>認証済み316L標準での受入試験：λ = 13.77 W/(m·K)、10回で標準偏差0.78%</li><li>センサー切替器の5チャンネルすべてを確認（13.61〜13.78 W/(m·K)）</li><li>パラメータ選定方法と定期確認を含む50ページの実験ノート</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>センサーの抵抗から平均温度がわかり（温度係数 \(\alpha\approx0.005\ \mathrm{K^{-1}}\)）、温度上昇は過渡平面熱源の解に従います（\(P\)：加熱電力、\(r\)：センサー半径）：</p>$$R(t)=R_0\left[1+\alpha\,\Delta T(t)\right],\qquad \Delta T(\tau)=\frac{P}{\pi^{3/2}\,r\,\lambda}\,D(\tau),\qquad \tau=\frac{\sqrt{a\,t}}{r},\qquad \rho C_p=\frac{\lambda}{a}$$<p>測定時間の選び方：全時間と特性時間の比を0.33〜1に保ち、探査深さが試料の内部に収まるようにします（\(L\)、\(l\)、\(e\)：試料の寸法）：</p>$$0.33\,\frac{r^{2}}{a}\le t\le\frac{r^{2}}{a},\qquad \Delta p=2\sqrt{a\,t}\ \le\ \min\left(e,\ \tfrac{L}{2}-r,\ \tfrac{l}{2}-r\right)$$</div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/bench-hotdisk-holder.jpg"><img src="../images/projects/bench-hotdisk-holder.jpg" alt="試料ホルダー：2つの試料の間に挟んだセンサー。" loading="lazy"></a><figcaption>試料ホルダー：2つの試料の間に挟んだセンサー。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-unit.jpg"><img src="../images/projects/bench-hotdisk-unit.jpg" alt="TPS 1500測定ユニットとセンサー切替器。" loading="lazy"></a><figcaption>TPS 1500測定ユニットとセンサー切替器。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-probe.jpg"><img src="../images/projects/bench-hotdisk-probe.jpg" alt="綿フェルト試料上のKapton 5501センサー（r = 6.403 mm）。" loading="lazy"></a><figcaption>綿フェルト試料上のKapton 5501センサー（r = 6.403 mm）。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-bell.jpg"><img src="../images/projects/bench-hotdisk-bell.jpg" alt="測定中に装置にかぶせるカバー。" loading="lazy"></a><figcaption>測定中に装置にかぶせるカバー。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-hotdisk-software.jpg"><img src="../images/projects/bench-hotdisk-software.jpg" alt="Hot Diskソフトウェアの測定パラメータ。" loading="lazy"></a><figcaption>Hot Diskソフトウェアの測定パラメータ。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-biaxial-ja.html">← 4軸二軸引張試験装置</a><a class="next" href="bench-impedance-tube-ja.html">音響管 — 吸音率 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

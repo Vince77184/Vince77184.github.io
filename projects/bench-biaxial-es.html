@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de tracción biaxial de 4 ejes — Vincent Poitier</title>
+<meta name="description" content="Cuatro brazos servoaccionados estiran una probeta en dos direcciones mientras se miden las fuerzas y se dispara por hardware una cámara de correlación de imágenes.">
+<meta property="og:title" content="Banco de tracción biaxial de 4 ejes — Vincent Poitier">
+<meta property="og:description" content="Cuatro brazos servoaccionados estiran una probeta en dos direcciones mientras se miden las fuerzas y se dispara por hardware una cámara de correlación de imágenes.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-biax-overview.jpg">
+<link rel="alternate" hreflang="en" href="bench-biaxial.html">
+<link rel="alternate" hreflang="fr" href="bench-biaxial-fr.html">
+<link rel="alternate" hreflang="ja" href="bench-biaxial-ja.html">
+<link rel="alternate" hreflang="ar" href="bench-biaxial-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#work">Puesto actual</a>
+      <span class="lang"><a href="bench-biaxial.html" hreflang="en" lang="en">EN</a><a href="bench-biaxial-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="bench-biaxial-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bench-biaxial-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#work">← Volver al puesto actual</a></p>
+<p class="kicker">Banco de ensayo · Laboratorio MSME (UMR 8208 CNRS), Université Gustave Eiffel · 2026</p>
+<h1>Banco de tracción biaxial de 4 ejes</h1>
+<p class="chips"><span class="chip">Control de movimiento</span><span class="chip">Modbus TCP</span><span class="chip">Adquisición NI</span><span class="chip">Sincronización de cámara</span><span class="chip">TestStand / LabVIEW / Python</span></p>
+<figure class="pcover"><img src="../images/projects/bench-biax-overview.jpg" alt="Banco de tracción biaxial de 4 ejes"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>El banco estira una probeta en dos direcciones perpendiculares a la vez. Cuatro brazos motorizados, dispuestos en cruz alrededor de la probeta, tienen cada uno su servoaccionamiento: pueden moverse juntos (estiramiento equibiaxial), eje por eje o con carreras distintas. Se construyó para estudiar el PET en condiciones cercanas al soplado-estirado de botellas — calentado algo por encima de la transición vítrea (unos 100 °C) y estirado un 400–500 % a gran velocidad — e incluso viajó al sincrotrón SOLEIL para dispersión de rayos X in situ.</p>
+<p>En 2026 reescribí su software de control (<b>banc_auto</b>): los cuatro accionamientos Festo se controlan por <b>Modbus TCP</b>, las fuerzas se adquieren con un chasis NI y la cámara de correlación de imágenes está ahora <b>sincronizada por hardware</b> mediante un contador del chasis NI. También redacté el cuaderno de laboratorio de 37 páginas (versión 1.4) y un paquete de entrega para que un nuevo usuario pueda hacer un ensayo solo.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Trabajo de puesta en marcha en sentido estricto: comprobación de cada accionamiento y línea de movimiento, del convenio de signos de las células de carga (compresión negativa, constatado el 15 de octubre de 2026), de su desfase de cero (~250 N, eliminado con una tara de un segundo) y de su ruido (±5 N), y corrección del <b>retardo de 20 ms</b> del filtro digital del NI 9237 para que fuerzas e imágenes coincidan exactamente. Un modo de repliegue seguro detiene los brazos ante cualquier problema.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Nuevo software banc_auto: accionamientos por Modbus TCP, fuerzas por NI, cámara disparada por hardware</li><li>Signo, cero, ruido y retardo de filtro de 20 ms de las células de carga caracterizados y corregidos</li><li>Cuaderno de laboratorio de 37 páginas (v1.4) y paquete de entrega para un uso autónomo</li><li>Puesta en marcha del 8 de octubre al 4 de noviembre de 2026; software v6.17 → v6.23 desde entonces, según las peticiones de los usuarios</li><li>Instrumentación del pantógrafo con galgas preparada (galgas pedidas, puente y presupuesto de potencia del NI 9237 calculados)</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p><b>Cinemática</b> — de las posiciones de los brazos a la deformación (estiramiento \(\lambda\), deformación nominal y verdadera):</p>$$\lambda=\frac{L_0+\Delta L}{L_0},\qquad \varepsilon_{\text{nom}}=\lambda-1,\qquad \varepsilon_{\text{true}}=\ln\lambda$$<p><b>Tensiones</b> — tensión nominal y verdadera para un material incompresible (\(e_0\), \(w_0\): espesor y anchura cargada iniciales); para la probeta cruciforme, equilibrio de media probeta cortada por su diagonal \(L_0\):</p>$$\sigma_{\text{nom}}=\frac{F}{e_0w_0},\qquad \sigma_{x,\text{true}}=\frac{F_x\,\lambda_x}{e_0w_0},\qquad \sigma_{nn}=\frac{\lambda\sqrt2\,F}{e_0L_0}\ \ (\text{equibiaxial})$$<p><b>Fuerzas</b> — células de carga HBM U93 (puentes de Wheatstone completos, 10 kN por 1 mV/V) leídas por un NI 9237 a 2000 Hz. <b>Cámara</b> — la imagen \(k\) la dispara el contador NI en PFI 0 a cadencia fija, sobre el reloj de las fuerzas:</p>$$F=-10\,000\ \frac{U}{1\ \mathrm{mV/V}}\ \mathrm{N},\qquad t_k=t_0+\frac{k}{f_{\text{cam}}},\quad t_0=1\ \mathrm{s},\ f_{\text{cam}}=100\ \mathrm{fps},\qquad \tau_{\text{filter}}=\frac{40+5/512}{f_s}+4.5\ \mu\mathrm{s}\approx20\ \mathrm{ms}$$</div></section>
+<section><h2>Diario de puesta en marcha y próximos pasos</h2>
+<div class="pgrid"><div>
+<p>Puse en marcha el banco entre el <b>8 de octubre y el 4 de noviembre de 2026</b> y después seguí mejorando el software con sus usuarios. Cada versión responde a una necesidad real en el banco:</p>
+<ul class="loglist">
+<li><b>v6.18</b> — todos los ajustes en la interfaz, fuerzas en directo con mín./máx., velocidad de los brazos en directo, libro Excel con las curvas al final de cada ensayo.</li>
+<li><b>v6.19</b> — una ventana de <i>ensayo en directo</i> legible a distancia (fuerza–tiempo y fuerza–desplazamiento, tiempo restante, imágenes contadas), marcadores de eventos, <b>parada automática por umbral de fuerza</b>, detección de rotura, resumen de ensayos, archivos MATLAB.</li>
+<li><b>v6.20</b> — archivos de texto legibles en MATLAB y Python, un LÉAME por ensayo, un script de gráficos en Python (a petición de un doctorando).</li>
+<li><b>v6.21–6.22</b> — interfaz en inglés para usuarios externos, posición/velocidad/aceleración de cada brazo en directo, pantalla de inicio e icono en el escritorio.</li>
+<li><b>v6.23</b> — promedio de las fuerzas al registrar (ruido dividido por √N), ruido medido anotado antes de cada ensayo, tiempo de aceleración de cada brazo medido.</li>
+</ul>
+<p><b>Siguiente paso: galgas extensométricas en el pantógrafo.</b> Las células de carga están en los vástagos de los actuadores, así que también miden el rozamiento de las articulaciones del pantógrafo. Puentes de Wheatstone completos pegados en las barras de fijación — dos galgas activas en caras opuestas (la flexión se anula) y dos galgas de compensación en acero no cargado (la dilatación térmica se anula) — medirán la fuerza justo en la probeta. Las galgas están pedidas; se ha comprobado el presupuesto de potencia del NI 9237 (cuatro puentes de 120 Ω a 2,5 V necesitan 208 mW para un módulo de 150 mW, así que la excitación baja a unos 2,1 V o se usa una alimentación externa).</p>
+<p><b>Después: volver a los ensayos rápidos.</b> Los ensayos de las tesis se hacían a 25–200 mm/s (un estiramiento en 0,3–0,5 s). Volver a ello exige tablas de movimiento rápidas en los accionamientos y más lecturas de posición por segundo; las fuerzas (2000 Hz) y la cámara (100 imágenes/s) ya están a la altura.</p>
+</div><div class="math">$$\frac{\Delta R}{R_0}=K\,\varepsilon,\qquad \frac{U_{\text{bridge}}}{U_{\text{exc}}}=\frac{K\,\varepsilon}{2}\ \ (\text{2 active + 2 compensating gauges}),\qquad F=E\,S\,\varepsilon$$$$\sigma_{\bar F}=\frac{\sigma_F}{\sqrt N}\ \ (N=20\ \text{at}\ 2000\ \mathrm{Hz}\to100\ \text{lines/s}),\qquad t_{\text{ramp}}=\frac{v}{a},\qquad \lambda\approx1+\frac{2d}{L_0}$$</div></div>
+</section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/bench-biax-overview.jpg"><img src="../images/projects/bench-biax-overview.jpg" alt="Vista general: cuatro servoaccionamientos Festo, bastidor en cruz, células de carga y armario de accionamientos." loading="lazy"></a><figcaption>Vista general: cuatro servoaccionamientos Festo, bastidor en cruz, células de carga y armario de accionamientos.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-ring.jpg"><img src="../images/projects/bench-biax-ring.jpg" alt="Probeta cruciforme bajo el anillo de luz, lista para la correlación de imágenes." loading="lazy"></a><figcaption>Probeta cruciforme bajo el anillo de luz, lista para la correlación de imágenes.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-top.jpg"><img src="../images/projects/bench-biax-top.jpg" alt="Vista superior de la placa central con mordazas y cámara." loading="lazy"></a><figcaption>Vista superior de la placa central con mordazas y cámara.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-plate.jpg"><img src="../images/projects/bench-biax-plate.jpg" alt="Placa del recinto calefactado con la ventana de observación." loading="lazy"></a><figcaption>Placa del recinto calefactado con la ventana de observación.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-specimen.jpg"><img src="../images/projects/bench-biax-specimen.jpg" alt="Geometría de la probeta cruciforme (CAD y plano)." loading="lazy"></a><figcaption>Geometría de la probeta cruciforme (CAD y plano).</figcaption></figure></div></section>
+
+<nav class="pnav"><span></span><a class="next" href="bench-hotdisk-es.html">Analizador térmico Hot Disk TPS 1500 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

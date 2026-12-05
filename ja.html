@@ -97,7 +97,7 @@
         <p class="tag">プラットフォーム · 組織 · ロードマップ</p>
         <h3>MSME実験プラットフォームをつくる</h3>
         <p>研究所の装置（多孔質材料の音響、熱、ポリマー成形と力学、マイクロ波プロセス、共有カメラ）は二つの建物に分かれています。私はそれらを一つにまとめる計画を進めています。運用ルール、利用規約、責任体制図を作成し、必要な設備条件（電源、圧縮空気、床荷重、防火）をまとめた報告書を大学本部に提出しました。</p>
-        <p>研究者と一緒に次の装置導入も準備しています。たとえば再生PETの固有粘度を管理するための溶融状態測定装置について、溶液法や他研究所との連携と比較したうえで、運営会議に提案しました。</p>
+        <p>研究者と一緒に次の装置導入も準備しています。たとえば再生PETの固有粘度の測定では、5つの方法（溶液での毛細管粘度測定、2種類の自動溶液システム、2種類の溶融状態測定装置、他研究所との連携）を比較し、溶媒を使わないメルトフローインデクサーを推奨しました。</p>
       </div>
     </article>
 
@@ -108,7 +108,7 @@
         <h3>4軸二軸引張試験装置</h3>
         <p>FestoのサーボドライブをModbus TCPで4台制御し、NIで荷重を計測、画像相関法用のカメラを同期させています。安全停止モードを備えた自動試験シーケンス（Python、LabVIEW、NI TestStand）を作成し、新しい利用者が一人で装置を使えるよう、実験ノートと引き渡し資料もまとめました。</p>
         <p>制御ソフトウェアは利用者とともに進化してきました（banc_auto v6.17 → v6.23）。荷重–時間・荷重–変位曲線のリアルタイム表示、各アームの位置・速度・加速度のリアルタイム表示、荷重しきい値による自動停止と破断検出、MATLABとPythonへの出力、外部利用者向けの英語インターフェース。現在は<b>パンタグラフへのひずみゲージ取り付け</b>に取り組んでおり、試験片のすぐそばで荷重を測り、摩擦の影響を計測から取り除く予定です。</p>
-        <p class="flinks"><a href="projects/bench-biaxial.html">装置の詳細（英語） →</a></p>
+        <p class="flinks"><a href="projects/bench-biaxial-ja.html">装置の詳細 →</a></p>
       </div>
     </article>
 
@@ -118,8 +118,8 @@
         <p class="tag">試運転 · 受入試験</p>
         <h3>熱物性測定装置 Hot Disk TPS 1500</h3>
         <p>産業パートナーの拠点で試運転を行いました。メーカー受入試験、認証標準物質による確認、そして運用開始前の再現性・ドリフト・標準試料の試験計画。</p>
-        <p>並行して、約15台の装置の設置要件（三相400 V、8 barの圧縮空気、冷却水、2 tの床荷重、防火）を整理し、フランス、スイス、英国のサプライヤーを比較（1.7万〜10万ユーロ）、運営委員会に報告しました。</p>
-        <p class="flinks"><a href="projects/bench-hotdisk.html">試運転の詳細（英語） →</a></p>
+        <p>並行して、約15台の装置の設置要件（三相400 V、8 barの圧縮空気、冷却水、2 tの床荷重、防火）を整理し、フランス、スイス、英国のサプライヤーを比較（1.7万〜10万ユーロ）、運営委員会に報告しました。現在はHeatTransferIDプロジェクトの実験面を担当しています。測定手順、標準試料、そして次の段階として、Hot Diskのソフトウェアからクライオスタットと真空系を制御する<b>温度・圧力の自動シーケンス</b>に取り組みます。</p>
+        <p class="flinks"><a href="projects/bench-hotdisk-ja.html">試運転の詳細 →</a></p>
       </div>
     </article>
 
@@ -133,7 +133,7 @@
         <p class="tag">手順書 · 品質</p>
         <h3>標準化された試験手順書</h3>
         <p>規格と装置での実際の試験をもとに4つの手順書を作成しました。音響管（ISO 10534-2）、流れ抵抗（ISO 9053-1）、開孔多孔度、そして過渡平面熱源法による熱伝導率（ISO 22007-2）。それぞれに方法、合否基準、品質チェック、トラブルシューティングを記載し、誰が測っても結果を比較できるようにしています。</p>
-        <p class="flinks"><a href="projects/bench-impedance-tube.html">音響管 →</a> <a href="projects/bench-resistivity.html">流れ抵抗 →</a> <a href="projects/bench-porosity.html">多孔度 →</a> <a href="projects/bench-hotdisk.html">熱物性 →</a></p>
+        <p class="flinks"><a href="projects/bench-impedance-tube-ja.html">音響管 →</a> <a href="projects/bench-resistivity-ja.html">流れ抵抗 →</a> <a href="projects/bench-porosity-ja.html">多孔度 →</a> <a href="projects/bench-hotdisk-ja.html">熱物性 →</a></p>
       </div>
     </article>
 
@@ -142,7 +142,8 @@
       <div>
         <p class="tag">立ち上げ前レビュー · 産業通信</p>
         <h3>マイクロ波反応装置</h3>
-        <p>SAIREM MicroChem（固体素子 0〜200 W、2.45 GHz）の立ち上げ前の技術レビュー。機器の棚卸し、資料、制御ソフトウェアとそのModbus RTU / RS485通信を確認し、チーム向けの入門ガイドも作成しました。</p>
+        <p>触媒層のマイクロ波加熱に関する博士研究で使うSAIREM MicroChemマイクロ波反応装置（固体素子 0〜200 W、2.45 GHz）の試運転を進めています。56ページの実験ノートを作成し、<b>10段階の試運転記録</b>（E1 → E10）を設けました。機器の確認と配線から、Modbus RS485通信、温度計測系、安全インターロック、低出力での初照射、キャビティの整合まで、各段階に合否基準があります。電源を入れる前に2025年の設置時のログを解析し、起こりうる故障（温度計測系の飽和、USBの切断）を特定しました。</p>
+        <p class="flinks"><a href="projects/bench-microchem-ja.html">試運転記録 →</a></p>
       </div>
     </article>
   </div>
@@ -166,9 +167,9 @@
   <div class="wrap">
     <p class="label">04 — プロジェクト</p>
     <h2>インターンシップとプロジェクト</h2>
-    <p class="sub">プロジェクトをクリックすると、概要、実験面、数式、図をご覧いただけます（ページは英語）。</p>
+    <p class="sub">プロジェクトをクリックすると、概要、実験面、数式、図をご覧いただけます。</p>
     <div class="grid">
-      <article class="card"><a class="card-link" href="projects/ucsb-porous-media.html">
+      <article class="card"><a class="card-link" href="projects/ucsb-porous-media-ja.html">
         <img src="images/projects/jcp-network.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2024年 · カリフォルニア大学サンタバーバラ校</p>
         <p class="tagline">数値解析 · ベンチマーク検証 · 論文発表</p>
@@ -176,7 +177,7 @@
         <p class="ctext">シャープ界面法による流れのシミュレーション。ベンチマークで検証し、J. Comput. Phys. に筆頭著者として発表。</p>
         <span class="more">詳しく見る →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/landing-gear.html">
+      <article class="card"><a class="card-link" href="projects/landing-gear-ja.html">
         <img src="images/projects/falcon9-legs.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2023〜2024年 · Top Aéro（ソルボンヌ大学／アール・ゼ・メティエ）</p>
         <p class="tagline">メカトロニクス · 制御</p>
@@ -184,7 +185,7 @@
         <p class="ctext">SolidWorksで設計した格納式の脚、展開シーケンスと降下制御。</p>
         <span class="more">詳しく見る →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/bem-acoustics.html">
+      <article class="card"><a class="card-link" href="projects/bem-acoustics-ja.html">
         <img src="images/projects/card-bem.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2023年 · ダランベール研究所（ソルボンヌ大学）</p>
         <p class="tagline">数値ツール · 厳密解で検証</p>
@@ -192,7 +193,7 @@
         <p class="ctext">Pythonでゼロから作成したBEMソルバー。解析解およびAbaqusと比較して検証。</p>
         <span class="more">詳しく見る →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/fea-beam.html">
+      <article class="card"><a class="card-link" href="projects/fea-beam-ja.html">
         <img src="images/projects/fea.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2023〜2024年 · 個人プロジェクト</p>
         <p class="tagline">Abaqus · 検証</p>
@@ -200,7 +201,7 @@
         <p class="ctext">荷重を受けるはりの静的・動的解析。解析解と比較。</p>
         <span class="more">詳しく見る →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/gas-marbles.html">
+      <article class="card"><a class="card-link" href="projects/gas-marbles-ja.html">
         <img src="images/projects/card-navier.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2021年 · ナビエ研究所（エコール・デ・ポン）</p>
         <p class="tagline">実験装置 · 高速度カメラ</p>
@@ -208,7 +209,7 @@
         <p class="ctext">装置を設計・製作し、毎秒1000コマ以上で撮影、Pythonで画像処理。</p>
         <span class="more">詳しく見る →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/antenna-reverberation.html">
+      <article class="card"><a class="card-link" href="projects/antenna-reverberation-ja.html">
         <img src="images/projects/card-antenna.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2020〜2021年 · ESYCOM（ギュスターヴ・エッフェル大学）</p>
         <p class="tagline">RF計測 · 自動データ収集</p>
@@ -216,7 +217,7 @@
         <p class="ctext">ネットワークアナライザによる自動掃引、MATLABで処理、1.2〜3.2 GHzの効率を算出。</p>
         <span class="more">詳しく見る →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/lidar-afm.html">
+      <article class="card"><a class="card-link" href="projects/lidar-afm-ja.html">
         <img src="images/projects/card-lidar.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2021〜2022年 · 高等師範学校（ENS）</p>
         <p class="tagline">計測 · 不確かさ評価</p>
@@ -224,7 +225,7 @@
         <p class="ctext">飛行時間法で光速を誤差3.5%で測定。原子間力顕微鏡を製作・校正。</p>
         <span class="more">詳しく見る →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/faraday-waves.html">
+      <article class="card"><a class="card-link" href="projects/faraday-waves-ja.html">
         <img src="images/projects/faraday-photo.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2021年 · ENS、CNES放物線飛行の公募</p>
         <p class="tagline">実験設計 · 微小重力</p>
@@ -240,16 +241,16 @@
   <p class="label">05 — 経歴</p>
   <h2>これまでの歩み</h2>
   <ol class="xp">
-    <li><span class="xp-date">2026年 – 現在</span><div><h3>試験・試運転エンジニア — 実験プラットフォーム</h3><p class="xp-place">MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 <a class="xp-link" href="#work">詳細 →</a></p><ul><li><b>MSME実験プラットフォーム計画の運営責任者</b>（2026年11月から）：運用ルールと利用規約、大学本部向けの設備報告書、2026〜2027年のロードマップ。</li><li>研究所の試験装置（音響、透過性、熱、多軸機械試験）を担当：運用、予防保全・事後保全、CMMS。</li><li>産業パートナーの拠点でHot Disk TPS 1500を試運転：メーカー受入試験、認証標準、再現性とドリフトの試験計画。</li><li>4軸二軸引張試験装置：Modbus TCPによるFestoサーボドライブ、NI荷重計測、カメラ同期。Python、LabVIEW、TestStandによる自動シーケンスと安全停止モード。</li><li>ISO試験手順書4件（各24〜50ページ）、約15台の装置の設置要件、フランス・スイス・英国のサプライヤー比較、運営委員会。</li></ul></div></li>
+    <li><span class="xp-date">2026年 – 現在</span><div><h3>試験・試運転エンジニア — 実験プラットフォーム</h3><p class="xp-place">MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 <a class="xp-link" href="#work">詳細 →</a></p><ul><li><b>MSME実験プラットフォーム計画の運営責任者</b>（2026年11月から）：運用ルールと利用規約、大学本部向けの設備報告書、2026〜2027年のロードマップ。</li><li>研究所の試験装置（音響、透過性、熱、多軸機械試験）を担当：運用、予防保全・事後保全、CMMS。</li><li>産業パートナーの拠点でHot Disk TPS 1500を試運転：メーカー受入試験、認証標準、再現性とドリフトの試験計画。</li><li>4軸二軸引張試験装置：Modbus TCPによるFestoサーボドライブ、NI荷重計測、カメラ同期。Python、LabVIEW、TestStandによる自動シーケンスと安全停止モード。</li><li>ISO試験手順書4件（各24〜50ページ）、約15台の装置の設置要件、フランス・スイス・英国のサプライヤー比較、運営委員会。</li><li>SAIREM MicroChemマイクロ波反応装置の試運転：56ページのノート、合否基準付きの10段階の試運転記録、Modbus RS485通信。</li><li>熱物性プロジェクトHeatTransferIDの実験面の責任者。SAPEM 2026（多孔弾性材料の音響に関する国際会議）に参加。</li></ul></div></li>
     <li><span class="xp-date">2024 – 2026年</span><div><h3>数学教師</h3><p class="xp-place">モーリス・ロンドー中高等学校（ビュシー＝サン＝ジョルジュ）</p><ul><li>技術的な概念をわかりやすく説明し、学習を計画し、生徒一人ひとりをフォロー。</li></ul></div></li>
-    <li><span class="xp-date">2024年 · 6か月</span><div><h3>機械工学インターン — 修士研究</h3><p class="xp-place">カリフォルニア大学サンタバーバラ校（UCSB）、米国 <a class="xp-link" href="projects/ucsb-porous-media.html">詳細 →</a></p><ul><li>試験プロトコルを定義し、数値モデルを参照データで検証。PythonとC/C++でデータ処理を自動化。Journal of Computational Physics（2026年）に掲載。</li></ul></div></li>
-    <li><span class="xp-date">2023 – 2024年</span><div><h3>個人プロジェクト — 有限要素解析</h3><p class="xp-place">パリ <a class="xp-link" href="projects/fea-beam.html">詳細 →</a></p><ul><li>Abaqusによるはりの静的・動的解析（曲げ、応力、ひずみ）。解析解と比較し、CADと後処理を担当。</li></ul></div></li>
-    <li><span class="xp-date">2023 – 2024年</span><div><h3>メカトロニクスプロジェクト — 自動着陸脚</h3><p class="xp-place">Top Aéro（ソルボンヌ大学／アール・ゼ・メティエ） <a class="xp-link" href="projects/landing-gear.html">詳細 →</a></p><ul><li>格納式の脚をSolidWorksで設計し、制御シーケンスと降下制御をプログラミング。</li></ul></div></li>
-    <li><span class="xp-date">2023年 · 4か月</span><div><h3>エンジニアリングインターン — 固体力学</h3><p class="xp-place">ジャン・ル・ロン・ダランベール研究所（ソルボンヌ大学） <a class="xp-link" href="projects/bem-acoustics.html">詳細 →</a></p><ul><li>Pythonで自動シミュレーションツール（境界要素法）を開発し、参照ケースで検証、Abaqusと比較。検証方法と技術文書を作成。</li></ul></div></li>
+    <li><span class="xp-date">2024年 · 6か月</span><div><h3>機械工学インターン — 修士研究</h3><p class="xp-place">カリフォルニア大学サンタバーバラ校（UCSB）、米国 <a class="xp-link" href="projects/ucsb-porous-media-ja.html">詳細 →</a></p><ul><li>試験プロトコルを定義し、数値モデルを参照データで検証。PythonとC/C++でデータ処理を自動化。Journal of Computational Physics（2026年）に掲載。</li></ul></div></li>
+    <li><span class="xp-date">2023 – 2024年</span><div><h3>個人プロジェクト — 有限要素解析</h3><p class="xp-place">パリ <a class="xp-link" href="projects/fea-beam-ja.html">詳細 →</a></p><ul><li>Abaqusによるはりの静的・動的解析（曲げ、応力、ひずみ）。解析解と比較し、CADと後処理を担当。</li></ul></div></li>
+    <li><span class="xp-date">2023 – 2024年</span><div><h3>メカトロニクスプロジェクト — 自動着陸脚</h3><p class="xp-place">Top Aéro（ソルボンヌ大学／アール・ゼ・メティエ） <a class="xp-link" href="projects/landing-gear-ja.html">詳細 →</a></p><ul><li>格納式の脚をSolidWorksで設計し、制御シーケンスと降下制御をプログラミング。</li></ul></div></li>
+    <li><span class="xp-date">2023年 · 4か月</span><div><h3>エンジニアリングインターン — 固体力学</h3><p class="xp-place">ジャン・ル・ロン・ダランベール研究所（ソルボンヌ大学） <a class="xp-link" href="projects/bem-acoustics-ja.html">詳細 →</a></p><ul><li>Pythonで自動シミュレーションツール（境界要素法）を開発し、参照ケースで検証、Abaqusと比較。検証方法と技術文書を作成。</li></ul></div></li>
     <li><span class="xp-date">2022年</span><div><h3>アトラクション・オペレーター</h3><p class="xp-place">ディズニーランド・パリ</p><ul><li>運用・安全手順に従ってアトラクションを運営。ライドシステムへの関心はここから始まりました。</li></ul></div></li>
-    <li><span class="xp-date">2021 – 2022年</span><div><h3>実験プロジェクト — 計測</h3><p class="xp-place">高等師範学校（ENS）、パリ <a class="xp-link" href="projects/lidar-afm.html">詳細 →</a></p><ul><li>飛行時間法による光速測定（LIDARの原理）、原子間力顕微鏡の製作と校正、CNES放物線飛行への提案。</li></ul></div></li>
-    <li><span class="xp-date">2021年 · 2か月</span><div><h3>研究インターン — 計測実験装置</h3><p class="xp-place">ナビエ研究所（エコール・デ・ポン・パリテック） <a class="xp-link" href="projects/gas-marbles.html">詳細 →</a></p><ul><li>計測実験装置を設計・製作。高速度カメラでの撮影とPythonによる信号処理。</li></ul></div></li>
-    <li><span class="xp-date">2020 – 2021年</span><div><h3>学士卒業プロジェクト — RF計測</h3><p class="xp-place">ESYCOM研究所（ギュスターヴ・エッフェル大学） <a class="xp-link" href="projects/antenna-reverberation.html">詳細 →</a></p><ul><li>残響室でベクトルネットワークアナライザを用いたアンテナの自動計測。MATLABで処理。</li></ul></div></li>
+    <li><span class="xp-date">2021 – 2022年</span><div><h3>実験プロジェクト — 計測</h3><p class="xp-place">高等師範学校（ENS）、パリ <a class="xp-link" href="projects/lidar-afm-ja.html">詳細 →</a></p><ul><li>飛行時間法による光速測定（LIDARの原理）、原子間力顕微鏡の製作と校正、CNES放物線飛行への提案。</li></ul></div></li>
+    <li><span class="xp-date">2021年 · 2か月</span><div><h3>研究インターン — 計測実験装置</h3><p class="xp-place">ナビエ研究所（エコール・デ・ポン・パリテック） <a class="xp-link" href="projects/gas-marbles-ja.html">詳細 →</a></p><ul><li>計測実験装置を設計・製作。高速度カメラでの撮影とPythonによる信号処理。</li></ul></div></li>
+    <li><span class="xp-date">2020 – 2021年</span><div><h3>学士卒業プロジェクト — RF計測</h3><p class="xp-place">ESYCOM研究所（ギュスターヴ・エッフェル大学） <a class="xp-link" href="projects/antenna-reverberation-ja.html">詳細 →</a></p><ul><li>残響室でベクトルネットワークアナライザを用いたアンテナの自動計測。MATLABで処理。</li></ul></div></li>
   </ol>
 </section>
 

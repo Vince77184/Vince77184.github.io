@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفاعل الموجات الدقيقة SAIREM MicroChem — فانسان بواتييه</title>
+<meta name="description" content="تشغيل مفاعل موجات دقيقة بقدرة 200 واط خطوة بخطوة: دفتر مختبر، محضر من عشر مراحل، تحليل السجلات، وصلة Modbus RS485.">
+<meta property="og:title" content="مفاعل الموجات الدقيقة SAIREM MicroChem — Vincent Poitier">
+<meta property="og:description" content="تشغيل مفاعل موجات دقيقة بقدرة 200 واط خطوة بخطوة: دفتر مختبر، محضر من عشر مراحل، تحليل السجلات، وصلة Modbus RS485.">
+<meta property="og:image" content="https://vince77184.github.io/images/microchem.jpg">
+<link rel="alternate" hreflang="en" href="bench-microchem.html">
+<link rel="alternate" hreflang="fr" href="bench-microchem-fr.html">
+<link rel="alternate" hreflang="es" href="bench-microchem-es.html">
+<link rel="alternate" hreflang="ja" href="bench-microchem-ja.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ar.html">فانسان بواتييه</a>
+    <nav>
+      <a href="../ar.html#work">العمل الحالي</a>
+      <span class="lang"><a href="bench-microchem.html" hreflang="en" lang="en">EN</a><a href="bench-microchem-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-microchem-es.html" hreflang="es" lang="es">ES</a><a href="bench-microchem-ja.html" hreflang="ja" lang="ja">日本語</a><b>عربي</b></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_AR.pdf">السيرة الذاتية</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ar.html#work">→ العودة إلى العمل الحالي</a></p>
+<p class="kicker">تشغيل · مختبر MSME (UMR 8208 CNRS)، جامعة غوستاف إيفل · 2026</p>
+<h1>مفاعل الموجات الدقيقة SAIREM MicroChem</h1>
+<p class="chips"><span class="chip">محضر التشغيل</span><span class="chip">معايير القبول</span><span class="chip">Modbus RS485</span><span class="chip">سلامة الموجات الدقيقة</span></p>
+<figure class="pcover"><img src="../images/microchem.jpg" alt="مفاعل الموجات الدقيقة SAIREM MicroChem"></figure>
+<div class="pgrid">
+  <section><h2>الملخص</h2><p>MicroChem مولّد موجات دقيقة بحالة صلبة (من 0 إلى 200 واط، نحو 2.45 غيغاهرتز) يغذّي تجويفًا رنّانًا، مع خيار مفاعل عالي الضغط وقياس للحرارة دون تلامس، ويُقاد من حاسوب ببرنامج GeneLink عبر Modbus RS485. يخدم أطروحة دكتوراه حول <b>التسخين بالموجات الدقيقة للأسرّة الحفّازة</b> (الإصلاح الجاف للميثان).</p><p>كان المصنّع قد ركّب النظام في 2025 لكنه لم يُستعمل فعليًا. تولّيت تشغيله وكتبت دفتر مختبر من 56 صفحة يجمع ما كان متفرقًا بين دليل بالإنجليزية وورقة تجارية وفيديوهات تركيب وملفات سجلات: الفيزياء، التركيب، السلامة، الإعدادات وإجراء الاختبار.</p>
+  <div class="callout"><p class="label">الجانب التجريبي</p><p>نظّمت التشغيل في <b>محضر من عشر مراحل</b>، لكل منها معيار قبول — لا تُعتمد المرحلة إلا إذا تحقق معيارها دون تأويل: E1 تحديد المعدات، E2 التوصيل دون تيار، E3 محطة التحكم، E4 اتصال Modbus، E5 التحقق من إعدادات المولّد، E6 سلسلة قياس الحرارة، E7 شروط السلامة، E8 أول إشعاع بقدرة منخفضة، E9 ضبط التجويف على حمل مرجعي، E10 أول اختبار صالح. وقبل أي تشغيل حلّلت سجلات تركيب 2025: حرارة ثابتة عند 199.8 °م على 2396 قراءة كانت تعني سلسلة قياس مشبعة لا عيّنة ساخنة، و245 انقطاعًا في USB أشارت إلى محوّل المنفذ التسلسلي.</p></div>
+  </section>
+  <aside class="keyres"><h3>النتائج الرئيسية</h3><ul><li>دفتر مختبر من 56 صفحة (v0.3): الفيزياء، السلامة، إجراء الاختبار</li><li>اجتياز المراحل E1–E3 (16 سبتمبر و24 نوفمبر 2026)؛ تليها وصلة Modbus</li><li>جدول أعطال من سجلات 2025: سلسلة حرارة مشبعة، انقطاعات USB، أعطال الأمان والاتصال</li><li>تحديد مشكلة البرنامج على آلة افتراضية ARM (بناء LabVIEW بتعليمات SSE) ← حاسوب Windows x86 مخصص</li></ul></aside>
+</div>
+<section><h2>المنهجية والمعادلات</h2><div class="math"><p>توازن القدرة عند التجويف، ونسبة الانعكاس، وكثافة القدرة الممتصة في مادة عازلة (\(\varepsilon''\): معامل الفقد):</p>$$P_{\text{abs}}=P_{\text{inc}}-P_{\text{ref}},\qquad |\Gamma|^{2}=\frac{P_{\text{ref}}}{P_{\text{inc}}},\qquad p_v=\omega\,\varepsilon_0\,\varepsilon''\,|E_{\text{rms}}|^{2},\quad \omega=2\pi f,\ f\approx2.45\ \mathrm{GHz}$$<p>التجويف غير المضبوط يعكس نحو نصف القدرة الواردة: هذه هي الحالة الابتدائية المتوقعة وليست عطلًا. يقلّل الضبط بالمخرج \(|\Gamma|^2\) قبل أي اختبار صالح.</p></div></section>
+<section><h2>الأشكال</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/microchem.jpg"><img src="../images/microchem.jpg" alt="الدليل الموجي والخط المحوري وموصلات تجويف MicroChem." loading="lazy"></a><figcaption>الدليل الموجي والخط المحوري وموصلات تجويف MicroChem.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-porosity-ar.html">→ منصة المسامية المفتوحة والكثافة الظاهرية</a><span></span></nav>
+</main>
+<footer class="wrap foot">© 2026 فانسان بواتييه</footer>
+</body>
+</html>

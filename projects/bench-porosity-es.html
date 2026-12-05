@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de porosidad abierta y densidad aparente — Vincent Poitier</title>
+<meta name="description" content="Medida de la porosidad abierta y la densidad aparente de materiales porosos pesando una cámara llena de gas a dos presiones.">
+<meta property="og:title" content="Banco de porosidad abierta y densidad aparente — Vincent Poitier">
+<meta property="og:description" content="Medida de la porosidad abierta y la densidad aparente de materiales porosos pesando una cámara llena de gas a dos presiones.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-poro-chamber.jpg">
+<link rel="alternate" hreflang="en" href="bench-porosity.html">
+<link rel="alternate" hreflang="fr" href="bench-porosity-fr.html">
+<link rel="alternate" hreflang="ja" href="bench-porosity-ja.html">
+<link rel="alternate" hreflang="ar" href="bench-porosity-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#work">Puesto actual</a>
+      <span class="lang"><a href="bench-porosity.html" hreflang="en" lang="en">EN</a><a href="bench-porosity-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="bench-porosity-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bench-porosity-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#work">← Volver al puesto actual</a></p>
+<p class="kicker">Banco de ensayo · Laboratorio MSME (UMR 8208 CNRS), Université Gustave Eiffel · 2026</p>
+<h1>Banco de porosidad abierta y densidad aparente</h1>
+<p class="chips"><span class="chip">Método presión/masa</span><span class="chip">PHI-X</span><span class="chip">Balanza de precisión</span><span class="chip">Muestra de verificación certificada</span></p>
+<figure class="pcover"><img src="../images/projects/bench-poro-chamber.jpg" alt="Banco de porosidad abierta y densidad aparente"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>El banco mide la <b>porosidad abierta</b> φ — la fracción del volumen formada por poros accesibles al gas — y la <b>densidad aparente</b> de una muestra porosa. Usa el método presión/masa de Salissou y Panneton: se pesa una cámara estanca llena de gas a dos presiones, vacía y luego con la muestra; la diferencia da el volumen de la fase sólida.</p>
+<p>Redacté el cuaderno de laboratorio de 24 páginas (versión 1.1): teoría, el porosímetro PHI-X, la balanza de precisión y su masa patrón de 2 kg, la muestra de verificación certificada, la seguridad bajo presión, el procedimiento y el uso de los resultados en RoKCell.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Todo se basa en diferencias de masa de unos pocos gramos, así que el cuaderno enumera cada fuente de error y su remedio: balanza calibrada con un patrón Troemner de 2 kg manipulado con guantes, equilibrio térmico antes de pesar (el método supone una transformación isoterma), control de fugas, dimensiones medidas con pie de rey, gas correcto declarado en el software (aire del compresor, mientras que el certificado de Mecanum se estableció con argón) y verificación con el cilindro de referencia certificado antes de medir.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Procedimiento con calibración de la balanza y muestra de verificación certificada</li><li>Fuentes de error y seguridad bajo presión documentadas</li><li>Cuaderno de laboratorio de 24 páginas (v1.1); los resultados alimentan la caracterización en RoKCell</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>Definiciones (\(V_t\): volumen total, \(V_s\): volumen de la fase sólida y de los poros cerrados):</p>$$\phi=\frac{V_t-V_s}{V_t}=1-\frac{V_s}{V_t},\qquad \rho=\frac{m_{\text{sample}}}{V_t}$$<p>Método presión/masa: masas \(M_1\dots M_4\) y presiones \(P_1\dots P_4\) de los cuatro estados (vacía y con muestra, dos presiones cada uno), constante del gas \(R\) (287 J/(kg·K) para el aire, 208 para el argón), temperatura \(T\), volumen de la cámara \(V\):</p>$$\phi=1-\frac{R\,T}{V_t}\left(\frac{M_2-M_1}{P_2-P_1}-\frac{M_4-M_3}{P_4-P_3}\right),\qquad \rho=\frac{M_3-M_1}{V_t}+\frac{(P_1-P_3)\,V+P_3V_s}{R\,T\,V_t}$$</div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/bench-poro-chamber.jpg"><img src="../images/projects/bench-poro-chamber.jpg" alt="Cámara de medida estanca con manómetro y acoplamiento rápido." loading="lazy"></a><figcaption>Cámara de medida estanca con manómetro y acoplamiento rápido.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-phix.jpg"><img src="../images/projects/bench-poro-phix.jpg" alt="Porosímetro PHI-X: regulador de presión y manómetro de presión de servicio." loading="lazy"></a><figcaption>Porosímetro PHI-X: regulador de presión y manómetro de presión de servicio.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-balance.jpg"><img src="../images/projects/bench-poro-balance.jpg" alt="Balanza de precisión Sartorius leída automáticamente por el software." loading="lazy"></a><figcaption>Balanza de precisión Sartorius leída automáticamente por el software.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-method.jpg"><img src="../images/projects/bench-poro-method.jpg" alt="Los cuatro estados de pesada del método presión/masa." loading="lazy"></a><figcaption>Los cuatro estados de pesada del método presión/masa.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-software.jpg"><img src="../images/projects/bench-poro-software.jpg" alt="Secuencia de medida guiada en el software PHI-X." loading="lazy"></a><figcaption>Secuencia de medida guiada en el software PHI-X.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-resistivity-es.html">← Banco de resistividad estática al flujo de aire</a><a class="next" href="bench-microchem-es.html">Reactor de microondas SAIREM MicroChem →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

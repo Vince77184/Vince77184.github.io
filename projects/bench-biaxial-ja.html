@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4軸二軸引張試験装置 — Vincent Poitier</title>
+<meta name="description" content="4本のサーボ駆動アームが試験片を二方向に引っ張り、その間に荷重を測定し、画像相関用カメラをハードウェアでトリガーします。">
+<meta property="og:title" content="4軸二軸引張試験装置 — Vincent Poitier">
+<meta property="og:description" content="4本のサーボ駆動アームが試験片を二方向に引っ張り、その間に荷重を測定し、画像相関用カメラをハードウェアでトリガーします。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-biax-overview.jpg">
+<link rel="alternate" hreflang="en" href="bench-biaxial.html">
+<link rel="alternate" hreflang="fr" href="bench-biaxial-fr.html">
+<link rel="alternate" hreflang="es" href="bench-biaxial-es.html">
+<link rel="alternate" hreflang="ar" href="bench-biaxial-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#work">現在の仕事</a>
+      <span class="lang"><a href="bench-biaxial.html" hreflang="en" lang="en">EN</a><a href="bench-biaxial-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-biaxial-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="bench-biaxial-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#work">← 現在の仕事へ戻る</a></p>
+<p class="kicker">試験装置 · MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 · 2026年</p>
+<h1>4軸二軸引張試験装置</h1>
+<p class="chips"><span class="chip">運動制御</span><span class="chip">Modbus TCP</span><span class="chip">NIデータ収集</span><span class="chip">カメラ同期</span><span class="chip">TestStand / LabVIEW / Python</span></p>
+<figure class="pcover"><img src="../images/projects/bench-biax-overview.jpg" alt="4軸二軸引張試験装置"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>この装置は試験片を直交する二方向に同時に引っ張ります。試験片の周りに十字に配置した4本のモーター駆動アームはそれぞれ専用のサーボドライブを持ち、同時に（等二軸引張）、軸ごとに、あるいは異なるストロークで動かせます。ボトルの延伸ブロー成形に近い条件（ガラス転移点をやや上回る約100 °Cに加熱し、高速で400〜500%延伸）でPETを調べるために作られ、放射光施設SOLEILでのX線散乱のその場測定にも使われました。</p>
+<p>2026年に制御ソフトウェア（<b>banc_auto</b>）を書き直しました。4台のFestoドライブは<b>Modbus TCP</b>で制御し、荷重はNIシャーシで取得、画像相関用カメラはNIシャーシのカウンタによって<b>ハードウェア同期</b>されています。新しい利用者が一人で試験できるよう、37ページの実験ノート（バージョン1.4）と引き渡し資料も作成しました。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>文字どおりの試運転作業です。各ドライブと動作ラインの確認、ロードセルの符号（圧縮が負、2026年10月15日に確認）、ゼロ点オフセット（約250 N、1秒間の風袋引きで除去）とノイズ（±5 N）の確認、そして荷重と画像が正確に一致するよう、NI 9237のデジタルフィルタによる<b>20 msの遅延</b>を補正しました。異常があれば安全停止モードがアームを止めます。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>新しい制御ソフトbanc_auto：Modbus TCPのドライブ、NIでの荷重取得、ハードウェアトリガーのカメラ</li><li>ロードセルの符号、ゼロ点、ノイズ、20 msのフィルタ遅延を評価・補正</li><li>37ページの実験ノート（v1.4）と自立利用のための引き渡し資料</li><li>2026年10月8日〜11月4日に試運転。以降、利用者の要望に応じてソフトをv6.17からv6.23へ</li><li>パンタグラフのひずみゲージ計装を準備（ゲージ発注済み、ブリッジとNI 9237の電力収支を計算）</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p><b>運動学</b>：アームの位置からひずみへ（伸長比 \(\lambda\)、公称ひずみと真ひずみ）：</p>$$\lambda=\frac{L_0+\Delta L}{L_0},\qquad \varepsilon_{\text{nom}}=\lambda-1,\qquad \varepsilon_{\text{true}}=\ln\lambda$$<p><b>応力</b>：非圧縮材料の公称応力と真応力（\(e_0\)、\(w_0\)：初期厚さと荷重を受ける幅）。十字形試験片では、対角線 \(L_0\) で切った半分の試験片の釣り合い：</p>$$\sigma_{\text{nom}}=\frac{F}{e_0w_0},\qquad \sigma_{x,\text{true}}=\frac{F_x\,\lambda_x}{e_0w_0},\qquad \sigma_{nn}=\frac{\lambda\sqrt2\,F}{e_0L_0}\ \ (\text{equibiaxial})$$<p><b>荷重</b>：HBM U93ロードセル（フルブリッジのホイートストンブリッジ、1 mV/Vで10 kN）をNI 9237で2000 Hzで読み取り。<b>カメラ</b>：画像 \(k\) はNIカウンタがPFI 0で一定周期でトリガーし、荷重と同じ時計に乗ります：</p>$$F=-10\,000\ \frac{U}{1\ \mathrm{mV/V}}\ \mathrm{N},\qquad t_k=t_0+\frac{k}{f_{\text{cam}}},\quad t_0=1\ \mathrm{s},\ f_{\text{cam}}=100\ \mathrm{fps},\qquad \tau_{\text{filter}}=\frac{40+5/512}{f_s}+4.5\ \mu\mathrm{s}\approx20\ \mathrm{ms}$$</div></section>
+<section><h2>試運転の記録と今後</h2>
+<div class="pgrid"><div>
+<p><b>2026年10月8日から11月4日</b>にかけて装置を試運転し、その後も利用者とともに制御ソフトを改良してきました。各バージョンは装置での実際のニーズに応えたものです：</p>
+<ul class="loglist">
+<li><b>v6.18</b>：すべての設定をインターフェースに集約、最小／最大付きの荷重リアルタイム表示、アーム速度のリアルタイム表示、各試験の最後に曲線入りのExcelブック。</li>
+<li><b>v6.19</b>：離れた場所からも読める<i>リアルタイム試験</i>ウィンドウ（荷重–時間、荷重–変位、残り時間、撮影枚数）、イベントマーカー、<b>荷重しきい値での自動停止</b>、破断検出、試験のまとめ、MATLABファイル。</li>
+<li><b>v6.20</b>：MATLABとPythonで読めるテキストファイル、試験ごとのREADME、Pythonの描画スクリプト（博士課程の学生の要望）。</li>
+<li><b>v6.21〜6.22</b>：外部利用者向けの英語インターフェース、各アームの位置・速度・加速度のリアルタイム表示、起動画面とデスクトップのアイコン。</li>
+<li><b>v6.23</b>：記録時の荷重平均化（ノイズは√N分の1）、各試験前に測定したノイズの記録、各アームの加速時間の測定。</li>
+</ul>
+<p><b>次：パンタグラフへのひずみゲージ。</b>ロードセルはアクチュエータのロッドに付いているため、パンタグラフの関節の摩擦も一緒に測ってしまいます。取り付けバーに貼ったフルブリッジのホイートストンブリッジ（向かい合う面の2枚のアクティブゲージで曲げを打ち消し、荷重のかからない鋼に貼った2枚の補償ゲージで熱膨張を打ち消す）によって、試験片のすぐそばで荷重を測ります。ゲージは発注済みで、NI 9237の電力収支も確認しました（2.5 Vで120 Ωのブリッジ4つには208 mWが必要ですが、モジュールは150 mWまでなので、励起電圧が約2.1 Vに下がるか、外部電源を使います）。</p>
+<p><b>その次：高速試験の復活。</b>博士研究での試験は25〜200 mm/s（0.3〜0.5秒で延伸）で行われていました。そこに戻るには、ドライブの高速動作テーブルと、毎秒あたりの位置取得数の増加が必要です。荷重（2000 Hz）とカメラ（毎秒100コマ）はすでに対応できます。</p>
+</div><div class="math">$$\frac{\Delta R}{R_0}=K\,\varepsilon,\qquad \frac{U_{\text{bridge}}}{U_{\text{exc}}}=\frac{K\,\varepsilon}{2}\ \ (\text{2 active + 2 compensating gauges}),\qquad F=E\,S\,\varepsilon$$$$\sigma_{\bar F}=\frac{\sigma_F}{\sqrt N}\ \ (N=20\ \text{at}\ 2000\ \mathrm{Hz}\to100\ \text{lines/s}),\qquad t_{\text{ramp}}=\frac{v}{a},\qquad \lambda\approx1+\frac{2d}{L_0}$$</div></div>
+</section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/bench-biax-overview.jpg"><img src="../images/projects/bench-biax-overview.jpg" alt="全体像：Festoサーボドライブ4台、十字形フレーム、ロードセル、ドライブ盤。" loading="lazy"></a><figcaption>全体像：Festoサーボドライブ4台、十字形フレーム、ロードセル、ドライブ盤。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-ring.jpg"><img src="../images/projects/bench-biax-ring.jpg" alt="リングライトの下の十字形試験片。画像相関の準備完了。" loading="lazy"></a><figcaption>リングライトの下の十字形試験片。画像相関の準備完了。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-top.jpg"><img src="../images/projects/bench-biax-top.jpg" alt="つかみ具とカメラがある中央プレートの上面。" loading="lazy"></a><figcaption>つかみ具とカメラがある中央プレートの上面。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-plate.jpg"><img src="../images/projects/bench-biax-plate.jpg" alt="観察窓付きの加熱チャンバーのプレート。" loading="lazy"></a><figcaption>観察窓付きの加熱チャンバーのプレート。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-biax-specimen.jpg"><img src="../images/projects/bench-biax-specimen.jpg" alt="十字形試験片の形状（CADと図面）。" loading="lazy"></a><figcaption>十字形試験片の形状（CADと図面）。</figcaption></figure></div></section>
+
+<nav class="pnav"><span></span><a class="next" href="bench-hotdisk-ja.html">熱物性測定装置 Hot Disk TPS 1500 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

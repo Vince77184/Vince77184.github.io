@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactor de microondas SAIREM MicroChem — Vincent Poitier</title>
+<meta name="description" content="Puesta en marcha paso a paso de un reactor de microondas de estado sólido de 200 W: cuaderno de laboratorio, acta en diez etapas, análisis de registros, enlace Modbus RS485.">
+<meta property="og:title" content="Reactor de microondas SAIREM MicroChem — Vincent Poitier">
+<meta property="og:description" content="Puesta en marcha paso a paso de un reactor de microondas de estado sólido de 200 W: cuaderno de laboratorio, acta en diez etapas, análisis de registros, enlace Modbus RS485.">
+<meta property="og:image" content="https://vince77184.github.io/images/microchem.jpg">
+<link rel="alternate" hreflang="en" href="bench-microchem.html">
+<link rel="alternate" hreflang="fr" href="bench-microchem-fr.html">
+<link rel="alternate" hreflang="ja" href="bench-microchem-ja.html">
+<link rel="alternate" hreflang="ar" href="bench-microchem-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#work">Puesto actual</a>
+      <span class="lang"><a href="bench-microchem.html" hreflang="en" lang="en">EN</a><a href="bench-microchem-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="bench-microchem-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bench-microchem-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#work">← Volver al puesto actual</a></p>
+<p class="kicker">Puesta en marcha · Laboratorio MSME (UMR 8208 CNRS), Université Gustave Eiffel · 2026</p>
+<h1>Reactor de microondas SAIREM MicroChem</h1>
+<p class="chips"><span class="chip">Acta de puesta en marcha</span><span class="chip">Criterios de aceptación</span><span class="chip">Modbus RS485</span><span class="chip">Seguridad de microondas</span></p>
+<figure class="pcover"><img src="../images/microchem.jpg" alt="Reactor de microondas SAIREM MicroChem"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>El MicroChem es un generador de microondas de estado sólido (0–200 W, unos 2,45 GHz) que alimenta una cavidad resonante, con opción de reactor de alta presión y medida de temperatura sin contacto, controlado desde un PC con el software GeneLink por Modbus RS485. Sirve a una tesis sobre el <b>calentamiento por microondas de lechos catalíticos</b> (reformado seco del metano).</p><p>El fabricante lo había instalado en 2025, pero nunca se había usado de verdad. Asumí su puesta en marcha y redacté un cuaderno de laboratorio de 56 páginas que reúne lo que estaba disperso entre un manual en inglés, una ficha comercial, vídeos de instalación y archivos de registro: física, instalación, seguridad, ajustes y realización de ensayos.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Estructuré la puesta en marcha como un <b>acta de diez etapas</b>, cada una con su criterio de aceptación — una etapa solo se valida si se cumple su criterio, sin interpretación: E1 identificación del material, E2 cableado sin tensión, E3 puesto de control, E4 comunicación Modbus, E5 verificación de la configuración del generador, E6 cadena de temperatura, E7 condiciones de seguridad, E8 primera emisión a baja potencia, E9 sintonía de la cavidad con carga de referencia, E10 primer ensayo utilizable. Antes de encender nada, analicé los registros de la instalación de 2025: una temperatura fija en 199,8 °C durante 2396 lecturas revelaba una cadena de medida saturada, no una muestra caliente, y 245 desconexiones USB apuntaban al adaptador serie.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Cuaderno de laboratorio de 56 páginas (v0.3): física, seguridad y procedimiento de ensayo</li><li>Etapas E1–E3 validadas (16 de septiembre y 24 de noviembre de 2026); después, el enlace Modbus</li><li>Tabla de averías a partir de los registros de 2025: cadena de temperatura saturada, desconexiones USB, fallos de enclavamiento y comunicación</li><li>Problema del software en máquina virtual ARM identificado (compilación LabVIEW SSE) → PC Windows x86 dedicado</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>Balance de potencia en la cavidad, tasa de reflexión y densidad de potencia absorbida por un material dieléctrico (\(\varepsilon''\): factor de pérdidas):</p>$$P_{\text{abs}}=P_{\text{inc}}-P_{\text{ref}},\qquad |\Gamma|^{2}=\frac{P_{\text{ref}}}{P_{\text{inc}}},\qquad p_v=\omega\,\varepsilon_0\,\varepsilon''\,|E_{\text{rms}}|^{2},\quad \omega=2\pi f,\ f\approx2.45\ \mathrm{GHz}$$<p>Una cavidad sin sintonizar refleja aproximadamente la mitad de la potencia incidente: es el estado de partida esperado, no una avería. La sintonía con el stub minimiza \(|\Gamma|^2\) antes de cualquier ensayo utilizable.</p></div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/microchem.jpg"><img src="../images/microchem.jpg" alt="Guía de ondas, línea coaxial y conectores de la cavidad MicroChem." loading="lazy"></a><figcaption>Guía de ondas, línea coaxial y conectores de la cavidad MicroChem.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-porosity-es.html">← Banco de porosidad abierta y densidad aparente</a><span></span></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

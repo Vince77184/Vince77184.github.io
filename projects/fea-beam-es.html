@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis por elementos finitos de una estructura cargada — Vincent Poitier</title>
+<meta name="description" content="Análisis estático y dinámico por elementos finitos de una viga cargada en Abaqus, comparado con soluciones analíticas.">
+<meta property="og:title" content="Análisis por elementos finitos de una estructura cargada — Vincent Poitier">
+<meta property="og:description" content="Análisis estático y dinámico por elementos finitos de una viga cargada en Abaqus, comparado con soluciones analíticas.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/fea.jpg">
+<link rel="alternate" hreflang="en" href="fea-beam.html">
+<link rel="alternate" hreflang="fr" href="fea-beam-fr.html">
+<link rel="alternate" hreflang="ja" href="fea-beam-ja.html">
+<link rel="alternate" hreflang="ar" href="fea-beam-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#projects">Todos los proyectos</a>
+      <span class="lang"><a href="fea-beam.html" hreflang="en" lang="en">EN</a><a href="fea-beam-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="fea-beam-ja.html" hreflang="ja" lang="ja">日本語</a><a href="fea-beam-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#projects">← Volver a los proyectos</a></p>
+<p class="kicker">Proyecto personal · París · oct. 2023 – feb. 2024</p>
+<h1>Análisis por elementos finitos de una estructura cargada</h1>
+<p class="chips"><span class="chip">Abaqus</span><span class="chip">Validación con soluciones analíticas</span><span class="chip">CAD</span></p>
+<figure class="pcover"><img src="../images/projects/fea.jpg" alt="Análisis por elementos finitos de una estructura cargada"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>Un proyecto para dominar el análisis por elementos finitos de principio a fin: modelar una viga cargada en Abaqus, realizar análisis estáticos y dinámicos y posprocesar flexión, tensiones y deformaciones. Cada resultado se comparó con la solución analítica de referencia antes de confiar en el modelo.</p>
+  <div class="callout"><p class="label">En el banco</p><p>El hábito que conservo de este proyecto: antes de cualquier modelo complejo, calcular un caso cuya respuesta se conoce, medir el error y refinar la malla hasta controlarlo. La figura de abajo reproduce la idea con un pequeño solver en tensión plana: la flecha en el extremo calculada por elementos finitos está a un 0,5 % del valor de Euler–Bernoulli (la pequeña diferencia es la deformación por cortante, que la teoría de vigas desprecia).</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Análisis estáticos y dinámicos comparados con soluciones analíticas</li><li>Metodología de convergencia de malla y validación</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>Sistema de elementos finitos y rigidez elemental:</p>$$\mathbf{K}\,\mathbf{u}=\mathbf{f},\qquad \mathbf{K}=\sum_e\int_{\Omega_e}\mathbf{B}^{T}\mathbf{D}\,\mathbf{B}\,d\Omega$$<p>Referencias analíticas para una viga en voladizo de longitud \(L\), rigidez a flexión \(EI\) y carga en el extremo \(P\):</p>$$\delta_{\text{tip}}=\frac{PL^{3}}{3EI},\qquad \sigma_{\max}=\frac{PL\,(h/2)}{I},\qquad \omega_n=\beta_n^{2}\sqrt{\frac{EI}{\rho A L^{4}}},\ \ \beta_1L\approx1.875$$</div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/fea.jpg"><img src="../images/projects/fea.jpg" alt="Viga en voladizo con carga en el extremo: tensión de von Mises en la malla deformada y comparación con la teoría de vigas (ilustración recalculada en Python)." loading="lazy"></a><figcaption>Viga en voladizo con carga en el extremo: tensión de von Mises en la malla deformada y comparación con la teoría de vigas (ilustración recalculada en Python).</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="landing-gear-es.html">← Tren de aterrizaje automatizado para un cohete tipo Falcon 9</a><span></span></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

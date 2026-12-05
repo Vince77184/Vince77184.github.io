@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réacteur micro-ondes SAIREM MicroChem — Vincent Poitier</title>
+<meta name="description" content="Mise en service pas à pas d&#x27;un réacteur micro-ondes à état solide de 200 W : cahier de laboratoire, procès-verbal en dix étapes, analyse des journaux, liaison Modbus RS485.">
+<meta property="og:title" content="Réacteur micro-ondes SAIREM MicroChem — Vincent Poitier">
+<meta property="og:description" content="Mise en service pas à pas d&#x27;un réacteur micro-ondes à état solide de 200 W : cahier de laboratoire, procès-verbal en dix étapes, analyse des journaux, liaison Modbus RS485.">
+<meta property="og:image" content="https://vince77184.github.io/images/microchem.jpg">
+<link rel="alternate" hreflang="en" href="bench-microchem.html">
+<link rel="alternate" hreflang="es" href="bench-microchem-es.html">
+<link rel="alternate" hreflang="ja" href="bench-microchem-ja.html">
+<link rel="alternate" hreflang="ar" href="bench-microchem-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../fr.html">Vincent Poitier</a>
+    <nav>
+      <a href="../fr.html#work">Poste actuel</a>
+      <span class="lang"><a href="bench-microchem.html" hreflang="en" lang="en">EN</a><b>FR</b><a href="bench-microchem-es.html" hreflang="es" lang="es">ES</a><a href="bench-microchem-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bench-microchem-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_FR.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../fr.html#work">← Retour au poste actuel</a></p>
+<p class="kicker">Mise en service · Laboratoire MSME (UMR 8208 CNRS), Université Gustave Eiffel · 2026</p>
+<h1>Réacteur micro-ondes SAIREM MicroChem</h1>
+<p class="chips"><span class="chip">Procès-verbal de mise en service</span><span class="chip">Critères d'acceptation</span><span class="chip">Modbus RS485</span><span class="chip">Sécurité micro-ondes</span></p>
+<figure class="pcover"><img src="../images/microchem.jpg" alt="Réacteur micro-ondes SAIREM MicroChem"></figure>
+<div class="pgrid">
+  <section><h2>Résumé</h2><p>Le MicroChem est un générateur micro-ondes à état solide (0–200 W, environ 2,45 GHz) qui alimente une cavité résonnante, avec une option réacteur haute pression et une mesure de température sans contact, piloté depuis un PC par le logiciel GeneLink en Modbus RS485. Il sert une thèse sur le <b>chauffage micro-ondes de lits catalytiques</b> (reformage sec du méthane).</p><p>Le système avait été installé par le fabricant en 2025 mais jamais vraiment utilisé. J'ai repris sa mise en service et rédigé un cahier de laboratoire de 56 pages qui rassemble ce qui était dispersé entre une notice en anglais, une fiche commerciale, des vidéos d'installation et des fichiers de journalisation : physique, installation, sécurité, réglages et conduite d'essai.</p>
+  <div class="callout"><p class="label">Côté expérimental</p><p>J'ai structuré la mise en service en un <b>procès-verbal de dix étapes</b>, chacune avec son critère d'acceptation — une étape n'est validée que si son critère est satisfait, sans interprétation : E1 identification du matériel, E2 câblage hors tension, E3 poste de pilotage, E4 communication Modbus, E5 contrôle de la configuration du générateur, E6 chaîne de température, E7 conditions de sécurité, E8 premier rayonnement à faible puissance, E9 accord de la cavité sur charge de référence, E10 premier essai exploitable. Avant toute mise sous tension, j'ai dépouillé les journaux de l'installation de 2025 : une température figée à 199,8 °C sur 2 396 relevés révélait une chaîne de mesure saturée, pas un échantillon chaud, et 245 décrochages USB désignaient l'adaptateur série.</p></div>
+  </section>
+  <aside class="keyres"><h3>Résultats clés</h3><ul><li>Cahier de laboratoire de 56 pages (v0.3) : physique, sécurité, conduite d'essai</li><li>Étapes E1–E3 validées (16 septembre et 24 novembre 2026) ; liaison Modbus ensuite</li><li>Tableau des pannes tiré des journaux 2025 : chaîne de température saturée, décrochages USB, défauts d'interlock et de communication</li><li>Problème du logiciel sous machine virtuelle ARM identifié (compilation LabVIEW SSE) → PC Windows x86 dédié</li></ul></aside>
+</div>
+<section><h2>Méthode et équations</h2><div class="math"><p>Bilan de puissance à la cavité, taux de réflexion et densité de puissance absorbée par un matériau diélectrique (\(\varepsilon''\) : facteur de pertes) :</p>$$P_{\text{abs}}=P_{\text{inc}}-P_{\text{ref}},\qquad |\Gamma|^{2}=\frac{P_{\text{ref}}}{P_{\text{inc}}},\qquad p_v=\omega\,\varepsilon_0\,\varepsilon''\,|E_{\text{rms}}|^{2},\quad \omega=2\pi f,\ f\approx2.45\ \mathrm{GHz}$$<p>Une cavité non accordée réfléchit environ la moitié de la puissance incidente : c'est l'état de départ attendu, pas une panne. L'accord au stub minimise \(|\Gamma|^2\) avant tout essai exploitable.</p></div></section>
+<section><h2>Figures</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/microchem.jpg"><img src="../images/microchem.jpg" alt="Guide d&#x27;ondes, ligne coaxiale et connectique de la cavité MicroChem." loading="lazy"></a><figcaption>Guide d'ondes, ligne coaxiale et connectique de la cavité MicroChem.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-porosity-fr.html">← Banc de porosité ouverte et masse volumique apparente</a><span></span></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

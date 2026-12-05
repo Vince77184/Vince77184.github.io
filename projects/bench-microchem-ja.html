@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIREM MicroChem マイクロ波反応装置 — Vincent Poitier</title>
+<meta name="description" content="200 W固体素子マイクロ波反応装置の段階的な試運転：実験ノート、10段階の試運転記録、ログ解析、Modbus RS485通信。">
+<meta property="og:title" content="SAIREM MicroChem マイクロ波反応装置 — Vincent Poitier">
+<meta property="og:description" content="200 W固体素子マイクロ波反応装置の段階的な試運転：実験ノート、10段階の試運転記録、ログ解析、Modbus RS485通信。">
+<meta property="og:image" content="https://vince77184.github.io/images/microchem.jpg">
+<link rel="alternate" hreflang="en" href="bench-microchem.html">
+<link rel="alternate" hreflang="fr" href="bench-microchem-fr.html">
+<link rel="alternate" hreflang="es" href="bench-microchem-es.html">
+<link rel="alternate" hreflang="ar" href="bench-microchem-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#work">現在の仕事</a>
+      <span class="lang"><a href="bench-microchem.html" hreflang="en" lang="en">EN</a><a href="bench-microchem-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-microchem-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="bench-microchem-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#work">← 現在の仕事へ戻る</a></p>
+<p class="kicker">試運転 · MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 · 2026年</p>
+<h1>SAIREM MicroChem マイクロ波反応装置</h1>
+<p class="chips"><span class="chip">試運転記録</span><span class="chip">合否基準</span><span class="chip">Modbus RS485</span><span class="chip">マイクロ波の安全</span></p>
+<figure class="pcover"><img src="../images/microchem.jpg" alt="SAIREM MicroChem マイクロ波反応装置"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>MicroChemは、共振キャビティに電力を供給する固体素子マイクロ波発生器（0〜200 W、約2.45 GHz）で、高圧反応器オプションと非接触温度測定を備え、GeneLinkソフトウェアからModbus RS485で制御します。<b>触媒層のマイクロ波加熱</b>（メタンのドライリフォーミング）に関する博士研究で使われます。</p><p>装置は2025年にメーカーが設置したものの、実際にはほとんど使われていませんでした。私は試運転を引き継ぎ、英語のマニュアル、販売資料、設置動画、ログファイルに散らばっていた情報を一冊にまとめた56ページの実験ノートを作成しました。物理、設置、安全、パラメータ設定、試験手順を収めています。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>試運転を<b>10段階の記録</b>として構成し、各段階に合否基準を設けました。基準を満たさない限り、解釈の余地なく合格とはしません。E1 機器の確認、E2 無通電での配線、E3 制御用PC、E4 Modbus通信、E5 発生器の設定確認、E6 温度計測系、E7 安全条件、E8 低出力での初照射、E9 標準負荷でのキャビティ整合、E10 最初の有効な試験。電源を入れる前に2025年の設置時のログを解析しました。2,396回の記録で199.8 °Cに固定された温度は、試料が熱いのではなく計測系が飽和していたことを示し、245回のUSB切断はシリアル変換器が原因であることを示していました。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>56ページの実験ノート（v0.3）：物理、安全、試験手順</li><li>E1〜E3を合格（2026年9月16日・11月24日）。次はModbus通信</li><li>2025年のログから故障表を作成：温度計測系の飽和、USB切断、インターロックと通信の異常</li><li>ARM仮想マシン上での制御ソフトの問題を特定（LabVIEWのSSEビルド）→ 専用のx86 Windows PCへ</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>キャビティでの電力収支、反射率、誘電体材料が吸収する電力密度（\(\varepsilon''\)：損失係数）：</p>$$P_{\text{abs}}=P_{\text{inc}}-P_{\text{ref}},\qquad |\Gamma|^{2}=\frac{P_{\text{ref}}}{P_{\text{inc}}},\qquad p_v=\omega\,\varepsilon_0\,\varepsilon''\,|E_{\text{rms}}|^{2},\quad \omega=2\pi f,\ f\approx2.45\ \mathrm{GHz}$$<p>整合していないキャビティは入射電力のおよそ半分を反射します。これは故障ではなく、想定された初期状態です。有効な試験の前に、スタブによる整合で\(|\Gamma|^2\)を最小化します。</p></div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/microchem.jpg"><img src="../images/microchem.jpg" alt="MicroChemキャビティの導波管、同軸線路、コネクタ。" loading="lazy"></a><figcaption>MicroChemキャビティの導波管、同軸線路、コネクタ。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-porosity-ja.html">← 開孔多孔度とかさ密度の測定装置</a><span></span></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujos en medios porosos reactivos — Vincent Poitier</title>
+<meta name="description" content="Simulación con interfaz nítida de la precipitación y la disolución en medios porosos sobre mallas quadtree adaptativas. Publicado en el Journal of Computational Physics.">
+<meta property="og:title" content="Flujos en medios porosos reactivos — Vincent Poitier">
+<meta property="og:description" content="Simulación con interfaz nítida de la precipitación y la disolución en medios porosos sobre mallas quadtree adaptativas. Publicado en el Journal of Computational Physics.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/jcp-grid.jpg">
+<link rel="alternate" hreflang="en" href="ucsb-porous-media.html">
+<link rel="alternate" hreflang="fr" href="ucsb-porous-media-fr.html">
+<link rel="alternate" hreflang="ja" href="ucsb-porous-media-ja.html">
+<link rel="alternate" hreflang="ar" href="ucsb-porous-media-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#projects">Todos los proyectos</a>
+      <span class="lang"><a href="ucsb-porous-media.html" hreflang="en" lang="en">EN</a><a href="ucsb-porous-media-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="ucsb-porous-media-ja.html" hreflang="ja" lang="ja">日本語</a><a href="ucsb-porous-media-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#projects">← Volver a los proyectos</a></p>
+<p class="kicker">Trabajo de fin de máster · Universidad de California, Santa Bárbara · 2024 (6 meses)</p>
+<h1>Flujos en medios porosos reactivos</h1>
+<p class="chips"><span class="chip">Modelo numérico</span><span class="chip">Validación en benchmark</span><span class="chip">Publicado</span></p>
+<figure class="pcover"><img src="../images/projects/jcp-grid.jpg" alt="Flujos en medios porosos reactivos"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>Cuando los minerales precipitan o se disuelven dentro de una roca porosa o de un filtro, los propios poros cambian de forma — y con ellos la permeabilidad y la manera en que fluye el fluido. Esto es clave para el almacenamiento de carbono, la geotermia, la filtración de agua o la catálisis. Durante mi trabajo de máster en el grupo del Prof. Frédéric Gibou en UC Santa Bárbara, trabajé en un método numérico que sigue esta evolución con una interfaz sólido–líquido <b>nítida</b>, sobre <b>mallas quadtree adaptativas</b> que solo se refinan donde hace falta.</p>
+<p>El trabajo dio lugar a un artículo como primer autor: <a href="https://doi.org/10.1016/j.jcp.2026.115533"><i>A Sharp Numerical Approach for Modeling Flows in Reactive Porous Media</i></a>, V. Poitier, E. Bayat, K. Hernandez Leyva, A. Sauret, F. Gibou — Journal of Computational Physics, 2026.</p>
+  <div class="callout"><p class="label">En el banco</p><p>El método se <b>validó primero con un benchmark conocido</b> (disolución de un grano de calcita, comparada con varios códigos publicados) y después se comprobó la <b>convergencia de malla</b> en la unión de dos granos en crecimiento. Definí estos protocolos de ensayo, comparé el modelo con datos de referencia y automaticé todo el posprocesado en Python y C/C++ — el mismo reflejo que aplico hoy a los bancos de ensayo: ningún resultado es fiable antes de compararlo con una referencia.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Interfaz nítida en malla adaptativa: unos 100 000 puntos en lugar de una malla fina uniforme</li><li>Validado con un benchmark de disolución publicado y con estudios de convergencia de malla</li><li>Reproduce la permeabilidad efectiva, la tortuosidad y los perfiles de velocidad a escala de poro cuando los poros se cierran</li></ul><div class="cta col"><a class="btn" href="https://doi.org/10.1016/j.jcp.2026.115533">Leer el artículo (DOI)</a></div></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>Flujo en los poros: Navier–Stokes incompresible,</p>$$\rho_l\left(\frac{\partial \mathbf{v}}{\partial t}+\mathbf{v}\cdot\nabla\mathbf{v}\right)=-\nabla p+\mu_l\,\Delta\mathbf{v},\qquad \nabla\cdot\mathbf{v}=0 \quad\text{in }\Omega_l$$<p>Transporte de la especie disuelta (advección–difusión):</p>$$\frac{\partial C}{\partial t}+\mathbf{v}\cdot\nabla C=D_l\,\Delta C$$<p>En la interfaz sólido–líquido móvil \(\Gamma(t)\), el balance de masa da una condición de Stefan para la velocidad de la interfaz, que se sigue con una función level-set \(\phi\):</p>$$\mathbf{v}_\Gamma\cdot\mathbf{n}\approx-D_l\,\nabla C\cdot\mathbf{n},\qquad \frac{\partial\phi}{\partial t}+\mathbf{v}_\Gamma\cdot\nabla\phi=0$$<p>Los regímenes se exploran mediante los números de Péclet, Damköhler y Reynolds, \(\mathrm{Pe}=UL/D_l\), \(\mathrm{Da}=kL/D_l\), \(\mathrm{Re}=\rho_l UL/\mu_l\).</p></div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/jcp-grid.jpg"><img src="../images/projects/jcp-grid.jpg" alt="Malla quadtree adaptativa refinada alrededor de los granos en crecimiento (círculos blancos: interfaces)." loading="lazy"></a><figcaption>Malla quadtree adaptativa refinada alrededor de los granos en crecimiento (círculos blancos: interfaces).</figcaption></figure><figure class="pfig"><a href="../images/projects/jcp-network.jpg"><img src="../images/projects/jcp-network.jpg" alt="Caminos de flujo en la red de poros de un medio poroso que precipita." loading="lazy"></a><figcaption>Caminos de flujo en la red de poros de un medio poroso que precipita.</figcaption></figure><figure class="pfig wide"><a href="../images/projects/jcp-benchmark.jpg"><img src="../images/projects/jcp-benchmark.jpg" alt="Benchmark: área del grano y velocidad de disolución en el tiempo, comparadas con códigos publicados." loading="lazy"></a><figcaption>Benchmark: área del grano y velocidad de disolución en el tiempo, comparadas con códigos publicados.</figcaption></figure><figure class="pfig"><a href="../images/projects/jcp-velocity.jpg"><img src="../images/projects/jcp-velocity.jpg" alt="Campos de velocidad y concentración entre dos granos que se unen." loading="lazy"></a><figcaption>Campos de velocidad y concentración entre dos granos que se unen.</figcaption></figure><figure class="pfig"><a href="../images/projects/jcp-curves.jpg"><img src="../images/projects/jcp-curves.jpg" alt="Evolución del caudal, la porosidad y la tortuosidad para varios niveles de malla." loading="lazy"></a><figcaption>Evolución del caudal, la porosidad y la tortuosidad para varios niveles de malla.</figcaption></figure></div></section>
+
+<nav class="pnav"><span></span><a class="next" href="bem-acoustics-es.html">Elementos de contorno para la difracción acústica →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

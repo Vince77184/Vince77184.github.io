@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIREM MicroChem Microwave Reactor — Vincent Poitier</title>
+<meta name="description" content="Commissioning a 200 W solid-state microwave reactor step by step: lab notebook, ten-step commissioning record, log analysis, Modbus RS485 link.">
+<meta property="og:title" content="SAIREM MicroChem Microwave Reactor — Vincent Poitier">
+<meta property="og:description" content="Commissioning a 200 W solid-state microwave reactor step by step: lab notebook, ten-step commissioning record, log analysis, Modbus RS485 link.">
+<meta property="og:image" content="https://vince77184.github.io/images/microchem.jpg">
+<link rel="alternate" hreflang="fr" href="bench-microchem-fr.html">
+<link rel="alternate" hreflang="es" href="bench-microchem-es.html">
+<link rel="alternate" hreflang="ja" href="bench-microchem-ja.html">
+<link rel="alternate" hreflang="ar" href="bench-microchem-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../index.html">Vincent Poitier</a>
+    <nav>
+      <a href="../index.html#work">Current work</a>
+      <span class="lang"><b>EN</b><a href="bench-microchem-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-microchem-es.html" hreflang="es" lang="es">ES</a><a href="bench-microchem-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bench-microchem-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../index.html#work">← Back to current work</a></p>
+<p class="kicker">Commissioning · MSME laboratory (UMR 8208 CNRS), Université Gustave Eiffel · 2026</p>
+<h1>SAIREM MicroChem Microwave Reactor</h1>
+<p class="chips"><span class="chip">Commissioning record</span><span class="chip">Acceptance criteria</span><span class="chip">Modbus RS485</span><span class="chip">Microwave safety</span></p>
+<figure class="pcover"><img src="../images/microchem.jpg" alt="SAIREM MicroChem Microwave Reactor"></figure>
+<div class="pgrid">
+  <section><h2>Summary</h2><p>The MicroChem is a solid-state microwave generator (0–200 W, about 2.45 GHz) feeding a resonant cavity, with a high-pressure reactor option and contactless temperature measurement, driven from a PC through the GeneLink software over Modbus RS485. It serves a PhD on <b>microwave heating of catalytic beds</b> (dry reforming of methane).</p><p>The system had been installed by the manufacturer in 2025 but never really used. I took over its commissioning and wrote a 56-page lab notebook that gathers what was scattered between an English manual, a sales sheet, installation videos and log files: physics, installation, safety, parameter settings and test procedure.</p>
+  <div class="callout"><p class="label">On the bench</p><p>I structured the commissioning as a <b>record of ten steps</b>, each with its own acceptance criterion — a step only counts as passed if its criterion is met, without interpretation: E1 hardware identification, E2 cabling with power off, E3 control station, E4 Modbus communication, E5 generator configuration check, E6 temperature chain, E7 safety conditions, E8 first low-power emission, E9 cavity tuning on a reference load, E10 first usable test. Before powering anything, I decoded the 2025 installation logs: a temperature frozen at 199.8 °C over 2,396 readings was a saturated measurement chain, not a hot sample, and 245 USB drop-outs pointed to the serial adapter.</p></div>
+  </section>
+  <aside class="keyres"><h3>Key results</h3><ul><li>56-page lab notebook (v0.3) with physics, safety and test procedure</li><li>Steps E1–E3 passed (16 September and 24 November 2026); Modbus link next</li><li>Fault table from the 2025 logs: saturated temperature chain, USB drop-outs, interlock and communication faults</li><li>Control software issue on an ARM virtual machine identified (LabVIEW SSE build) → dedicated x86 Windows PC</li></ul></aside>
+</div>
+<section><h2>Method &amp; equations</h2><div class="math"><p>Power balance at the cavity, reflection ratio, and the power density absorbed by a dielectric material (\(\varepsilon''\): loss factor):</p>$$P_{\text{abs}}=P_{\text{inc}}-P_{\text{ref}},\qquad |\Gamma|^{2}=\frac{P_{\text{ref}}}{P_{\text{inc}}},\qquad p_v=\omega\,\varepsilon_0\,\varepsilon''\,|E_{\text{rms}}|^{2},\quad \omega=2\pi f,\ f\approx2.45\ \mathrm{GHz}$$<p>An untuned cavity reflects about half of the incident power: this is the expected starting state, not a fault. Tuning with the stub minimises \(|\Gamma|^2\) before any usable test.</p></div></section>
+<section><h2>Figures</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/microchem.jpg"><img src="../images/microchem.jpg" alt="Waveguide, coaxial line and connectors of the MicroChem cavity." loading="lazy"></a><figcaption>Waveguide, coaxial line and connectors of the MicroChem cavity.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-porosity.html">← Open Porosity and Bulk Density Bench</a><span></span></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

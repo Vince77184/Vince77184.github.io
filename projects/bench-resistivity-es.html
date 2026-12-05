@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de resistividad estática al flujo de aire — Vincent Poitier</title>
+<meta name="description" content="Medida de la resistividad estática al flujo de aire de materiales porosos con un flujo laminar controlado (método estático ISO 9053-1).">
+<meta property="og:title" content="Banco de resistividad estática al flujo de aire — Vincent Poitier">
+<meta property="og:description" content="Medida de la resistividad estática al flujo de aire de materiales porosos con un flujo laminar controlado (método estático ISO 9053-1).">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-resist-setup.jpg">
+<link rel="alternate" hreflang="en" href="bench-resistivity.html">
+<link rel="alternate" hreflang="fr" href="bench-resistivity-fr.html">
+<link rel="alternate" hreflang="ja" href="bench-resistivity-ja.html">
+<link rel="alternate" hreflang="ar" href="bench-resistivity-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#work">Puesto actual</a>
+      <span class="lang"><a href="bench-resistivity.html" hreflang="en" lang="en">EN</a><a href="bench-resistivity-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="bench-resistivity-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bench-resistivity-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#work">← Volver al puesto actual</a></p>
+<p class="kicker">Banco de ensayo · Laboratorio MSME (UMR 8208 CNRS), Université Gustave Eiffel · 2026</p>
+<h1>Banco de resistividad estática al flujo de aire</h1>
+<p class="chips"><span class="chip">ISO 9053-1</span><span class="chip">Ley de Darcy</span><span class="chip">AcoustiFlow</span><span class="chip">Medida en dos caras</span></p>
+<figure class="pcover"><img src="../images/projects/bench-resist-setup.jpg" alt="Banco de resistividad estática al flujo de aire"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>Un flujo de aire laminar, lento y perfectamente controlado atraviesa la muestra y se mide la caída de presión entre sus dos caras: cuanto más «frena» el material el aire, mayor es su resistividad σ. Junto con la porosidad abierta, σ es una de las dos entradas de primer orden necesarias para identificar los modelos de materiales porosos a partir de las medidas en tubo de impedancia.</p>
+<p>Redacté el cuaderno de laboratorio de 36 páginas (versión 2.1): teoría, el resistivímetro AcoustiFlow y su compresor, las dos geometrías de muestra, el procedimiento (cara A y luego cara B), los controles del resultado y su uso en el software de caracterización RoKCell.</p>
+  <div class="callout"><p class="label">En el banco</p><p>El cuaderno insiste en lo que hace fiable el valor: mantenerse en el <b>régimen de Darcy</b> (caída de presión proporcional a la velocidad), medir a varias velocidades y llevar el resultado a la referencia de 0,5 mm/s de la norma, registrar temperatura y presión (la viscosidad del aire varía alrededor de un 0,3 % por °C), medir las dos caras de cada muestra y contrastar σ con la estimación obtenida de las medidas acústicas.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Procedimiento conforme al método estático ISO 9053-1, dos caras por muestra</li><li>Registro de temperatura y presión y conversión a la permeabilidad intrínseca k₀</li><li>Cuaderno de laboratorio de 36 páginas (v2.1) con resolución de problemas y ficha de sesión</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>La norma ISO 9053-1 define tres magnitudes encadenadas para una muestra de espesor \(e\) y sección \(S\), atravesada por un caudal \(Q\) (velocidad \(v=Q/S\)) con una caída de presión \(\Delta P\):</p>$$R=\frac{\Delta P}{Q},\qquad R_s=R\,S=\frac{\Delta P}{v},\qquad \sigma=\frac{R_s}{e}=\frac{\Delta P}{v\,e}\quad[\mathrm{N\,s\,m^{-4}}]$$<p>A muy baja velocidad, el flujo sigue la ley de Darcy; σ está ligada a la permeabilidad viscosa estática \(k_0\), la magnitud verdaderamente intrínseca (\(\eta\approx1{,}8\times10^{-5}\) Pa·s para el aire):</p>$$\mathbf{v}=-\frac{k_0}{\eta}\,\nabla P\quad\Longrightarrow\quad\frac{\Delta P}{e}=\sigma\,v,\qquad \sigma=\frac{\eta}{k_0}$$</div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/bench-resist-setup.jpg"><img src="../images/projects/bench-resist-setup.jpg" alt="El banco: resistivímetro AcoustiFlow y portamuestras." loading="lazy"></a><figcaption>El banco: resistivímetro AcoustiFlow y portamuestras.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-resist-meter.jpg"><img src="../images/projects/bench-resist-meter.jpg" alt="Resistivímetro AcoustiFlow." loading="lazy"></a><figcaption>Resistivímetro AcoustiFlow.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-resist-holder.jpg"><img src="../images/projects/bench-resist-holder.jpg" alt="Portamuestras y rejilla de soporte." loading="lazy"></a><figcaption>Portamuestras y rejilla de soporte.</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-resist-compressor.jpg"><img src="../images/projects/bench-resist-compressor.jpg" alt="Compresor silencioso que alimenta el banco (8 bar máx.)." loading="lazy"></a><figcaption>Compresor silencioso que alimenta el banco (8 bar máx.).</figcaption></figure><figure class="pfig wide"><a href="../images/projects/bench-resist-results.jpg"><img src="../images/projects/bench-resist-results.jpg" alt="Medida a varias velocidades de aire y pantalla de resultados." loading="lazy"></a><figcaption>Medida a varias velocidades de aire y pantalla de resultados.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-impedance-tube-es.html">← Tubo de impedancia — absorción acústica</a><a class="next" href="bench-porosity-es.html">Banco de porosidad abierta y densidad aparente →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

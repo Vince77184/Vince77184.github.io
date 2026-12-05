@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falcon 9型ロケットの自動着陸脚 — Vincent Poitier</title>
+<meta name="description" content="SolidWorksで設計した格納式の着陸脚と、プログラムした展開シーケンスおよび降下制御。">
+<meta property="og:title" content="Falcon 9型ロケットの自動着陸脚 — Vincent Poitier">
+<meta property="og:description" content="SolidWorksで設計した格納式の着陸脚と、プログラムした展開シーケンスおよび降下制御。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/falcon9-legs.jpg">
+<link rel="alternate" hreflang="en" href="landing-gear.html">
+<link rel="alternate" hreflang="fr" href="landing-gear-fr.html">
+<link rel="alternate" hreflang="es" href="landing-gear-es.html">
+<link rel="alternate" hreflang="ar" href="landing-gear-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#projects">プロジェクト一覧</a>
+      <span class="lang"><a href="landing-gear.html" hreflang="en" lang="en">EN</a><a href="landing-gear-fr.html" hreflang="fr" lang="fr">FR</a><a href="landing-gear-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="landing-gear-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#projects">← プロジェクト一覧へ戻る</a></p>
+<p class="kicker">メカトロニクスプロジェクト · 学生団体Top Aéro（ソルボンヌ大学／アール・ゼ・メティエ） · 2023〜2024年</p>
+<h1>Falcon 9型ロケットの自動着陸脚</h1>
+<p class="chips"><span class="chip">メカトロニクス</span><span class="chip">CAD</span><span class="chip">制御</span></p>
+<figure class="pcover"><img src="../images/projects/falcon9-legs.jpg" alt="Falcon 9型ロケットの自動着陸脚"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>再使用型のFalcon 9第1段に着想を得て、私たちの学生団体は自分の脚で着陸するロケットに取り組みました。私は<b>格納式の脚</b>をSolidWorksで設計し、<b>展開シーケンス</b>と<b>降下制御</b>をプログラムしました。上昇中は脚を格納し、設定高度を下回ると展開し、接地時にロックします。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>実際のアトラクションやロボットシステムの課題の小型版です。毎回正しいタイミングで展開しなければならない機構、負荷に合わせて選定したアクチュエータ、リアルタイムで読むセンサー、そして安全な状態に戻るシーケンス。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>SolidWorksで設計した格納式の脚</li><li>展開シーケンスと降下制御をプログラム</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>展開は、測定高度 \(h(t)\) で動く状態機械です：上昇 → 降下 → \(h<h_d\) で展開 → 接地。アクチュエータは荷重に抗して脚を保持しなければなりません：</p>$$\tau_{\text{act}}\geq m\,g\,\ell\,\sin\theta,\qquad \theta\in[0,\theta_{\max}]$$<p>降下は基準速度プロファイルの周りでフィードバック制御します。たとえばPID型の制御則：</p>$$u(t)=K_p\,e(t)+K_i\int_0^t e\,d\tau+K_d\,\dot e(t),\qquad e=v_{\text{ref}}(h)-v$$</div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/landing-gear-logic.jpg"><img src="../images/projects/landing-gear-logic.jpg" alt="脚の機構と展開ロジック（模式図）。" loading="lazy"></a><figcaption>脚の機構と展開ロジック（模式図）。</figcaption></figure><figure class="pfig"><a href="../images/projects/falcon9-legs.jpg"><img src="../images/projects/falcon9-legs.jpg" alt="実物：着陸後、4本の着陸脚で立つFalcon 9第1段。写真：SpaceX、CC0。" loading="lazy"></a><figcaption>実物：着陸後、4本の着陸脚で立つFalcon 9第1段。写真：SpaceX、CC0。</figcaption></figure><figure class="pfig"><a href="../images/projects/falcon9-full.jpg"><img src="../images/projects/falcon9-full.jpg" alt="LZ-1に着陸したFalcon 9第1段。写真：SpaceX、CC0（パブリックドメイン）。" loading="lazy"></a><figcaption>LZ-1に着陸したFalcon 9第1段。写真：SpaceX、CC0（パブリックドメイン）。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="faraday-waves-ja.html">← 重力と閉じ込められたファラデー波</a><a class="next" href="fea-beam-ja.html">荷重を受ける構造物の有限要素解析 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

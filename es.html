@@ -97,7 +97,7 @@
         <p class="tag">Plataforma · Organización · Hoja de ruta</p>
         <h3>Construir la plataforma experimental del MSME</h3>
         <p>Los bancos del laboratorio — acústica de materiales porosos, térmica, procesado y mecánica de polímeros, procesos por microondas, cámaras compartidas — están repartidos en dos edificios. Dirijo el proyecto que los reúne: reglas de funcionamiento, carta de uso y organigrama; y un informe sobre los locales necesarios (electricidad, aire comprimido, carga del suelo, seguridad contra incendios) entregado a la presidencia de la universidad.</p>
-        <p>También preparo las próximas adquisiciones con los investigadores, por ejemplo un equipo de medida en estado fundido para seguir la viscosidad intrínseca del PET reciclado, comparado con un método en disolución y con una colaboración con otro laboratorio antes de proponerlo a la dirección.</p>
+        <p>También preparo las próximas adquisiciones con los investigadores, por ejemplo para la viscosidad intrínseca del PET reciclado: comparé cinco vías (viscosimetría capilar en disolución, dos sistemas automáticos en disolución, dos equipos en estado fundido y una colaboración con otro laboratorio) y recomendé un plastómetro de fluidez sin disolventes.</p>
       </div>
     </article>
 
@@ -108,7 +108,7 @@
         <h3>Banco de tracción biaxial de 4 ejes</h3>
         <p>Cuatro servoaccionamientos Festo controlados por Modbus TCP, medida de fuerza NI y sincronización de cámara para correlación de imágenes. Escribí las secuencias de ensayo automatizadas (Python, LabVIEW, NI TestStand) con un modo de repliegue seguro, y después un cuaderno de laboratorio y un paquete de entrega para que un nuevo usuario pueda usar el banco solo.</p>
         <p>El software de control ha crecido con sus usuarios (banc_auto v6.17 → v6.23): curvas fuerza–tiempo y fuerza–desplazamiento en directo, posición, velocidad y aceleración de los brazos en directo, parada automática por umbral de fuerza y detección de rotura, exportación a MATLAB y Python, interfaz en inglés para usuarios externos. En curso: <b>galgas extensométricas en el pantógrafo</b> para medir la fuerza justo en la probeta y eliminar el rozamiento de la medida.</p>
-        <p class="flinks"><a href="projects/bench-biaxial.html">Detalles del banco (inglés) →</a></p>
+        <p class="flinks"><a href="projects/bench-biaxial-es.html">Detalles del banco →</a></p>
       </div>
     </article>
 
@@ -118,8 +118,8 @@
         <p class="tag">Puesta en marcha · Recepción</p>
         <h3>Analizador térmico Hot Disk TPS 1500</h3>
         <p>Puesto en marcha en las instalaciones de un socio industrial: recepción del fabricante, verificación con un material de referencia certificado y un plan de ensayos de repetibilidad, deriva y muestras de referencia antes de su entrada en servicio.</p>
-        <p>En paralelo, requisitos de instalación para unos quince equipos (trifásica 400 V, aire a 8 bar, agua de refrigeración, carga del suelo de 2 t, seguridad contra incendios) y comparación de proveedores en Francia, Suiza y el Reino Unido (de 17 a 100 k€), presentada al comité de dirección.</p>
-        <p class="flinks"><a href="projects/bench-hotdisk.html">Detalles de la puesta en marcha (inglés) →</a></p>
+        <p>En paralelo, requisitos de instalación para unos quince equipos (trifásica 400 V, aire a 8 bar, agua de refrigeración, carga del suelo de 2 t, seguridad contra incendios) y comparación de proveedores en Francia, Suiza y el Reino Unido (de 17 a 100 k€), presentada al comité de dirección. Ahora dirijo la parte experimental del proyecto HeatTransferID: protocolo de medida, muestras de referencia y el siguiente paso — <b>secuencias automáticas en temperatura y presión</b>, controlando el criostato y el vacío desde el software Hot Disk.</p>
+        <p class="flinks"><a href="projects/bench-hotdisk-es.html">Detalles de la puesta en marcha →</a></p>
       </div>
     </article>
 
@@ -133,7 +133,7 @@
         <p class="tag">Procedimientos · Calidad</p>
         <h3>Procedimientos de ensayo normalizados</h3>
         <p>Cuatro procedimientos escritos a partir de las normas y de ensayos reales en los bancos: tubo de impedancia (ISO 10534-2), resistividad al flujo de aire (ISO 9053-1), porosidad abierta y conductividad térmica por fuente plana transitoria (ISO 22007-2). Cada uno cubre el método, los criterios de aceptación, los controles de calidad y la resolución de problemas, para que los resultados sean comparables sea quien sea el operador.</p>
-        <p class="flinks"><a href="projects/bench-impedance-tube.html">Tubo de impedancia →</a> <a href="projects/bench-resistivity.html">Resistividad →</a> <a href="projects/bench-porosity.html">Porosidad →</a> <a href="projects/bench-hotdisk.html">Térmica →</a></p>
+        <p class="flinks"><a href="projects/bench-impedance-tube-es.html">Tubo de impedancia →</a> <a href="projects/bench-resistivity-es.html">Resistividad →</a> <a href="projects/bench-porosity-es.html">Porosidad →</a> <a href="projects/bench-hotdisk-es.html">Térmica →</a></p>
       </div>
     </article>
 
@@ -142,7 +142,8 @@
       <div>
         <p class="tag">Revisión previa al arranque · Comunicación industrial</p>
         <h3>Banco de reactor de microondas</h3>
-        <p>Revisión técnica de un banco SAIREM MicroChem (0–200 W de estado sólido, 2,45 GHz) antes de su arranque: inventario del material, documentación, software de control y su enlace Modbus RTU / RS485, además de una guía para principiantes para el equipo.</p>
+        <p>Estoy poniendo en marcha un reactor de microondas SAIREM MicroChem (0–200 W de estado sólido, 2,45 GHz) que sirve a una tesis sobre el calentamiento por microondas de lechos catalíticos. Redacté un cuaderno de laboratorio de 56 páginas con un <b>acta de puesta en marcha en diez etapas</b> (E1 → E10), cada una con su criterio de aceptación — desde la identificación del material y el cableado hasta el enlace Modbus RS485, la cadena de temperatura, los enclavamientos de seguridad, la primera emisión a baja potencia y la sintonía de la cavidad. Antes de encender nada, analicé los registros de la instalación de 2025 para identificar las averías probables (cadena de temperatura saturada, desconexiones USB).</p>
+        <p class="flinks"><a href="projects/bench-microchem-es.html">Acta de puesta en marcha →</a></p>
       </div>
     </article>
   </div>
@@ -166,9 +167,9 @@
   <div class="wrap">
     <p class="label">04 — Proyectos</p>
     <h2>Prácticas y proyectos</h2>
-    <p class="sub">Haz clic en un proyecto para verlo todo: resumen, lado experimental, ecuaciones y figuras (páginas en inglés).</p>
+    <p class="sub">Haz clic en un proyecto para verlo todo: resumen, lado experimental, ecuaciones y figuras.</p>
     <div class="grid">
-      <article class="card"><a class="card-link" href="projects/ucsb-porous-media.html">
+      <article class="card"><a class="card-link" href="projects/ucsb-porous-media-es.html">
         <img src="images/projects/jcp-network.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2024 · UC Santa Bárbara, EE. UU.</p>
         <p class="tagline">Numérico · Validado · Publicado</p>
@@ -176,7 +177,7 @@
         <p class="ctext">Simulación con interfaz nítida, validada en un benchmark, artículo como primer autor en J. Comput. Phys.</p>
         <span class="more">Ver el proyecto →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/landing-gear.html">
+      <article class="card"><a class="card-link" href="projects/landing-gear-es.html">
         <img src="images/projects/falcon9-legs.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2023–2024 · Top Aéro, Sorbonne / Arts et Métiers</p>
         <p class="tagline">Mecatrónica · Control</p>
@@ -184,7 +185,7 @@
         <p class="ctext">Patas retráctiles en SolidWorks, secuencia de despliegue y control del descenso.</p>
         <span class="more">Ver el proyecto →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/bem-acoustics.html">
+      <article class="card"><a class="card-link" href="projects/bem-acoustics-es.html">
         <img src="images/projects/card-bem.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2023 · Institut d'Alembert, Sorbonne</p>
         <p class="tagline">Herramienta numérica · Validada con soluciones exactas</p>
@@ -192,7 +193,7 @@
         <p class="ctext">Solver BEM escrito desde cero en Python, comparado con soluciones analíticas y con Abaqus.</p>
         <span class="more">Ver el proyecto →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/fea-beam.html">
+      <article class="card"><a class="card-link" href="projects/fea-beam-es.html">
         <img src="images/projects/fea.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2023–2024 · Proyecto personal</p>
         <p class="tagline">Abaqus · Validación</p>
@@ -200,7 +201,7 @@
         <p class="ctext">Análisis estático y dinámico de una viga cargada, comparado con soluciones analíticas.</p>
         <span class="more">Ver el proyecto →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/gas-marbles.html">
+      <article class="card"><a class="card-link" href="projects/gas-marbles-es.html">
         <img src="images/projects/card-navier.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2021 · Laboratorio Navier, École des Ponts</p>
         <p class="tagline">Banco experimental · Cámara rápida</p>
@@ -208,7 +209,7 @@
         <p class="ctext">Banco diseñado y montado, filmado a más de 1000 imágenes/s, procesado de imágenes en Python.</p>
         <span class="more">Ver el proyecto →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/antenna-reverberation.html">
+      <article class="card"><a class="card-link" href="projects/antenna-reverberation-es.html">
         <img src="images/projects/card-antenna.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2020–2021 · ESYCOM, Université Gustave Eiffel</p>
         <p class="tagline">Medidas RF · Adquisición automatizada</p>
@@ -216,7 +217,7 @@
         <p class="ctext">Barridos automatizados con analizador de redes, procesado en MATLAB, eficiencia de 1,2 a 3,2 GHz.</p>
         <span class="more">Ver el proyecto →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/lidar-afm.html">
+      <article class="card"><a class="card-link" href="projects/lidar-afm-es.html">
         <img src="images/projects/card-lidar.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2021–2022 · École Normale Supérieure</p>
         <p class="tagline">Instrumentación · Incertidumbres</p>
@@ -224,7 +225,7 @@
         <p class="ctext">Velocidad de la luz con un 3,5 % de error por tiempo de vuelo; AFM construido y calibrado.</p>
         <span class="more">Ver el proyecto →</span>
       </a></article>
-      <article class="card"><a class="card-link" href="projects/faraday-waves.html">
+      <article class="card"><a class="card-link" href="projects/faraday-waves-es.html">
         <img src="images/projects/faraday-photo.jpg" alt="" loading="lazy" width="800" height="600">
         <p class="when">2021 · ENS, vuelos parabólicos del CNES</p>
         <p class="tagline">Diseño experimental · Microgravedad</p>
@@ -240,16 +241,16 @@
   <p class="label">05 — Experiencia</p>
   <h2>Mi trayectoria en detalle</h2>
   <ol class="xp">
-    <li><span class="xp-date">2026 – hoy</span><div><h3>Ingeniero de ensayos y puesta en marcha — Plataforma experimental</h3><p class="xp-place">Laboratorio MSME (UMR 8208 CNRS), Université Gustave Eiffel <a class="xp-link" href="#work">Detalles →</a></p><ul><li><b>Responsable operativo del proyecto de plataforma experimental del MSME</b> (desde nov. 2026): reglas y carta de uso, informe sobre los locales para la presidencia de la universidad, hoja de ruta 2026–2027.</li><li>Responsable de los bancos de ensayo del laboratorio (acústica, permeabilidad, térmica, ensayos mecánicos multiaxiales): explotación, mantenimiento preventivo y correctivo, GMAO.</li><li>Puesta en marcha de un analizador térmico Hot Disk TPS 1500 en las instalaciones de un socio industrial: recepción del fabricante, patrón certificado, plan de ensayos de repetibilidad y deriva.</li><li>Banco de tracción biaxial de 4 ejes: servoaccionamientos Festo por Modbus TCP, medida de fuerza NI, sincronización de cámara; secuencias automatizadas en Python, LabVIEW y TestStand con modo de repliegue seguro.</li><li>4 procedimientos de ensayo ISO (de 24 a 50 páginas); requisitos de instalación para ~15 equipos; proveedores en Francia, Suiza y el Reino Unido; comité de dirección.</li></ul></div></li>
+    <li><span class="xp-date">2026 – hoy</span><div><h3>Ingeniero de ensayos y puesta en marcha — Plataforma experimental</h3><p class="xp-place">Laboratorio MSME (UMR 8208 CNRS), Université Gustave Eiffel <a class="xp-link" href="#work">Detalles →</a></p><ul><li><b>Responsable operativo del proyecto de plataforma experimental del MSME</b> (desde nov. 2026): reglas y carta de uso, informe sobre los locales para la presidencia de la universidad, hoja de ruta 2026–2027.</li><li>Responsable de los bancos de ensayo del laboratorio (acústica, permeabilidad, térmica, ensayos mecánicos multiaxiales): explotación, mantenimiento preventivo y correctivo, GMAO.</li><li>Puesta en marcha de un analizador térmico Hot Disk TPS 1500 en las instalaciones de un socio industrial: recepción del fabricante, patrón certificado, plan de ensayos de repetibilidad y deriva.</li><li>Banco de tracción biaxial de 4 ejes: servoaccionamientos Festo por Modbus TCP, medida de fuerza NI, sincronización de cámara; secuencias automatizadas en Python, LabVIEW y TestStand con modo de repliegue seguro.</li><li>4 procedimientos de ensayo ISO (de 24 a 50 páginas); requisitos de instalación para ~15 equipos; proveedores en Francia, Suiza y el Reino Unido; comité de dirección.</li><li>Puesta en marcha de un reactor de microondas SAIREM MicroChem: cuaderno de 56 páginas, acta en diez etapas con criterios de aceptación, enlace Modbus RS485.</li><li>Responsable de la parte experimental del proyecto térmico HeatTransferID; participante en el congreso SAPEM 2026 (acústica de materiales poroelásticos).</li></ul></div></li>
     <li><span class="xp-date">2024 – 2026</span><div><h3>Profesor de matemáticas</h3><p class="xp-place">Lycée-collège Maurice Rondeau, Bussy-Saint-Georges</p><ul><li>Explicar con claridad conceptos técnicos, organizar el trabajo y hacer el seguimiento de cada alumno.</li></ul></div></li>
-    <li><span class="xp-date">2024 · 6 meses</span><div><h3>Prácticas de ingeniería mecánica — trabajo de máster</h3><p class="xp-place">Universidad de California, Santa Bárbara (UCSB), EE. UU. <a class="xp-link" href="projects/ucsb-porous-media.html">Detalles →</a></p><ul><li>Definición de protocolos de ensayo y validación de un modelo numérico con datos de referencia; procesado automatizado en Python y C/C++. Publicado en el Journal of Computational Physics (2026).</li></ul></div></li>
-    <li><span class="xp-date">2023 – 2024</span><div><h3>Proyecto personal — Análisis por elementos finitos</h3><p class="xp-place">París <a class="xp-link" href="projects/fea-beam.html">Detalles →</a></p><ul><li>Análisis estático y dinámico en Abaqus de una viga cargada (flexión, tensiones, deformaciones), comparado con soluciones analíticas; CAD y posprocesado.</li></ul></div></li>
-    <li><span class="xp-date">2023 – 2024</span><div><h3>Proyecto de mecatrónica — Tren de aterrizaje automatizado</h3><p class="xp-place">Asociación Top Aéro, Sorbonne Université / Arts et Métiers <a class="xp-link" href="projects/landing-gear.html">Detalles →</a></p><ul><li>Diseño de las patas retráctiles (SolidWorks) y programación de la secuencia de control y del control del descenso.</li></ul></div></li>
-    <li><span class="xp-date">2023 · 4 meses</span><div><h3>Prácticas de ingeniería — Mecánica de sólidos</h3><p class="xp-place">Institut Jean le Rond d'Alembert, Sorbonne Université <a class="xp-link" href="projects/bem-acoustics.html">Detalles →</a></p><ul><li>Herramienta de simulación automatizada en Python (elementos de contorno), validada en casos de referencia y comparada con Abaqus; metodología de validación y documentación.</li></ul></div></li>
+    <li><span class="xp-date">2024 · 6 meses</span><div><h3>Prácticas de ingeniería mecánica — trabajo de máster</h3><p class="xp-place">Universidad de California, Santa Bárbara (UCSB), EE. UU. <a class="xp-link" href="projects/ucsb-porous-media-es.html">Detalles →</a></p><ul><li>Definición de protocolos de ensayo y validación de un modelo numérico con datos de referencia; procesado automatizado en Python y C/C++. Publicado en el Journal of Computational Physics (2026).</li></ul></div></li>
+    <li><span class="xp-date">2023 – 2024</span><div><h3>Proyecto personal — Análisis por elementos finitos</h3><p class="xp-place">París <a class="xp-link" href="projects/fea-beam-es.html">Detalles →</a></p><ul><li>Análisis estático y dinámico en Abaqus de una viga cargada (flexión, tensiones, deformaciones), comparado con soluciones analíticas; CAD y posprocesado.</li></ul></div></li>
+    <li><span class="xp-date">2023 – 2024</span><div><h3>Proyecto de mecatrónica — Tren de aterrizaje automatizado</h3><p class="xp-place">Asociación Top Aéro, Sorbonne Université / Arts et Métiers <a class="xp-link" href="projects/landing-gear-es.html">Detalles →</a></p><ul><li>Diseño de las patas retráctiles (SolidWorks) y programación de la secuencia de control y del control del descenso.</li></ul></div></li>
+    <li><span class="xp-date">2023 · 4 meses</span><div><h3>Prácticas de ingeniería — Mecánica de sólidos</h3><p class="xp-place">Institut Jean le Rond d'Alembert, Sorbonne Université <a class="xp-link" href="projects/bem-acoustics-es.html">Detalles →</a></p><ul><li>Herramienta de simulación automatizada en Python (elementos de contorno), validada en casos de referencia y comparada con Abaqus; metodología de validación y documentación.</li></ul></div></li>
     <li><span class="xp-date">2022</span><div><h3>Operador de atracciones</h3><p class="xp-place">Disneyland París</p><ul><li>Operación de atracciones siguiendo los procedimientos de explotación y seguridad — donde nació mi interés por los sistemas de atracciones.</li></ul></div></li>
-    <li><span class="xp-date">2021 – 2022</span><div><h3>Proyectos de laboratorio — Instrumentación</h3><p class="xp-place">École Normale Supérieure, París <a class="xp-link" href="projects/lidar-afm.html">Detalles →</a></p><ul><li>Medida de la velocidad de la luz por tiempo de vuelo (principio del LIDAR); microscopio de fuerza atómica construido y calibrado; propuesta para los vuelos parabólicos del CNES.</li></ul></div></li>
-    <li><span class="xp-date">2021 · 2 meses</span><div><h3>Prácticas de investigación — Banco instrumentado</h3><p class="xp-place">Laboratorio Navier, École des Ponts ParisTech <a class="xp-link" href="projects/gas-marbles.html">Detalles →</a></p><ul><li>Diseño y montaje de un banco instrumentado; adquisición con cámara rápida y procesado de señal en Python.</li></ul></div></li>
-    <li><span class="xp-date">2020 – 2021</span><div><h3>Proyecto de grado — Medidas RF</h3><p class="xp-place">Laboratorio ESYCOM, Université Gustave Eiffel <a class="xp-link" href="projects/antenna-reverberation.html">Detalles →</a></p><ul><li>Medidas automatizadas de antenas con un analizador vectorial de redes en cámara reverberante; procesado en MATLAB.</li></ul></div></li>
+    <li><span class="xp-date">2021 – 2022</span><div><h3>Proyectos de laboratorio — Instrumentación</h3><p class="xp-place">École Normale Supérieure, París <a class="xp-link" href="projects/lidar-afm-es.html">Detalles →</a></p><ul><li>Medida de la velocidad de la luz por tiempo de vuelo (principio del LIDAR); microscopio de fuerza atómica construido y calibrado; propuesta para los vuelos parabólicos del CNES.</li></ul></div></li>
+    <li><span class="xp-date">2021 · 2 meses</span><div><h3>Prácticas de investigación — Banco instrumentado</h3><p class="xp-place">Laboratorio Navier, École des Ponts ParisTech <a class="xp-link" href="projects/gas-marbles-es.html">Detalles →</a></p><ul><li>Diseño y montaje de un banco instrumentado; adquisición con cámara rápida y procesado de señal en Python.</li></ul></div></li>
+    <li><span class="xp-date">2020 – 2021</span><div><h3>Proyecto de grado — Medidas RF</h3><p class="xp-place">Laboratorio ESYCOM, Université Gustave Eiffel <a class="xp-link" href="projects/antenna-reverberation-es.html">Detalles →</a></p><ul><li>Medidas automatizadas de antenas con un analizador vectorial de redes en cámara reverberante; procesado en MATLAB.</li></ul></div></li>
   </ol>
 </section>
 

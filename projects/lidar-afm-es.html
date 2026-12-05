@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIDAR por tiempo de vuelo y un AFM casero — Vincent Poitier</title>
+<meta name="description" content="Medida de la velocidad de la luz por tiempo de vuelo (el principio del LIDAR) y construcción de un microscopio de fuerza atómica con componentes sencillos.">
+<meta property="og:title" content="LIDAR por tiempo de vuelo y un AFM casero — Vincent Poitier">
+<meta property="og:description" content="Medida de la velocidad de la luz por tiempo de vuelo (el principio del LIDAR) y construcción de un microscopio de fuerza atómica con componentes sencillos.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/card-lidar.jpg">
+<link rel="alternate" hreflang="en" href="lidar-afm.html">
+<link rel="alternate" hreflang="fr" href="lidar-afm-fr.html">
+<link rel="alternate" hreflang="ja" href="lidar-afm-ja.html">
+<link rel="alternate" hreflang="ar" href="lidar-afm-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#projects">Todos los proyectos</a>
+      <span class="lang"><a href="lidar-afm.html" hreflang="en" lang="en">EN</a><a href="lidar-afm-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="lidar-afm-ja.html" hreflang="ja" lang="ja">日本語</a><a href="lidar-afm-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#projects">← Volver a los proyectos</a></p>
+<p class="kicker">Proyectos de laboratorio · École Normale Supérieure, París · 2021–2022 · con F. Barbier-Chebbah</p>
+<h1>LIDAR por tiempo de vuelo y un AFM casero</h1>
+<p class="chips"><span class="chip">Instrumentación</span><span class="chip">Análisis de incertidumbres</span><span class="chip">Calibración</span></p>
+<figure class="pcover"><img src="../images/projects/card-lidar.jpg" alt="LIDAR por tiempo de vuelo y un AFM casero"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p><b>LIDAR.</b> Un LED de infrarrojo cercano (870 nm) envía pulsos cuadrados a través de dos lentes hacia un fotodiodo; un osciloscopio mide el retardo. Así es exactamente como los LIDAR de los robots móviles miden distancias. Una primera medida dio una velocidad tres veces demasiado alta: los retardos de los cables y la electrónica añadían un desfase constante. Lo eliminamos desplazando las placas ópticas y ajustando la <b>pendiente</b> distancia–tiempo.</p>
+<p><b>AFM.</b> En el Fablab de la ENS construimos un microscopio de fuerza atómica con un diapasón, un actuador piezoeléctrico y un acelerómetro, lo calibramos y medimos la fuerza externa más pequeña que puede detectar.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Ambos proyectos buscan una medida que se pueda defender: elegir la forma de la señal para afinar la lectura del tiempo, enfocar el haz para trabajar a grandes distancias, <b>propagar las incertidumbres</b> en cada magnitud, calibrar el acelerómetro (escalón de 2g → 1 V) y comprobar que el tiempo de adquisición supera el tiempo de establecimiento del resonador antes de trazar un diagrama de Bode.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>c medida con un 3,5 % de error con un banco sencillo, tras eliminar un sesgo sistemático</li><li>Diapasón caracterizado: f₀ = 2,063 kHz, Q ≈ 258, τ ≈ 20 ms</li><li>Medida de fuerza con el AFM con error relativo inferior al 1 % por encima de 5 mN</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p><b>Tiempo de vuelo</b> — velocidad e incertidumbre:</p>$$c=\frac{\Delta x}{\Delta t},\qquad \frac{U(c)}{c}=\sqrt{\left(\frac{U(\Delta x)}{\Delta x}\right)^2+\left(\frac{U(\Delta t)}{\Delta t}\right)^2}$$<p>El ajuste \(\Delta x=c\,\Delta t+b\) elimina el desfase \(b\) y da \(c_{\text{exp}}=(2{,}89\pm0{,}12)\times10^{8}\ \mathrm{m\,s^{-1}}\), a un 3,5 % del valor de referencia.</p><p><b>AFM</b> — el diapasón es un oscilador forzado y amortiguado; una fuerza punta–muestra \(F_{\text{in}}=AX+B\dot X\) desplaza su resonancia y su factor de calidad:</p>$$\ddot X+\frac{\gamma}{m}\dot X+\frac{k}{m}X=\frac{F_{\text{ext}}}{m},\qquad \omega_0=\sqrt{k/m},\quad Q=\frac{\omega_0 m}{\gamma},\qquad \omega_0'^2=\frac{k-A}{m}$$</div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/lidar-setup.jpg"><img src="../images/projects/lidar-setup.jpg" alt="Montaje de tiempo de vuelo: generador, LED IR, dos lentes, fotodiodo, osciloscopio." loading="lazy"></a><figcaption>Montaje de tiempo de vuelo: generador, LED IR, dos lentes, fotodiodo, osciloscopio.</figcaption></figure><figure class="pfig"><a href="../images/projects/lidar-scope.jpg"><img src="../images/projects/lidar-scope.jpg" alt="Osciloscopio: pulso cuadrado emitido (amarillo) y señal del fotodiodo (azul)." loading="lazy"></a><figcaption>Osciloscopio: pulso cuadrado emitido (amarillo) y señal del fotodiodo (azul).</figcaption></figure><figure class="pfig"><a href="../images/projects/lidar-fit.jpg"><img src="../images/projects/lidar-fit.jpg" alt="Distancia frente a tiempo de vuelo con barras de error y ajuste lineal: la pendiente es c." loading="lazy"></a><figcaption>Distancia frente a tiempo de vuelo con barras de error y ajuste lineal: la pendiente es c.</figcaption></figure><figure class="pfig"><a href="../images/projects/afm-setup.jpg"><img src="../images/projects/afm-setup.jpg" alt="Principio del AFM: diapasón excitado por un actuador piezoeléctrico y leído por un acelerómetro." loading="lazy"></a><figcaption>Principio del AFM: diapasón excitado por un actuador piezoeléctrico y leído por un acelerómetro.</figcaption></figure><figure class="pfig"><a href="../images/projects/afm-photo.jpg"><img src="../images/projects/afm-photo.jpg" alt="Nuestro AFM casero en el Fablab de la ENS." loading="lazy"></a><figcaption>Nuestro AFM casero en el Fablab de la ENS.</figcaption></figure><figure class="pfig"><a href="../images/projects/afm-table.jpg"><img src="../images/projects/afm-table.jpg" alt="Parámetros medidos y calculados con incertidumbres (f₀ = 2,063 kHz, Q ≈ 258)." loading="lazy"></a><figcaption>Parámetros medidos y calculados con incertidumbres (f₀ = 2,063 kHz, Q ≈ 258).</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="antenna-reverberation-es.html">← Eficiencia de antenas en cámara reverberante</a><a class="next" href="faraday-waves-es.html">Gravedad y ondas de Faraday confinadas →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

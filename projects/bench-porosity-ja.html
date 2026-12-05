@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開孔多孔度とかさ密度の測定装置 — Vincent Poitier</title>
+<meta name="description" content="ガスを満たしたチャンバーを2つの圧力で秤量し、多孔質材料の開孔多孔度とかさ密度を測定。">
+<meta property="og:title" content="開孔多孔度とかさ密度の測定装置 — Vincent Poitier">
+<meta property="og:description" content="ガスを満たしたチャンバーを2つの圧力で秤量し、多孔質材料の開孔多孔度とかさ密度を測定。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-poro-chamber.jpg">
+<link rel="alternate" hreflang="en" href="bench-porosity.html">
+<link rel="alternate" hreflang="fr" href="bench-porosity-fr.html">
+<link rel="alternate" hreflang="es" href="bench-porosity-es.html">
+<link rel="alternate" hreflang="ar" href="bench-porosity-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#work">現在の仕事</a>
+      <span class="lang"><a href="bench-porosity.html" hreflang="en" lang="en">EN</a><a href="bench-porosity-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-porosity-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="bench-porosity-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#work">← 現在の仕事へ戻る</a></p>
+<p class="kicker">試験装置 · MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 · 2026年</p>
+<h1>開孔多孔度とかさ密度の測定装置</h1>
+<p class="chips"><span class="chip">圧力／質量法</span><span class="chip">PHI-X</span><span class="chip">精密天秤</span><span class="chip">認証済みの確認用試料</span></p>
+<figure class="pcover"><img src="../images/projects/bench-poro-chamber.jpg" alt="開孔多孔度とかさ密度の測定装置"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>この装置は、多孔質試料の<b>開孔多孔度</b>φ（ガスが届く細孔が占める体積の割合）と<b>かさ密度</b>を測ります。SalissouとPannetonの圧力／質量法を用います。密閉チャンバーにガスを満たし、空の状態と試料を入れた状態で、それぞれ2つの圧力で秤量します。その差から固体部分の体積が求まります。</p>
+<p>24ページの実験ノート（バージョン1.1）を作成しました。理論、PHI-X多孔度計、精密天秤と2 kgの標準分銅、認証済みの確認用試料、加圧下の安全、手順、RoKCellでの結果の利用。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>すべては数グラムの質量差に基づくため、ノートではあらゆる誤差要因とその対策を挙げています。手袋で扱う2 kgのTroemner分銅による天秤の校正、秤量前の熱平衡（等温過程を前提とするため）、漏れの確認、ノギスでの試料寸法の測定、ソフトウェアでの正しいガスの指定（コンプレッサーの空気を使う一方、Mecanumの証明書はアルゴンで作成）、そして測定前の認証済み基準円柱での確認。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>天秤の校正と認証済み確認用試料を含む手順</li><li>誤差要因と加圧下の安全を文書化</li><li>24ページの実験ノート（v1.1）。結果はRoKCellでの特性評価に利用</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>定義（\(V_t\)：全体積、\(V_s\)：固体部分と閉じた細孔の体積）：</p>$$\phi=\frac{V_t-V_s}{V_t}=1-\frac{V_s}{V_t},\qquad \rho=\frac{m_{\text{sample}}}{V_t}$$<p>圧力／質量法：4つの状態（空と試料あり、それぞれ2つの圧力）の質量 \(M_1\dots M_4\) と圧力 \(P_1\dots P_4\)、ガス定数 \(R\)（空気は287 J/(kg·K)、アルゴンは208）、温度 \(T\)、チャンバー体積 \(V\)：</p>$$\phi=1-\frac{R\,T}{V_t}\left(\frac{M_2-M_1}{P_2-P_1}-\frac{M_4-M_3}{P_4-P_3}\right),\qquad \rho=\frac{M_3-M_1}{V_t}+\frac{(P_1-P_3)\,V+P_3V_s}{R\,T\,V_t}$$</div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/bench-poro-chamber.jpg"><img src="../images/projects/bench-poro-chamber.jpg" alt="圧力計とワンタッチ継手付きの密閉測定チャンバー。" loading="lazy"></a><figcaption>圧力計とワンタッチ継手付きの密閉測定チャンバー。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-phix.jpg"><img src="../images/projects/bench-poro-phix.jpg" alt="PHI-X多孔度計：圧力レギュレーターと使用圧力計。" loading="lazy"></a><figcaption>PHI-X多孔度計：圧力レギュレーターと使用圧力計。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-balance.jpg"><img src="../images/projects/bench-poro-balance.jpg" alt="ソフトウェアが自動で読み取るSartorius精密天秤。" loading="lazy"></a><figcaption>ソフトウェアが自動で読み取るSartorius精密天秤。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-method.jpg"><img src="../images/projects/bench-poro-method.jpg" alt="圧力／質量法の4つの秤量状態。" loading="lazy"></a><figcaption>圧力／質量法の4つの秤量状態。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-poro-software.jpg"><img src="../images/projects/bench-poro-software.jpg" alt="PHI-Xソフトウェアの案内付き測定シーケンス。" loading="lazy"></a><figcaption>PHI-Xソフトウェアの案内付き測定シーケンス。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-resistivity-ja.html">← 静的流れ抵抗の測定装置</a><a class="next" href="bench-microchem-ja.html">SAIREM MicroChem マイクロ波反応装置 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

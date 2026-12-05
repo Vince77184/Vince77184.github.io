@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガスマーブル用の計測実験装置 — Vincent Poitier</title>
+<meta name="description" content="粒子を含む石けん膜がガスマーブルへと閉じる過程を、毎秒1000コマ以上で撮影して調べるための計測装置の設計。">
+<meta property="og:title" content="ガスマーブル用の計測実験装置 — Vincent Poitier">
+<meta property="og:description" content="粒子を含む石けん膜がガスマーブルへと閉じる過程を、毎秒1000コマ以上で撮影して調べるための計測装置の設計。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/card-navier.jpg">
+<link rel="alternate" hreflang="en" href="gas-marbles.html">
+<link rel="alternate" hreflang="fr" href="gas-marbles-fr.html">
+<link rel="alternate" hreflang="es" href="gas-marbles-es.html">
+<link rel="alternate" hreflang="ar" href="gas-marbles-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#projects">プロジェクト一覧</a>
+      <span class="lang"><a href="gas-marbles.html" hreflang="en" lang="en">EN</a><a href="gas-marbles-fr.html" hreflang="fr" lang="fr">FR</a><a href="gas-marbles-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="gas-marbles-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#projects">← プロジェクト一覧へ戻る</a></p>
+<p class="kicker">研究インターン · ナビエ研究所（エコール・デ・ポン、ギュスターヴ・エッフェル大学、CNRS） · 2021年（2か月） · 指導 F. ルイエ</p>
+<h1>ガスマーブル用の計測実験装置</h1>
+<p class="chips"><span class="chip">実験装置</span><span class="chip">高速度撮影</span><span class="chip">データ処理</span></p>
+<figure class="pcover"><img src="../images/projects/card-navier.jpg" alt="ガスマーブル用の計測実験装置"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p><b>ガスマーブル</b>は、固体粒子の層で覆われた泡です。石けんの泡よりはるかに丈夫で、遮音、防振、ガスの封入などへの応用が期待されますが、その形成過程はまだよくわかっていませんでした。</p>
+<p>石けん水に浮かぶ粒子層から枠を引き上げる装置を製作しました。粒状の膜はカテノイド状に伸び、くびれ、（半）ガスマーブルとして閉じることがあります。<b>枠の形状</b>（10×10〜50×50 mm）、<b>引き上げ速度</b>（1〜50 mm/s）、粒子の量を変え、毎回再現性を確認しました。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>手を動かす実験の仕事でした。装置の設計と組み立て（垂直ステージ、枠、釣り糸による支持）、閉じる過程が1秒未満なので<b>毎秒1000コマ以上の高速度カメラ</b>を同期し、くびれの半径を時間ごとに抽出する<b>Pythonの画像処理</b>を作成、破断の瞬間も自動で検出しました。再現性を確かめるため、独立した2系列の測定を行いました。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>半ガスマーブルの形成に必要な最小の枠寸法（L > 25 mm）</li><li>純粋な石けん膜はτ^(2/3)の収縮則に従い、粒子は収縮を明らかに遅くする</li><li>収縮速度とマーブル直径を引き上げ速度に対して測定し、2系列で再現</li></ul><div class="cta col"><a class="btn" href="../docs/gas_marbles_navier.pdf">インターン報告書（フランス語、PDF）</a></div></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>表面張力 \(\gamma\) は単位長さあたりの力として働き、曲がった界面では圧力が跳びます（ヤング–ラプラス）：</p>$$\mathrm{d}\mathbf{f}=\gamma\,\mathrm{d}\ell\,\mathbf{n},\qquad \Delta p=\gamma\left(\frac{1}{R_1}+\frac{1}{R_2}\right)$$<p>半径 \(R\) の2つの輪の間の石けんカテノイドは、高さが \(h_c\approx 2R/3\) に達すると不安定になります。その後、くびれの半径はべき乗則に従います（Chen &amp; Steen）。ここで \(\tau=t_{\text{rupture}}-t\)：</p>$$r(\tau)=\left(\frac{\gamma\,\tau^{2}}{\rho}\right)^{1/3}\propto\tau^{2/3}$$<p>粒子を含む膜は \(r\approx(1+\tfrac{\sqrt2}{2})\,D_p\)、すなわち粒子が密に詰まった状態で破断したとみなします。連続体の記述から離散的な記述への切り替わりです。</p></div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/navier-setup.jpg"><img src="../images/projects/navier-setup.jpg" alt="装置：粒子層から引き上げる枠（模式図と実際の装置）。" loading="lazy"></a><figcaption>装置：粒子層から引き上げる枠（模式図と実際の装置）。</figcaption></figure><figure class="pfig"><a href="../images/projects/navier-catenoid.jpg"><img src="../images/projects/navier-catenoid.jpg" alt="伸びたカテノイドの高速度画像と、くびれ半径 r(t) の定義。" loading="lazy"></a><figcaption>伸びたカテノイドの高速度画像と、くびれ半径 r(t) の定義。</figcaption></figure><figure class="pfig"><a href="../images/projects/navier-law.jpg"><img src="../images/projects/navier-law.jpg" alt="τに対するくびれ半径の測定値：15 ms未満でτ^(2/3)則と一致。" loading="lazy"></a><figcaption>τに対するくびれ半径の測定値：15 ms未満でτ^(2/3)則と一致。</figcaption></figure><figure class="pfig wide"><a href="../images/projects/navier-sequence.jpg"><img src="../images/projects/navier-sequence.jpg" alt="画像シーケンス：カテノイドのくびれと半ガスマーブルの形成。" loading="lazy"></a><figcaption>画像シーケンス：カテノイドのくびれと半ガスマーブルの形成。</figcaption></figure><figure class="pfig"><a href="../images/projects/navier-rdot.jpg"><img src="../images/projects/navier-rdot.jpg" alt="引き上げ速度に対する収縮速度 dr/dt、2系列の測定（再現性）。" loading="lazy"></a><figcaption>引き上げ速度に対する収縮速度 dr/dt、2系列の測定（再現性）。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bem-acoustics-ja.html">← 音波回折のための境界要素法</a><a class="next" href="antenna-reverberation-ja.html">残響室でのアンテナ放射効率 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

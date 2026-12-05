@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音響管 — 吸音率 — Vincent Poitier</title>
+<meta name="description" content="3マイクロホンの音響管で、多孔質材料の垂直入射吸音率と等価流体特性を測定。">
+<meta property="og:title" content="音響管 — 吸音率 — Vincent Poitier">
+<meta property="og:description" content="3マイクロホンの音響管で、多孔質材料の垂直入射吸音率と等価流体特性を測定。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/bench-acou-tube.jpg">
+<link rel="alternate" hreflang="en" href="bench-impedance-tube.html">
+<link rel="alternate" hreflang="fr" href="bench-impedance-tube-fr.html">
+<link rel="alternate" hreflang="es" href="bench-impedance-tube-es.html">
+<link rel="alternate" hreflang="ar" href="bench-impedance-tube-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#work">現在の仕事</a>
+      <span class="lang"><a href="bench-impedance-tube.html" hreflang="en" lang="en">EN</a><a href="bench-impedance-tube-fr.html" hreflang="fr" lang="fr">FR</a><a href="bench-impedance-tube-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="bench-impedance-tube-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#work">← 現在の仕事へ戻る</a></p>
+<p class="kicker">試験装置 · MSME研究所（UMR 8208 CNRS）、ギュスターヴ・エッフェル大学 · 2026年</p>
+<h1>音響管 — 吸音率</h1>
+<p class="chips"><span class="chip">ISO 10534-2</span><span class="chip">伝達関数法</span><span class="chip">マイクロホン3本</span><span class="chip">校正</span></p>
+<figure class="pcover"><img src="../images/projects/bench-acou-tube.jpg" alt="音響管 — 吸音率"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>音響管（クント管）は多孔質材料（フォーム、ウール、繊維・粒状材料）の試料に平面音波を当て、エネルギーのうちどれだけが反射されずに<b>吸収</b>されるかを周波数ごとに測ります。試料の後ろの3本目のマイクロホンで、多孔質材料モデルの入力となる材料の<b>体積特性</b>（等価密度と体積弾性率）も得られます。</p>
+<p>装置の担当となり、構成を立て直し、39ページの実験ノート（バージョン1.2）を作成しました。理論、機器、マイクロホンの確認、日々の校正、試料の準備、測定、トラブルシューティング。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>この方法は、その前提を確認して初めて成り立ちます。平面波であること（上限周波数はマイクロホン間隔35 mmで決まり、有効帯域は50〜4655 Hz）、測定日ごとにマイクロホンを入れ替えて行う<b>マイクロホン間校正</b>、気象ステーションで記録する室温と気圧（音速と空気のインピーダンスを決める）、ノギスでの厚さ測定、PTFEテープでの密封。αが0未満や1超になった場合は、結果ではなく測定の不具合として扱います。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>装置構成を立て直して確認（有効帯域50〜4655 Hz）</li><li>日々の校正とマイクロホン確認の手順</li><li>ISO 10534-2に準拠した39ページの実験ノート（v1.2）</li></ul></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>試料表面での複素反射係数 \(R\) からの吸音率：</p>$$\alpha(\omega)=1-|R|^{2}$$<p>伝達関数法（ISO 10534-2）：\(H_{12}=p(x_2)/p(x_1)\) から、マイクロホン間隔 \(s\) と試料までの距離 \(L\) を用いて（\(q_0=\omega/c_0\)）：</p>$$R=e^{2jq_0L}\,\frac{H_{12}-e^{-jq_0s}}{e^{jq_0s}-H_{12}}$$<p>3本目のマイクロホン（\(H_{23}\)）により、材料の波数 \(q_c\) と特性インピーダンス \(Z_c\) から等価流体特性が得られます：</p>$$\rho_{eq}=\frac{Z_c\,q_c}{\omega},\qquad K_{eq}=\frac{\omega\,Z_c}{q_c}$$<p>直径 \(D\) の管で平面波が成り立つ条件：\(f_u<0.58\,c_0/D\)、\(s<0.45\,c_0/f_u\)、\(s>0.05\,c_0/f_l\)。</p></div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/bench-acou-tube.jpg"><img src="../images/projects/bench-acou-tube.jpg" alt="スピーカーとマイクロホンを備えた音響管（Ø 40 mm、1 m）。" loading="lazy"></a><figcaption>スピーカーとマイクロホンを備えた音響管（Ø 40 mm、1 m）。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-acou-mics.jpg"><img src="../images/projects/bench-acou-mics.jpg" alt="取り付け口に入ったMicrotech Gefell M370コンデンサーマイクロホン。" loading="lazy"></a><figcaption>取り付け口に入ったMicrotech Gefell M370コンデンサーマイクロホン。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-acou-schematic.jpg"><img src="../images/projects/bench-acou-schematic.jpg" alt="管の構成：試料の前にマイクロホン1と2、剛体終端にマイクロホン3。" loading="lazy"></a><figcaption>管の構成：試料の前にマイクロホン1と2、剛体終端にマイクロホン3。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-acou-weather.jpg"><img src="../images/projects/bench-acou-weather.jpg" alt="測定ごとに温度と気圧を記録する気象ステーション。" loading="lazy"></a><figcaption>測定ごとに温度と気圧を記録する気象ステーション。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-acou-sample.jpg"><img src="../images/projects/bench-acou-sample.jpg" alt="取り付け前にPTFEテープで密封したフォーム試料。" loading="lazy"></a><figcaption>取り付け前にPTFEテープで密封したフォーム試料。</figcaption></figure><figure class="pfig"><a href="../images/projects/bench-acou-absorption.jpg"><img src="../images/projects/bench-acou-absorption.jpg" alt="研究所のポスターからの例：膜の閉鎖率が異なるフォームの吸音率（Trinhらのデータ）。" loading="lazy"></a><figcaption>研究所のポスターからの例：膜の閉鎖率が異なるフォームの吸音率（Trinhらのデータ）。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="bench-hotdisk-ja.html">← 熱物性測定装置 Hot Disk TPS 1500</a><a class="next" href="bench-resistivity-ja.html">静的流れ抵抗の測定装置 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反応性多孔質媒体内の流れ — Vincent Poitier</title>
+<meta name="description" content="適応四分木格子上で、多孔質媒体内の析出と溶解をシャープ界面法でシミュレーション。Journal of Computational Physicsに掲載。">
+<meta property="og:title" content="反応性多孔質媒体内の流れ — Vincent Poitier">
+<meta property="og:description" content="適応四分木格子上で、多孔質媒体内の析出と溶解をシャープ界面法でシミュレーション。Journal of Computational Physicsに掲載。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/jcp-grid.jpg">
+<link rel="alternate" hreflang="en" href="ucsb-porous-media.html">
+<link rel="alternate" hreflang="fr" href="ucsb-porous-media-fr.html">
+<link rel="alternate" hreflang="es" href="ucsb-porous-media-es.html">
+<link rel="alternate" hreflang="ar" href="ucsb-porous-media-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#projects">プロジェクト一覧</a>
+      <span class="lang"><a href="ucsb-porous-media.html" hreflang="en" lang="en">EN</a><a href="ucsb-porous-media-fr.html" hreflang="fr" lang="fr">FR</a><a href="ucsb-porous-media-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="ucsb-porous-media-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#projects">← プロジェクト一覧へ戻る</a></p>
+<p class="kicker">修士研究 · カリフォルニア大学サンタバーバラ校 · 2024年（6か月）</p>
+<h1>反応性多孔質媒体内の流れ</h1>
+<p class="chips"><span class="chip">数値モデル</span><span class="chip">ベンチマークで検証</span><span class="chip">論文発表</span></p>
+<figure class="pcover"><img src="../images/projects/jcp-grid.jpg" alt="反応性多孔質媒体内の流れ"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>多孔質の岩石やフィルターの内部で鉱物が析出・溶解すると、細孔そのものの形が変わり、それに伴って透過率や流れ方も変わります。これは炭素貯留、地熱、浄水、触媒にとって重要な問題です。UCサンタバーバラ校のフレデリック・ジブー教授の研究室での修士研究では、必要な場所だけを細分化する<b>適応四分木格子</b>上で、<b>シャープな</b>固液界面によってこの変化を追跡する数値手法に取り組みました。</p>
+<p>この研究は筆頭著者論文になりました：<a href="https://doi.org/10.1016/j.jcp.2026.115533"><i>A Sharp Numerical Approach for Modeling Flows in Reactive Porous Media</i></a>、V. Poitier, E. Bayat, K. Hernandez Leyva, A. Sauret, F. Gibou — Journal of Computational Physics、2026年。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>手法はまず<b>既知のベンチマークで検証</b>し（方解石粒子の溶解を複数の公開コードと比較）、次に成長する2つの粒子の合体で<b>格子収束性</b>を確認しました。私はこれらの試験手順を定め、モデルを参照データと比較し、後処理をすべてPythonとC/C++で自動化しました。いま実験装置に対して持っている姿勢と同じです。参照と照合するまでは、どんな結果も信用しません。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>適応格子上のシャープ界面：一様な細かい格子の代わりに約10万点</li><li>公開された溶解ベンチマークと格子収束性の検討で検証</li><li>細孔が閉じていく過程で、有効透過率、屈曲度、細孔スケールの速度分布を再現</li></ul><div class="cta col"><a class="btn" href="https://doi.org/10.1016/j.jcp.2026.115533">論文を読む（DOI）</a></div></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>細孔内の流れ：非圧縮性ナビエ–ストークス方程式、</p>$$\rho_l\left(\frac{\partial \mathbf{v}}{\partial t}+\mathbf{v}\cdot\nabla\mathbf{v}\right)=-\nabla p+\mu_l\,\Delta\mathbf{v},\qquad \nabla\cdot\mathbf{v}=0 \quad\text{in }\Omega_l$$<p>溶存物質の輸送（移流–拡散）：</p>$$\frac{\partial C}{\partial t}+\mathbf{v}\cdot\nabla C=D_l\,\Delta C$$<p>移動する固液界面 \(\Gamma(t)\) では、質量収支から界面速度に対するステファン条件が得られ、界面はレベルセット関数 \(\phi\) で追跡します：</p>$$\mathbf{v}_\Gamma\cdot\mathbf{n}\approx-D_l\,\nabla C\cdot\mathbf{n},\qquad \frac{\partial\phi}{\partial t}+\mathbf{v}_\Gamma\cdot\nabla\phi=0$$<p>ペクレ数、ダムケラー数、レイノルズ数 \(\mathrm{Pe}=UL/D_l\)、\(\mathrm{Da}=kL/D_l\)、\(\mathrm{Re}=\rho_l UL/\mu_l\) を変えて各領域を調べました。</p></div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/jcp-grid.jpg"><img src="../images/projects/jcp-grid.jpg" alt="成長する粒子の周りで細分化された適応四分木格子（白い円：界面）。" loading="lazy"></a><figcaption>成長する粒子の周りで細分化された適応四分木格子（白い円：界面）。</figcaption></figure><figure class="pfig"><a href="../images/projects/jcp-network.jpg"><img src="../images/projects/jcp-network.jpg" alt="析出が進む多孔質媒体の細孔ネットワーク内の流路。" loading="lazy"></a><figcaption>析出が進む多孔質媒体の細孔ネットワーク内の流路。</figcaption></figure><figure class="pfig wide"><a href="../images/projects/jcp-benchmark.jpg"><img src="../images/projects/jcp-benchmark.jpg" alt="ベンチマーク：粒子面積と溶解速度の時間変化を公開コードと比較。" loading="lazy"></a><figcaption>ベンチマーク：粒子面積と溶解速度の時間変化を公開コードと比較。</figcaption></figure><figure class="pfig"><a href="../images/projects/jcp-velocity.jpg"><img src="../images/projects/jcp-velocity.jpg" alt="合体する2つの粒子の間の速度場と濃度場。" loading="lazy"></a><figcaption>合体する2つの粒子の間の速度場と濃度場。</figcaption></figure><figure class="pfig"><a href="../images/projects/jcp-curves.jpg"><img src="../images/projects/jcp-curves.jpg" alt="複数の格子レベルでの流量、多孔度、屈曲度の変化。" loading="lazy"></a><figcaption>複数の格子レベルでの流量、多孔度、屈曲度の変化。</figcaption></figure></div></section>
+
+<nav class="pnav"><span></span><a class="next" href="bem-acoustics-ja.html">音波回折のための境界要素法 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

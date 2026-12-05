@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音波回折のための境界要素法 — Vincent Poitier</title>
+<meta name="description" content="2次元音波回折のためにPythonでゼロから作成した境界要素法ソルバー。解析解で検証。">
+<meta property="og:title" content="音波回折のための境界要素法 — Vincent Poitier">
+<meta property="og:description" content="2次元音波回折のためにPythonでゼロから作成した境界要素法ソルバー。解析解で検証。">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/card-bem.jpg">
+<link rel="alternate" hreflang="en" href="bem-acoustics.html">
+<link rel="alternate" hreflang="fr" href="bem-acoustics-fr.html">
+<link rel="alternate" hreflang="es" href="bem-acoustics-es.html">
+<link rel="alternate" hreflang="ar" href="bem-acoustics-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../ja.html">Vincent Poitier</a>
+    <nav>
+      <a href="../ja.html#projects">プロジェクト一覧</a>
+      <span class="lang"><a href="bem-acoustics.html" hreflang="en" lang="en">EN</a><a href="bem-acoustics-fr.html" hreflang="fr" lang="fr">FR</a><a href="bem-acoustics-es.html" hreflang="es" lang="es">ES</a><b>日本語</b><a href="bem-acoustics-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">履歴書</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../ja.html#projects">← プロジェクト一覧へ戻る</a></p>
+<p class="kicker">研究インターン · ジャン・ル・ロン・ダランベール研究所（ソルボンヌ大学） · 2023年（4か月） · 指導 R. コルナッジャ</p>
+<h1>音波回折のための境界要素法</h1>
+<p class="chips"><span class="chip">ゼロから作った数値ツール</span><span class="chip">厳密解で検証</span><span class="chip">Python</span></p>
+<figure class="pcover"><img src="../images/projects/card-bem.jpg" alt="音波回折のための境界要素法"></figure>
+<div class="pgrid">
+  <section><h2>概要</h2><p>境界要素法（BEM）は、物体の周囲の空間全体ではなく<b>境界</b>だけを要素分割して波動問題を解く手法です。白紙の状態から、時間調和な音波（ラプラス方程式とヘルムホルツ方程式）を対象とする2次元BEMをPythonで実装しました。二次要素、特異積分の数値積分、ガウス則を用い、剛体の円形障害物による平面波の回折を計算しました。</p>
+<p>目標はチームが信頼できるツールでした。回折に進む前に、厳密解がわかっているケースで各段階を確認しました。</p>
+  <div class="callout"><p class="label">実験・検証の面</p><p>純粋に数値的なプロジェクトでも、試験装置と同じように取り組みました。<b>まず参照ケース</b>（単位円板上の調和解を解析解と一点ずつ比較）、次に格子を細かくしながら<b>収束を測定</b>し、最後にAbaqusと比較。検証方法と文書は、他の人がすべての確認を再現できるように書きました。</p></div>
+  </section>
+  <aside class="keyres"><h3>主な成果</h3><ul><li>ゼロから書いた2次元BEM（外部のBEMライブラリなし）</li><li>参照ケースで、格子の細分化とともに誤差が約10⁻⁷まで減少</li><li>波長が短くなると影の領域が現れることを示す回折マップ</li></ul><div class="cta col"><a class="btn" href="../docs/bem_acoustic_diffraction.pdf">インターン報告書（フランス語、PDF）</a></div></aside>
+</div>
+<section><h2>方法と数式</h2><div class="math"><p>入射平面波 \(u_F=e^{ik\,\mathbf{d}\cdot\mathbf{x}}\) の剛体による回折：散乱場 \(v\) は次を満たします</p>$$(\Delta+k^2)\,v=0\ \text{ in }\Omega,\qquad \partial_n v=-\partial_n u_F\ \text{ on }\partial\Omega,\qquad \partial_r v-ikv=o(r^{-1/2})$$<p>グリーンの恒等式により、問題は境界上だけの積分方程式になります（\(G\)：グリーン関数、\(H=\partial_n G\)）：</p>$$c(\mathbf{x})\,u(\mathbf{x})+\int_{\partial\Omega}H(\mathbf{x},\mathbf{y})\,u(\mathbf{y})\,dS_y=\int_{\partial\Omega}G(\mathbf{x},\mathbf{y})\,q(\mathbf{y})\,dS_y,\qquad G(\mathbf{x},\mathbf{y})=\tfrac{i}{4}H_0^{(1)}(k|\mathbf{x}-\mathbf{y}|)$$<p>\(N_E\) 個の二次要素での選点法により密な連立一次方程式 \((\tfrac12\mathbf{I}+\mathbf{A})\,\mathbf{v}=-\mathbf{B}\,\mathbf{q}_F\) が得られます。対数特異性は専用のガウス–対数則で積分します。</p></div></section>
+<section><h2>図</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/bem-helmholtz.jpg"><img src="../images/projects/bem-helmholtz.jpg" alt="単位円板上のヘルムホルツ問題：BEM解（左）と解析解（右）。" loading="lazy"></a><figcaption>単位円板上のヘルムホルツ問題：BEM解（左）と解析解（右）。</figcaption></figure><figure class="pfig"><a href="../images/projects/bem-cut.jpg"><img src="../images/projects/bem-cut.jpg" alt="水平断面：BEM解と厳密解が一致。" loading="lazy"></a><figcaption>水平断面：BEM解と厳密解が一致。</figcaption></figure><figure class="pfig"><a href="../images/projects/bem-flux.jpg"><img src="../images/projects/bem-flux.jpg" alt="BEMで計算した境界上のフラックスと厳密なフラックス（第1・第4高調波）。" loading="lazy"></a><figcaption>BEMで計算した境界上のフラックスと厳密なフラックス（第1・第4高調波）。</figcaption></figure><figure class="pfig"><a href="../images/projects/bem-convergence.jpg"><img src="../images/projects/bem-convergence.jpg" alt="複数のガウス次数での要素数と誤差：測定した収束。" loading="lazy"></a><figcaption>複数のガウス次数での要素数と誤差：測定した収束。</figcaption></figure><figure class="pfig wide"><a href="../images/projects/bem-diffraction.jpg"><img src="../images/projects/bem-diffraction.jpg" alt="最終結果：剛体円板による平面波の回折、k = 4（左）と k = 10（右）。短い波長では影の領域が現れます。" loading="lazy"></a><figcaption>最終結果：剛体円板による平面波の回折、k = 4（左）と k = 10（右）。短い波長では影の領域が現れます。</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="ucsb-porous-media-ja.html">← 反応性多孔質媒体内の流れ</a><a class="next" href="gas-marbles-ja.html">ガスマーブル用の計測実験装置 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

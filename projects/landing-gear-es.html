@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tren de aterrizaje automatizado para un cohete tipo Falcon 9 — Vincent Poitier</title>
+<meta name="description" content="Patas de aterrizaje retráctiles diseñadas en SolidWorks, con secuencia de despliegue y control del descenso programados.">
+<meta property="og:title" content="Tren de aterrizaje automatizado para un cohete tipo Falcon 9 — Vincent Poitier">
+<meta property="og:description" content="Patas de aterrizaje retráctiles diseñadas en SolidWorks, con secuencia de despliegue y control del descenso programados.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/falcon9-legs.jpg">
+<link rel="alternate" hreflang="en" href="landing-gear.html">
+<link rel="alternate" hreflang="fr" href="landing-gear-fr.html">
+<link rel="alternate" hreflang="ja" href="landing-gear-ja.html">
+<link rel="alternate" hreflang="ar" href="landing-gear-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#projects">Todos los proyectos</a>
+      <span class="lang"><a href="landing-gear.html" hreflang="en" lang="en">EN</a><a href="landing-gear-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="landing-gear-ja.html" hreflang="ja" lang="ja">日本語</a><a href="landing-gear-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#projects">← Volver a los proyectos</a></p>
+<p class="kicker">Proyecto de mecatrónica · Asociación estudiantil Top Aéro, Sorbonne Université / Arts et Métiers · 2023–2024</p>
+<h1>Tren de aterrizaje automatizado para un cohete tipo Falcon 9</h1>
+<p class="chips"><span class="chip">Mecatrónica</span><span class="chip">CAD</span><span class="chip">Control</span></p>
+<figure class="pcover"><img src="../images/projects/falcon9-legs.jpg" alt="Tren de aterrizaje automatizado para un cohete tipo Falcon 9"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>Inspirada en la primera etapa reutilizable del Falcon 9, nuestra asociación estudiantil trabajó en un cohete que aterriza sobre sus propias patas. Diseñé las <b>patas retráctiles</b> en SolidWorks y programé la <b>secuencia de despliegue</b> y el <b>control del descenso</b>: patas plegadas durante el ascenso, desplegadas por debajo de una altitud dada y bloqueadas al tocar el suelo.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Una versión a pequeña escala de los problemas de las atracciones y los sistemas robóticos reales: un mecanismo que debe desplegarse en el momento justo cada vez, un actuador dimensionado para la carga, sensores leídos en tiempo real y una secuencia que vuelve a un estado seguro.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Patas retráctiles diseñadas en SolidWorks</li><li>Secuencia de despliegue y control del descenso programados</li></ul></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>El despliegue es una máquina de estados guiada por la altitud medida \(h(t)\): ascenso → descenso → despliegue cuando \(h<h_d\) → contacto con el suelo. El actuador debe sostener la pata bajo la carga:</p>$$\tau_{\text{act}}\geq m\,g\,\ell\,\sin\theta,\qquad \theta\in[0,\theta_{\max}]$$<p>El descenso se regula por realimentación en torno a un perfil de velocidad de referencia, por ejemplo con una ley de tipo PID:</p>$$u(t)=K_p\,e(t)+K_i\int_0^t e\,d\tau+K_d\,\dot e(t),\qquad e=v_{\text{ref}}(h)-v$$</div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/landing-gear-logic.jpg"><img src="../images/projects/landing-gear-logic.jpg" alt="Cinemática de la pata y lógica de despliegue (esquema)." loading="lazy"></a><figcaption>Cinemática de la pata y lógica de despliegue (esquema).</figcaption></figure><figure class="pfig"><a href="../images/projects/falcon9-legs.jpg"><img src="../images/projects/falcon9-legs.jpg" alt="En la realidad: una primera etapa de Falcon 9 apoyada sobre sus cuatro patas tras aterrizar. Foto: SpaceX, CC0." loading="lazy"></a><figcaption>En la realidad: una primera etapa de Falcon 9 apoyada sobre sus cuatro patas tras aterrizar. Foto: SpaceX, CC0.</figcaption></figure><figure class="pfig"><a href="../images/projects/falcon9-full.jpg"><img src="../images/projects/falcon9-full.jpg" alt="Primera etapa de Falcon 9 tras aterrizar en LZ-1. Foto: SpaceX, CC0 (dominio público)." loading="lazy"></a><figcaption>Primera etapa de Falcon 9 tras aterrizar en LZ-1. Foto: SpaceX, CC0 (dominio público).</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="faraday-waves-es.html">← Gravedad y ondas de Faraday confinadas</a><a class="next" href="fea-beam-es.html">Análisis por elementos finitos de una estructura cargada →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

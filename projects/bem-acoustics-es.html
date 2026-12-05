@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementos de contorno para la difracción acústica — Vincent Poitier</title>
+<meta name="description" content="Un solver de elementos de contorno escrito desde cero en Python para la difracción de ondas acústicas en 2D, validado con soluciones analíticas.">
+<meta property="og:title" content="Elementos de contorno para la difracción acústica — Vincent Poitier">
+<meta property="og:description" content="Un solver de elementos de contorno escrito desde cero en Python para la difracción de ondas acústicas en 2D, validado con soluciones analíticas.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/card-bem.jpg">
+<link rel="alternate" hreflang="en" href="bem-acoustics.html">
+<link rel="alternate" hreflang="fr" href="bem-acoustics-fr.html">
+<link rel="alternate" hreflang="ja" href="bem-acoustics-ja.html">
+<link rel="alternate" hreflang="ar" href="bem-acoustics-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#projects">Todos los proyectos</a>
+      <span class="lang"><a href="bem-acoustics.html" hreflang="en" lang="en">EN</a><a href="bem-acoustics-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="bem-acoustics-ja.html" hreflang="ja" lang="ja">日本語</a><a href="bem-acoustics-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#projects">← Volver a los proyectos</a></p>
+<p class="kicker">Prácticas de investigación · Institut Jean le Rond d'Alembert, Sorbonne Université · 2023 (4 meses) · tutor R. Cornaggia</p>
+<h1>Elementos de contorno para la difracción acústica</h1>
+<p class="chips"><span class="chip">Herramienta numérica desde cero</span><span class="chip">Validado con soluciones exactas</span><span class="chip">Python</span></p>
+<figure class="pcover"><img src="../images/projects/card-bem.jpg" alt="Elementos de contorno para la difracción acústica"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>El método de elementos de contorno (BEM) resuelve problemas de ondas mallando solo el <b>contorno</b> de un objeto, no todo el espacio que lo rodea. Partiendo de cero, implementé en Python un BEM 2D para ondas acústicas armónicas (ecuaciones de Laplace y Helmholtz) con elementos cuadráticos, cuadratura de integrales singulares y reglas de Gauss, y lo usé para calcular cómo un obstáculo circular rígido difracta una onda plana.</p>
+<p>El objetivo era una herramienta en la que el equipo pudiera confiar: cada paso se comprobó en casos con solución exacta conocida antes de pasar a la difracción.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Incluso en un proyecto puramente numérico, trabajé como en un banco de ensayo: <b>primero casos de referencia</b> (soluciones armónicas en el disco unidad, comparadas punto a punto con la solución analítica), <b>convergencia medida</b> al refinar la malla y después comparación con Abaqus. La metodología de validación y la documentación se escribieron para que otra persona pudiera repetir cada comprobación.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>BEM 2D escrito desde cero (sin biblioteca BEM externa)</li><li>El error disminuye al refinar la malla hasta unos 10⁻⁷ en los casos de referencia</li><li>Mapas de difracción que muestran la zona de sombra al acortarse la longitud de onda</li></ul><div class="cta col"><a class="btn" href="../docs/bem_acoustic_diffraction.pdf">Informe de prácticas (francés, PDF)</a></div></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>Difracción de una onda plana incidente \(u_F=e^{ik\,\mathbf{d}\cdot\mathbf{x}}\) por un obstáculo rígido: el campo difractado \(v\) cumple</p>$$(\Delta+k^2)\,v=0\ \text{ in }\Omega,\qquad \partial_n v=-\partial_n u_F\ \text{ on }\partial\Omega,\qquad \partial_r v-ikv=o(r^{-1/2})$$<p>La identidad de Green convierte el problema en una ecuación integral solo sobre el contorno (\(G\): función de Green, \(H=\partial_n G\)):</p>$$c(\mathbf{x})\,u(\mathbf{x})+\int_{\partial\Omega}H(\mathbf{x},\mathbf{y})\,u(\mathbf{y})\,dS_y=\int_{\partial\Omega}G(\mathbf{x},\mathbf{y})\,q(\mathbf{y})\,dS_y,\qquad G(\mathbf{x},\mathbf{y})=\tfrac{i}{4}H_0^{(1)}(k|\mathbf{x}-\mathbf{y}|)$$<p>La colocación sobre \(N_E\) elementos cuadráticos da un sistema lineal lleno \((\tfrac12\mathbf{I}+\mathbf{A})\,\mathbf{v}=-\mathbf{B}\,\mathbf{q}_F\); la singularidad logarítmica se integra con una regla de Gauss–log específica.</p></div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig wide"><a href="../images/projects/bem-helmholtz.jpg"><img src="../images/projects/bem-helmholtz.jpg" alt="Problema de Helmholtz en el disco unidad: solución BEM (izquierda) y solución analítica (derecha)." loading="lazy"></a><figcaption>Problema de Helmholtz en el disco unidad: solución BEM (izquierda) y solución analítica (derecha).</figcaption></figure><figure class="pfig"><a href="../images/projects/bem-cut.jpg"><img src="../images/projects/bem-cut.jpg" alt="Corte horizontal: la solución BEM y la exacta se superponen." loading="lazy"></a><figcaption>Corte horizontal: la solución BEM y la exacta se superponen.</figcaption></figure><figure class="pfig"><a href="../images/projects/bem-flux.jpg"><img src="../images/projects/bem-flux.jpg" alt="Flujo en el contorno calculado con el BEM y flujo exacto (1.er y 4.º armónicos)." loading="lazy"></a><figcaption>Flujo en el contorno calculado con el BEM y flujo exacto (1.er y 4.º armónicos).</figcaption></figure><figure class="pfig"><a href="../images/projects/bem-convergence.jpg"><img src="../images/projects/bem-convergence.jpg" alt="Error frente al número de elementos para varios órdenes de Gauss: convergencia medida." loading="lazy"></a><figcaption>Error frente al número de elementos para varios órdenes de Gauss: convergencia medida.</figcaption></figure><figure class="pfig wide"><a href="../images/projects/bem-diffraction.jpg"><img src="../images/projects/bem-diffraction.jpg" alt="Resultado final: onda plana difractada por un disco rígido, k = 4 (izquierda) y k = 10 (derecha) — aparece la zona de sombra a longitudes de onda cortas." loading="lazy"></a><figcaption>Resultado final: onda plana difractada por un disco rígido, k = 4 (izquierda) y k = 10 (derecha) — aparece la zona de sombra a longitudes de onda cortas.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="ucsb-porous-media-es.html">← Flujos en medios porosos reactivos</a><a class="next" href="gas-marbles-es.html">Banco instrumentado para canicas de gas →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>

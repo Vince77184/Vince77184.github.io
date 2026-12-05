@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravedad y ondas de Faraday confinadas — Vincent Poitier</title>
+<meta name="description" content="Propuesta de experimento en vuelo parabólico sobre cómo la gravedad y la capilaridad dan forma a las ondas de Faraday.">
+<meta property="og:title" content="Gravedad y ondas de Faraday confinadas — Vincent Poitier">
+<meta property="og:description" content="Propuesta de experimento en vuelo parabólico sobre cómo la gravedad y la capilaridad dan forma a las ondas de Faraday.">
+<meta property="og:image" content="https://vince77184.github.io/images/projects/faraday-photo.jpg">
+<link rel="alternate" hreflang="en" href="faraday-waves.html">
+<link rel="alternate" hreflang="fr" href="faraday-waves-fr.html">
+<link rel="alternate" hreflang="ja" href="faraday-waves-ja.html">
+<link rel="alternate" hreflang="ar" href="faraday-waves-ar.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="../es.html">Vincent Poitier</a>
+    <nav>
+      <a href="../es.html#projects">Todos los proyectos</a>
+      <span class="lang"><a href="faraday-waves.html" hreflang="en" lang="en">EN</a><a href="faraday-waves-fr.html" hreflang="fr" lang="fr">FR</a><b>ES</b><a href="faraday-waves-ja.html" hreflang="ja" lang="ja">日本語</a><a href="faraday-waves-ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <a class="btn btn-sm" href="../docs/CV_Vincent_Poitier_EN.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap project">
+<p class="back"><a href="../es.html#projects">← Volver a los proyectos</a></p>
+<p class="kicker">Propuesta de equipo · École Normale Supérieure · convocatoria de vuelos parabólicos del CNES 2022 (preseleccionada)</p>
+<h1>Gravedad y ondas de Faraday confinadas</h1>
+<p class="chips"><span class="chip">Diseño experimental</span><span class="chip">Microgravedad</span><span class="chip">Proyecto en equipo</span></p>
+<figure class="pcover"><img src="../images/projects/faraday-photo.jpg" alt="Gravedad y ondas de Faraday confinadas"></figure>
+<div class="pgrid">
+  <section><h2>Resumen</h2><p>Cuando se agita verticalmente un líquido, aparecen ondas estacionarias en su superficie: la <b>inestabilidad de Faraday</b>. En la Tierra, la gravedad domina el comportamiento de las ondas; en microgravedad solo queda la capilaridad. Con cuatro compañeros diseñamos un experimento para la campaña de vuelos parabólicos del CNES para observar las mismas ondas mientras la gravedad cambia durante el vuelo, más un experimento extra con ondas en una gota esférica flotante.</p>
+<p>La propuesta fue preseleccionada. Fui el responsable de comunicación del equipo y trabajé en el protocolo experimental.</p>
+  <div class="callout"><p class="label">En el banco</p><p>Todo debía planificarse para un avión en movimiento: un excitador vertical de unos 25 kg, recipientes transparentes de varias formas, un recipiente hidrófobo para la gota esférica, iluminación estroboscópica y una cámara sobre la superficie, con el presupuesto eléctrico (220 V / 4 A) y el calendario de pruebas en el Fablab de la ENS antes de la integración.</p></div>
+  </section>
+  <aside class="keyres"><h3>Resultados clave</h3><ul><li>Protocolo experimental completo y lista de material para el avión</li><li>Preseleccionada por el CNES</li></ul><div class="cta col"><a class="btn" href="../docs/faraday_waves_parabolic_flight.pdf">Propuesta (inglés, PDF)</a></div></aside>
+</div>
+<section><h2>Método y ecuaciones</h2><div class="math"><p>Relación de dispersión de las ondas de superficie (pulsación \(\omega\), número de onda \(k\), profundidad \(h\), tensión superficial \(\gamma\)):</p>$$\omega^{2}=\left(gk+\frac{\gamma k^{3}}{\rho}\right)\tanh(hk)=\left(\ell_c^{-2}+k^{2}\right)\frac{\gamma k}{\rho}\tanh(hk),\qquad \ell_c=\sqrt{\frac{\gamma}{\rho g}}$$<p>Para \(k\ell_c\ll1\) domina la gravedad (\(\omega^2\approx gk\)); para \(k\ell_c\gg1\) domina la capilaridad (\(\omega^2\approx\gamma k^3/\rho\)). Cambiar \(g\) en vuelo desplaza la transición — la firma medible que buscábamos.</p></div></section>
+<section><h2>Figuras</h2><div class="pfigs"><figure class="pfig"><a href="../images/projects/faraday-photo.jpg"><img src="../images/projects/faraday-photo.jpg" alt="Inestabilidad de Faraday: patrón de ondas estacionarias en un líquido vibrado." loading="lazy"></a><figcaption>Inestabilidad de Faraday: patrón de ondas estacionarias en un líquido vibrado.</figcaption></figure><figure class="pfig"><a href="../images/projects/faraday-dispersion.jpg"><img src="../images/projects/faraday-dispersion.jpg" alt="Número de onda frente a pulsación: ramas dominadas por la gravedad y por la capilaridad." loading="lazy"></a><figcaption>Número de onda frente a pulsación: ramas dominadas por la gravedad y por la capilaridad.</figcaption></figure><figure class="pfig"><a href="../images/projects/faraday-setup.jpg"><img src="../images/projects/faraday-setup.jpg" alt="Experimento previsto: placa vibrante, recipiente de líquido y cámara." loading="lazy"></a><figcaption>Experimento previsto: placa vibrante, recipiente de líquido y cámara.</figcaption></figure></div></section>
+
+<nav class="pnav"><a href="lidar-afm-es.html">← LIDAR por tiempo de vuelo y un AFM casero</a><a class="next" href="landing-gear-es.html">Tren de aterrizaje automatizado para un cohete tipo Falcon 9 →</a></nav>
+</main>
+<footer class="wrap foot">© 2026 Vincent Poitier</footer>
+</body>
+</html>
