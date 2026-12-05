@@ -13,6 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="fr" href="fr.html">
 <link rel="alternate" hreflang="ar" href="ar.html">
+<link rel="alternate" hreflang="es" href="es.html">
+<link rel="alternate" hreflang="ja" href="ja.html">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,7 +29,7 @@
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#background">Background</a>
-      <span class="lang"><b>EN</b><a href="fr.html" hreflang="fr" lang="fr">FR</a><a href="ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <span class="lang"><b>EN</b><a href="fr.html" hreflang="fr" lang="fr">FR</a><a href="es.html" hreflang="es" lang="es">ES</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="ar.html" hreflang="ar" lang="ar">عربي</a></span>
       <a class="btn btn-sm" href="docs/CV_Vincent_Poitier_EN.pdf">Resume</a>
     </nav>
   </div>
@@ -40,7 +42,7 @@
   <div class="hero-text">
     <p class="kicker">Mechanical engineer · Paris</p>
     <h1>I bring test benches and machines to life.</h1>
-    <p class="lead">Commissioning, test automation and robotics. I take equipment from the crate to a validated, automated set-up that others can run with confidence — and I want to keep doing it on robotic and motion systems.</p>
+    <p class="lead">Commissioning, test automation and robotics. I take equipment from the crate to a validated, automated set-up that others can run with confidence — and I want to keep doing it on robotic, motion and show-control systems.</p>
     <div class="cta">
       <a class="btn" href="docs/CV_Vincent_Poitier_EN.pdf">Download resume</a>
       <a class="btn btn-ghost" href="mailto:vincentpoitier77@hotmail.fr">Get in touch</a>
@@ -90,7 +92,17 @@
     <p class="label">02 — Current work</p>
     <h2>Test &amp; Commissioning Engineer</h2>
     <p class="sub">MSME laboratory (UMR 8208 CNRS), Université Gustave Eiffel · since September 2026</p>
-    <p class="intro">I am in charge of the laboratory's experimental platform: acoustic, permeability, thermal and multi-axial mechanical benches. I commission new instruments, automate the benches, run preventive and corrective maintenance (CMMS) and support researchers during their test campaigns.</p>
+    <p class="intro">I am in charge of the laboratory's experimental platform: acoustic, permeability, thermal and multi-axial mechanical benches. I commission new instruments, automate the benches, run preventive and corrective maintenance (CMMS) and support researchers during their test campaigns. Since November 2026 I am also the <b>operational manager of the MSME experimental platform project</b>: bringing the benches together in one dedicated lab, with shared rules and training.</p>
+
+    <article class="feature platform">
+      <ol class="roadmap"><li><span>Q4 2026</span>Rules, charter, governance · premises request to the university</li><li><span>Q1 2027</span>Decision on the premises · first trainings · shared booking</li><li><span>Q2 2027</span>Moving and installing the benches · recalibration and verification on each bench</li><li><span>S2 2027</span>Opening to other teams and partners · access conditions · first annual review</li></ol>
+      <div>
+        <p class="tag">Platform · Organisation · Roadmap</p>
+        <h3>Building the MSME experimental platform</h3>
+        <p>The laboratory's benches — porous-material acoustics, thermal, polymer processing and mechanics, microwave processes, shared cameras — are spread over two buildings. I run the project that brings them together: operating rules, a user charter and an organisation chart; and a report on the premises needed (power, compressed air, floor load, fire safety) submitted to the university presidency.</p>
+        <p>I also prepare the next acquisitions with the researchers, for example a melt-state tester to follow the intrinsic viscosity of recycled PET, compared with a solution-based method and a collaboration with another laboratory before proposing it to the board.</p>
+      </div>
+    </article>
 
     <article class="feature">
       <img src="images/biaxial-rig.jpg" alt="Biaxial tensile rig seen from above, with the camera and specimen grips" loading="lazy" width="800" height="600">
@@ -99,6 +111,7 @@
         <h3>4-axis biaxial tensile rig</h3>
         <p>Four Festo servo-drives driven over Modbus TCP, NI force measurement and camera synchronisation for image correlation. I wrote the automated test sequences (Python, LabVIEW, NI TestStand) with a safe fallback mode, then a lab notebook and a delivery package so a new user can run the rig alone.</p>
         <p>Next step on the same rig: motorising the shutter window, with a start-up dossier that separates what is established from what still has to be measured.</p>
+      <p>The control software has kept growing with its users (banc_auto v6.17 → v6.23): live force–time and force–displacement plots, live arm position, speed and acceleration, automatic stop on a force threshold and rupture detection, MATLAB and Python exports, an English interface for external users. Current work: <b>strain gauges on the pantograph</b> to measure the force right at the specimen and remove friction from the measurement (gauges ordered, bridge wiring on the NI 9237).</p>
       <p class="flinks"><a href="projects/bench-biaxial.html">Bench details, equations &amp; photos →</a></p>
       </div>
     </article>
@@ -232,7 +245,7 @@
   <p class="label">05 — Experience</p>
   <h2>Everything I have done so far</h2>
   <ol class="xp">
-    <li><span class="xp-date">2026 – now</span><div><h3>Test &amp; Commissioning Engineer — Experimental Platform</h3><p class="xp-place">MSME laboratory (UMR 8208 CNRS), Université Gustave Eiffel <a class="xp-link" href="#work">Details →</a></p><ul><li>In charge of the lab's test benches (acoustic, permeability, thermal, multi-axial mechanical testing): operation, preventive and corrective maintenance, CMMS.</li><li>Commissioned a Hot Disk TPS 1500 thermal analyser at an industrial partner's site: manufacturer acceptance, certified reference, repeatability and drift test plan.</li><li>4-axis biaxial tensile rig: Festo servo-drives over Modbus TCP, NI force measurement, camera sync; automated sequences in Python, LabVIEW and TestStand with a safe fallback mode.</li><li>Wrote 4 standardised ISO test procedures (24–50 pages each); installation prerequisites for ~15 instruments; suppliers in France, Switzerland and the UK; steering committee.</li></ul></div></li>
+    <li><span class="xp-date">2026 – now</span><div><h3>Test &amp; Commissioning Engineer — Experimental Platform</h3><p class="xp-place">MSME laboratory (UMR 8208 CNRS), Université Gustave Eiffel <a class="xp-link" href="#work">Details →</a></p><ul><li><b>Operational manager of the MSME experimental platform project</b> (since Nov. 2026): rules and charter, premises report for the university presidency, 2026–2027 roadmap.</li><li>In charge of the lab's test benches (acoustic, permeability, thermal, multi-axial mechanical testing): operation, preventive and corrective maintenance, CMMS.</li><li>Commissioned a Hot Disk TPS 1500 thermal analyser at an industrial partner's site: manufacturer acceptance, certified reference, repeatability and drift test plan.</li><li>4-axis biaxial tensile rig: Festo servo-drives over Modbus TCP, NI force measurement, camera sync; automated sequences in Python, LabVIEW and TestStand with a safe fallback mode.</li><li>Wrote 4 standardised ISO test procedures (24–50 pages each); installation prerequisites for ~15 instruments; suppliers in France, Switzerland and the UK; steering committee.</li></ul></div></li>
     <li><span class="xp-date">2024 – 2026</span><div><h3>Mathematics Teacher</h3><p class="xp-place">Lycée-collège Maurice Rondeau, Bussy-Saint-Georges</p><ul><li>Explaining technical concepts clearly, organising the work, following up each student.</li></ul></div></li>
     <li><span class="xp-date">2024 · 6 months</span><div><h3>Mechanical Engineering Intern — MSc thesis</h3><p class="xp-place">University of California, Santa Barbara (UCSB), USA <a class="xp-link" href="projects/ucsb-porous-media.html">Details →</a></p><ul><li>Defined test protocols and validated a numerical model against reference data; automated data processing in Python and C/C++. Published in the Journal of Computational Physics (2026).</li></ul></div></li>
     <li><span class="xp-date">2023 – 2024</span><div><h3>Independent Project — Finite Element Analysis</h3><p class="xp-place">Paris <a class="xp-link" href="projects/fea-beam.html">Details →</a></p><ul><li>Static and dynamic Abaqus analysis of a loaded beam (bending, stresses, strains), compared with analytical solutions; CAD and post-processing.</li></ul></div></li>
@@ -280,7 +293,7 @@
     <div class="cols3">
       <article>
         <h3>Theme park attractions</h3>
-        <p>Rides are machines I love: motion bases, launch systems, animatronics, show control and the safety logic behind them. I worked as a ride operator at Disneyland Paris, and working on ride and show systems — at Disney or elsewhere — is my long-term goal.</p>
+        <p>Rides are machines I love: motion bases, launch systems, animatronics, show control and the safety logic behind them. I worked as a ride operator at Disneyland Paris, and working on ride and show systems — at Disney or elsewhere — is my long-term goal. I am especially drawn to <b>show control and virtual programming</b>: pre-programming a show on a digital twin, then synchronising lights, effects and motion on one timeline once on site. Keeping motors, sensors and cameras on one clock is exactly what I do on my test benches.</p>
       </article>
       <article>
         <h3>Artificial intelligence</h3>

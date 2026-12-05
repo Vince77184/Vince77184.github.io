@@ -13,6 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="ar" href="ar.html">
+<link rel="alternate" hreflang="es" href="es.html">
+<link rel="alternate" hreflang="ja" href="ja.html">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,7 +29,7 @@
       <a href="#projects">Projets</a>
       <a href="#experience">Expérience</a>
       <a href="#background">Parcours</a>
-      <span class="lang"><a href="index.html" hreflang="en" lang="en">EN</a><b>FR</b><a href="ar.html" hreflang="ar" lang="ar">عربي</a></span>
+      <span class="lang"><a href="index.html" hreflang="en" lang="en">EN</a><b>FR</b><a href="es.html" hreflang="es" lang="es">ES</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="ar.html" hreflang="ar" lang="ar">عربي</a></span>
       <a class="btn btn-sm" href="docs/CV_Vincent_Poitier_FR.pdf">CV</a>
     </nav>
   </div>
@@ -39,7 +41,7 @@
   <div class="hero-text">
     <p class="kicker">Ingénieur mécanique · Paris</p>
     <h1>Je donne vie aux bancs d'essais et aux machines.</h1>
-    <p class="lead">Mise en service, automatisation des essais et robotique. Je fais passer un équipement de la caisse de livraison à un montage validé et automatisé, que d'autres peuvent utiliser en confiance — et je veux continuer sur des systèmes robotisés et motorisés.</p>
+    <p class="lead">Mise en service, automatisation des essais et robotique. Je fais passer un équipement de la caisse de livraison à un montage validé et automatisé, que d'autres peuvent utiliser en confiance — et je veux continuer sur des systèmes robotisés, motorisés et de contrôle de spectacle.</p>
     <div class="cta">
       <a class="btn" href="docs/CV_Vincent_Poitier_FR.pdf">Télécharger mon CV</a>
       <a class="btn btn-ghost" href="mailto:vincentpoitier77@hotmail.fr">Me contacter</a>
@@ -87,7 +89,17 @@
     <p class="label">02 — Poste actuel</p>
     <h2>Ingénieur essais et mise en service</h2>
     <p class="sub">Laboratoire MSME (UMR 8208 CNRS), Université Gustave Eiffel · depuis septembre 2026</p>
-    <p class="intro">Je suis responsable de la plateforme expérimentale du laboratoire : bancs d'acoustique, de perméabilité, de thermique et d'essais mécaniques multiaxiaux. Je mets en service les nouveaux instruments, j'automatise les bancs, j'assure la maintenance préventive et corrective (GMAO) et j'accompagne les chercheurs pendant leurs campagnes d'essais.</p>
+    <p class="intro">Je suis responsable de la plateforme expérimentale du laboratoire : bancs d'acoustique, de perméabilité, de thermique et d'essais mécaniques multiaxiaux. Je mets en service les nouveaux instruments, j'automatise les bancs, j'assure la maintenance préventive et corrective (GMAO) et j'accompagne les chercheurs pendant leurs campagnes d'essais. Depuis novembre 2026, je suis aussi <b>responsable opérationnel du projet de plateforme expérimentale du MSME</b> : regrouper les bancs dans un local dédié, avec des règles communes et des formations.</p>
+
+    <article class="feature platform">
+      <ol class="roadmap"><li><span>T4 2026</span>Règles, charte, gouvernance · demande de local à l'université</li><li><span>T1 2027</span>Décision sur le local · premières formations · planning de réservation partagé</li><li><span>T2 2027</span>Déménagement et installation des bancs · recalibration et vérification de chaque banc</li><li><span>S2 2027</span>Ouverture aux autres équipes et aux partenaires · conditions d'accès · premier bilan annuel</li></ol>
+      <div>
+        <p class="tag">Plateforme · Organisation · Feuille de route</p>
+        <h3>Construire la plateforme expérimentale du MSME</h3>
+        <p>Les bancs du laboratoire — acoustique des matériaux poreux, thermique, mise en forme et mécanique des polymères, procédés micro-ondes, caméras partagées — sont répartis sur deux bâtiments. Je mène le projet qui les rassemble : règles de fonctionnement, charte d'utilisation et organigramme ; et un rapport sur les locaux nécessaires (électricité, air comprimé, charge au sol, sécurité incendie) remis à la présidence de l'université.</p>
+        <p>Je prépare aussi les prochaines acquisitions avec les chercheurs, par exemple un appareil de mesure à l'état fondu pour suivre la viscosité intrinsèque du PET recyclé, comparé à une méthode en solution et à une collaboration avec un autre laboratoire avant de le proposer au directoire.</p>
+      </div>
+    </article>
 
     <article class="feature">
       <img src="images/biaxial-rig.jpg" alt="Banc de traction biaxiale vu de dessus, avec la caméra et les mors" loading="lazy" width="800" height="600">
@@ -96,6 +108,7 @@
         <h3>Banc de traction biaxiale 4 axes</h3>
         <p>Quatre variateurs Festo pilotés en Modbus TCP, mesure d'effort NI et synchronisation caméra pour la corrélation d'images. J'ai écrit les séquences d'essai automatisées (Python, LabVIEW, NI TestStand) avec un mode de repli sûr, puis un cahier de laboratoire et un dossier de livraison pour qu'un nouvel utilisateur puisse lancer le banc seul.</p>
         <p>Étape suivante sur ce banc : la motorisation de la fenêtre obturatrice, avec un dossier de prise en main qui sépare ce qui est établi de ce qui reste à mesurer.</p>
+      <p>Le logiciel de pilotage a grandi avec ses utilisateurs (banc_auto v6.17 → v6.23) : courbes effort–temps et effort–déplacement en direct, position, vitesse et accélération des bras en direct, arrêt automatique sur seuil d'effort et détection de rupture, exports MATLAB et Python, interface en anglais pour les utilisateurs extérieurs. En cours : des <b>jauges de déformation sur le pantographe</b> pour mesurer l'effort au plus près de l'éprouvette et retirer les frottements de la mesure (jauges commandées, câblage en pont sur le NI 9237).</p>
       <p class="flinks"><a href="projects/bench-biaxial-fr.html">Détails du banc, équations et photos →</a></p>
       </div>
     </article>
@@ -228,7 +241,7 @@
   <p class="label">05 — Expérience</p>
   <h2>Mon parcours en détail</h2>
   <ol class="xp">
-    <li><span class="xp-date">2026 – auj.</span><div><h3>Ingénieur essais et mise en service — Plateforme expérimentale</h3><p class="xp-place">Laboratoire MSME (UMR 8208 CNRS), Université Gustave Eiffel <a class="xp-link" href="#work">Détails →</a></p><ul><li>Responsable des bancs d'essais du laboratoire (acoustique, perméabilité, thermique, essais mécaniques multiaxiaux) : exploitation, maintenance préventive et corrective, GMAO.</li><li>Mise en service d'un analyseur thermique Hot Disk TPS 1500 chez un partenaire industriel : réception constructeur, étalon certifié, plan d'essais répétabilité et dérive.</li><li>Banc de traction biaxiale 4 axes : variateurs Festo en Modbus TCP, mesure d'effort NI, synchronisation caméra ; séquences automatisées en Python, LabVIEW et TestStand avec mode de repli sûr.</li><li>Rédaction de 4 procédures d'essai ISO (24 à 50 pages) ; prérequis d'installation pour ~15 instruments ; fournisseurs en France, Suisse et Royaume-Uni ; comité de pilotage.</li></ul></div></li>
+    <li><span class="xp-date">2026 – auj.</span><div><h3>Ingénieur essais et mise en service — Plateforme expérimentale</h3><p class="xp-place">Laboratoire MSME (UMR 8208 CNRS), Université Gustave Eiffel <a class="xp-link" href="#work">Détails →</a></p><ul><li><b>Responsable opérationnel du projet de plateforme expérimentale du MSME</b> (depuis nov. 2026) : règles et charte, rapport sur les locaux pour la présidence de l'université, feuille de route 2026–2027.</li><li>Responsable des bancs d'essais du laboratoire (acoustique, perméabilité, thermique, essais mécaniques multiaxiaux) : exploitation, maintenance préventive et corrective, GMAO.</li><li>Mise en service d'un analyseur thermique Hot Disk TPS 1500 chez un partenaire industriel : réception constructeur, étalon certifié, plan d'essais répétabilité et dérive.</li><li>Banc de traction biaxiale 4 axes : variateurs Festo en Modbus TCP, mesure d'effort NI, synchronisation caméra ; séquences automatisées en Python, LabVIEW et TestStand avec mode de repli sûr.</li><li>Rédaction de 4 procédures d'essai ISO (24 à 50 pages) ; prérequis d'installation pour ~15 instruments ; fournisseurs en France, Suisse et Royaume-Uni ; comité de pilotage.</li></ul></div></li>
     <li><span class="xp-date">2024 – 2026</span><div><h3>Professeur de mathématiques</h3><p class="xp-place">Lycée-collège Maurice Rondeau, Bussy-Saint-Georges</p><ul><li>Expliquer clairement des notions techniques, organiser le travail, suivre chaque élève.</li></ul></div></li>
     <li><span class="xp-date">2024 · 6 mois</span><div><h3>Stagiaire ingénieur mécanique — stage de fin de master</h3><p class="xp-place">University of California, Santa Barbara (UCSB), États-Unis <a class="xp-link" href="projects/ucsb-porous-media-fr.html">Détails →</a></p><ul><li>Définition de protocoles de test et validation d'un modèle numérique sur des données de référence ; traitement automatisé en Python et C/C++. Publié dans le Journal of Computational Physics (2026).</li></ul></div></li>
     <li><span class="xp-date">2023 – 2024</span><div><h3>Projet personnel — Analyse par éléments finis</h3><p class="xp-place">Paris <a class="xp-link" href="projects/fea-beam-fr.html">Détails →</a></p><ul><li>Analyse statique et dynamique d'une poutre chargée sous Abaqus (flexion, contraintes, déformations), comparée aux solutions analytiques ; CAO et post-traitement.</li></ul></div></li>
@@ -274,7 +287,7 @@
     <div class="cols3">
       <article>
         <h3>Attractions et parcs à thème</h3>
-        <p>Les attractions sont des machines que j'adore : plateformes de mouvement, systèmes de lancement, animatroniques, contrôle de spectacle et toute la logique de sécurité derrière. J'ai été opérateur d'attractions à Disneyland Paris, et travailler sur ces systèmes — chez Disney ou ailleurs — est mon objectif à long terme.</p>
+        <p>Les attractions sont des machines que j'adore : plateformes de mouvement, systèmes de lancement, animatroniques, contrôle de spectacle et toute la logique de sécurité derrière. J'ai été opérateur d'attractions à Disneyland Paris, et travailler sur ces systèmes — chez Disney ou ailleurs — est mon objectif à long terme. Je suis particulièrement attiré par le <b>contrôle de spectacle et la programmation virtuelle</b> : pré-programmer un show sur un jumeau numérique, puis synchroniser lumières, effets et mouvements sur une même ligne de temps une fois sur site. Garder moteurs, capteurs et caméras sur une même horloge, c'est exactement ce que je fais sur mes bancs.</p>
       </article>
       <article>
         <h3>Intelligence artificielle</h3>

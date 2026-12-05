@@ -227,3 +227,32 @@ a.card-link:hover { text-decoration: none; }
 [dir="rtl"] .pnav .next { text-align: start; }
 
 .flinks { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-weight: 500; font-size: .95rem; }
+
+/* platform roadmap */
+.roadmap { list-style: none; margin: 0; padding: 22px 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; counter-reset: r; }
+.roadmap li { position: relative; padding: 0 0 18px 26px; border-inline-start: 2px solid var(--rule); margin-inline-start: 6px; font-size: .93rem; }
+.roadmap li:last-child { padding-bottom: 0; }
+.roadmap li::before { content: ""; position: absolute; inset-inline-start: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent); }
+.roadmap li:first-child::before { background: var(--accent); }
+.roadmap span { display: block; font-family: var(--mono); font-size: .78rem; letter-spacing: .05em; color: var(--accent); margin-bottom: 2px; }
+.roadmap li { padding-inline-start: 22px; }
+
+.loglist { padding-inline-start: 1.1em; margin: 0 0 14px; }
+.loglist li { margin-bottom: 8px; font-size: .95rem; }
+
+/* Japanese */
+[lang="ja"] body, html[lang="ja"] body { font-family: "Noto Sans JP", var(--sans); line-height: 1.85; }
+html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] .facts b { font-family: "Noto Serif JP", var(--serif); letter-spacing: 0; line-height: 1.35; }
+html[lang="ja"] .kicker, html[lang="ja"] .label, html[lang="ja"] .tag, html[lang="ja"] .when, html[lang="ja"] h3.small { letter-spacing: .02em; }
+.lang a[lang="ja"], .lang a[lang="ar"] { letter-spacing: 0; }
+.lang a, .lang b, .mark { white-space: nowrap; }
+@media (max-width: 720px) {
+  .mark { font-size: 1rem; }
+  .lang { gap: 7px; font-size: .78rem; }
+  .bar nav { gap: 10px; }
+  .btn-sm { padding: 5px 10px; }
+}
+@media (max-width: 380px) {
+  .mark { font-size: .9rem; }
+  .lang { gap: 5px; }
+}
