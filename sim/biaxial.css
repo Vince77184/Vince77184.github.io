@@ -1,5 +1,4 @@
 /* Interactive biaxial rig: LabVIEW-style panel. Everything is scoped under .bsim */
-.simsec { scroll-margin-top: 70px; }
 .simsec .simintro { max-width: 46em; }
 .simnote { font-size: .88rem; color: var(--muted); margin-top: 14px; max-width: 60em; }
 
@@ -106,7 +105,7 @@
 .bs-led.bad { background: #ff5a4a; box-shadow: 0 0 6px #ff5a4a; }
 .bs-dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-inline-end: 7px; }
 .bs-jog { display: inline-flex; gap: 5px; }
-.bs-jog button { width: 38px; height: 30px; border: 1px solid var(--face-lo); background: var(--face-hi); border-radius: 3px; cursor: pointer; font-weight: 600; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.bs-jog button { width: 38px; height: 30px; border: 1px solid var(--face-lo); background: var(--face-hi); border-radius: 3px; cursor: pointer; font-weight: 600; touch-action: none; user-select: none; -webkit-touch-callout: none; -webkit-user-select: none; }
 .bs-jog button:active { background: #d9d6cd; }
 .bs-jog button:disabled { opacity: .4; cursor: default; }
 .bs-side { display: grid; gap: 10px; grid-template-rows: 1fr auto; }
@@ -129,7 +128,12 @@
 .bsim:fullscreen { overflow: auto; border-radius: 0; margin: 0; }
 
 @media (max-width: 900px) {
-  .bs-fp { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bench" "act" "set" "plots" "arms" "side"; grid-template-rows: none; padding: 10px; }
+  /* one column: the buttons come right under the drawing, so the arms stay in sight while pressing */
+  .bs-fp { display: flex; flex-direction: column; gap: 10px; padding: 10px; }
+  .bs-bench { display: contents; }
+  .bs-stage { order: 1; } .bs-hint { order: 2; } .bs-act { order: 3; } .bs-vision { order: 4; }
+  .bs-set { order: 5; } .bs-plots { order: 6; } .bs-arms { order: 7; } .bs-side { order: 8; }
+  .bs-stage, .bs-hint, .bs-vision, .bs-plot { min-width: 0; max-width: 100%; } .bs-plots { grid-template-columns: minmax(0, 1fr); }
   .bs-res { padding: 0 10px 10px; }
   .bs-res dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bs-res div { border-bottom: 1px solid #d8d5cc; }
@@ -143,7 +147,34 @@
   .bs-res dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bs-vision { grid-template-columns: 124px 1fr; } .bs-vision canvas { width: 124px; height: 124px; }
   .bs-arms .opt { display: none; }
-  .bs-tabs { margin-inline-start: 0; } .bs-tabs button { padding: 5px 8px; }
+  .bs-tabs { order: 5; flex: 1 0 100%; margin: 0; } .bs-tabs button { flex: 1 1 auto; white-space: nowrap; padding: 5px 8px; }
+  .bs-arms th { white-space: normal; line-height: 1.2; } .bs-arms th, .bs-arms td { padding: 5px 6px; }
+  .bs-tag text { font-size: 17px; } .bs-tag .p { transform: translateY(3px); } .bs-tag .f { transform: translateY(6px); }
   .bs-btns { grid-template-columns: 1fr 1fr; } .bs-big.halt { grid-column: 1 / -1; }
   .bs-title .bs-badge { display: none; }
+}
+/* fingers need larger targets; 16px stops iOS from zooming when a list opens */
+@media (pointer: coarse), (max-width: 520px) {
+  .bs-ic { width: 44px; height: 40px; }
+  .bs-tabs button { min-height: 40px; } .bs-seg button { min-height: 38px; padding: 6px 11px; }
+  .bsim input[type="range"] { height: 38px; }
+  .bs-chk { min-height: 40px; } .bs-chk input { width: 22px; height: 22px; }
+  .bs-ph select { min-height: 38px; font-size: 16px; }
+  .bs-jog { gap: 8px; } .bs-jog button { width: 46px; height: 40px; }
+  .bs-demo, .bs-csv { min-height: 46px; }
+}
+@media (max-width: 350px) {
+  .bs-bar { gap: 6px; padding: 7px 8px; } .bs-seg button { padding: 6px 9px; }
+  .bs-arms table { font-size: .8rem; } .bs-arms th, .bs-arms td { padding: 5px 4px; } .bs-jog { gap: 5px; } .bs-jog button { width: 42px; }
+  .bs-vision { grid-template-columns: minmax(0, 1fr); } .bs-vision canvas { width: 100%; height: auto; aspect-ratio: 1; }
+}
+/* phone held sideways: drawing on the left, buttons beside it */
+@media (min-width: 521px) and (max-width: 960px) and (max-height: 500px) {
+  .bs-fp { display: grid; grid-template-areas: none; grid-template-columns: calc(100vh - 84px) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .bs-fp > *, .bs-bench > * { grid-area: auto; grid-column: 1 / -1; }
+  .bs-bench { display: contents; }
+  .bs-bench > .bs-stage { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .bs-bench > .bs-hint { grid-column: 2; grid-row: 1; } .bs-fp > .bs-act { grid-column: 2; grid-row: 2; }
+  .bs-stage { order: 1; } .bs-hint { order: 2; } .bs-act { order: 3; } .bs-vision { order: 4; } .bs-set { order: 5; } .bs-plots { order: 6; } .bs-arms { order: 7; } .bs-side { order: 8; }
+  .bs-tag text { font-size: 17px; } .bs-tag .p { transform: translateY(3px); } .bs-tag .f { transform: translateY(6px); }
 }
