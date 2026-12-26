@@ -24,7 +24,7 @@ en: {
   j_wd: 'WATCHDOG: no message from the VI for 3 s, STOP', j_abort: 'VI aborted, no more messages to the server', j_run: 'VI running', j_man: 'Manual move, arm {0}',
   e_busy: 'Refused: an action is already running. Wait or press STOP.', e_init: 'Refused: initial position not reached. Press 1 · Initial position first, then mount the specimen.', e_vi: 'The VI is not running. Press Run in the toolbar.',
   a_init: 'initial position started', a_test: 'test started', a_stop: 'stop in progress',
-  bdcap: 'The VI never talks to the drives. Every 200 ms it sends one line of text (ETAT) to a small Python server on the same PC and fills the panel with the JSON answer. The buttons send INITIALE, LANCER or ARRET. The server runs the test sequence, and stops the arms if the VI goes silent for 3 s.',
+  bdcap: 'This is the design of the VI, not yet built in LabVIEW. It never talks to the drives. Every 200 ms it sends one line of text (ETAT) to a small Python server on the same PC and fills the panel with the JSON answer. The buttons send INITIALE, LANCER or ARRET. The server runs the test sequence, and stops the arms if the VI goes silent for 3 s.',
   tcp: 'Messages on the TCP link', sim: 'simulation'
 },
 fr: {
@@ -51,7 +51,7 @@ fr: {
   j_wd: 'CHIEN DE GARDE : aucun message du VI depuis 3 s, ARRÊT', j_abort: 'VI interrompu, plus aucun message vers le serveur', j_run: 'VI en marche', j_man: 'Mouvement manuel, bras {0}',
   e_busy: 'Refusé : une action est déjà en cours. Attendez ou appuyez sur ARRÊT.', e_init: 'Refusé : position initiale non atteinte. D’abord 1 · Position initiale, puis montez l’éprouvette.', e_vi: 'Le VI ne tourne pas. Appuyez sur Lancer dans la barre d’outils.',
   a_init: 'position initiale lancée', a_test: 'essai lancé', a_stop: 'arrêt en cours',
-  bdcap: 'Le VI ne parle jamais aux variateurs. Toutes les 200 ms, il envoie une ligne de texte (ETAT) à un petit serveur Python sur le même PC et remplit la face-avant avec la réponse JSON. Les boutons envoient INITIALE, LANCER ou ARRET. Le serveur exécute la séquence d’essai, et arrête les bras si le VI se tait pendant 3 s.',
+  bdcap: 'Voici la conception du VI, pas encore construit dans LabVIEW. Il ne parle jamais aux variateurs. Toutes les 200 ms, il envoie une ligne de texte (ETAT) à un petit serveur Python sur le même PC et remplit la face-avant avec la réponse JSON. Les boutons envoient INITIALE, LANCER ou ARRET. Le serveur exécute la séquence d’essai, et arrête les bras si le VI se tait pendant 3 s.',
   tcp: 'Messages sur la liaison TCP', sim: 'simulation'
 },
 es: {
@@ -78,7 +78,7 @@ es: {
   j_wd: 'WATCHDOG: ningún mensaje del VI en 3 s, PARO', j_abort: 'VI abortado, ya no envía mensajes', j_run: 'VI en marcha', j_man: 'Movimiento manual, brazo {0}',
   e_busy: 'Rechazado: ya hay una acción en curso. Espere o pulse PARO.', e_init: 'Rechazado: posición inicial no alcanzada. Primero 1 · Posición inicial, luego monte la probeta.', e_vi: 'El VI no está en marcha. Pulse Ejecutar en la barra.',
   a_init: 'posición inicial en marcha', a_test: 'ensayo en marcha', a_stop: 'paro en curso',
-  bdcap: 'El VI nunca habla con los variadores. Cada 200 ms envía una línea de texto (ETAT) a un pequeño servidor Python en el mismo PC y rellena el panel con la respuesta JSON. Los botones envían INITIALE, LANCER o ARRET. El servidor ejecuta la secuencia de ensayo y detiene los brazos si el VI calla durante 3 s.',
+  bdcap: 'Este es el diseño del VI, aún no construido en LabVIEW. Nunca habla con los variadores. Cada 200 ms envía una línea de texto (ETAT) a un pequeño servidor Python en el mismo PC y rellena el panel con la respuesta JSON. Los botones envían INITIALE, LANCER o ARRET. El servidor ejecuta la secuencia de ensayo y detiene los brazos si el VI calla durante 3 s.',
   tcp: 'Mensajes en el enlace TCP', sim: 'simulación'
 },
 ja: {
@@ -105,7 +105,7 @@ ja: {
   j_wd: 'ウォッチドッグ：3秒間VIから通信なし、停止', j_abort: 'VI中断、サーバーへの通信なし', j_run: 'VI実行中', j_man: '手動操作 アーム{0}',
   e_busy: '拒否：別の動作を実行中です。待つか停止を押してください。', e_init: '拒否：初期位置に達していません。先に「1 · 初期位置へ」、次に試験片を取り付けます。', e_vi: 'VIが動いていません。ツールバーの実行を押してください。',
   a_init: '初期位置へ移動開始', a_test: '試験開始', a_stop: '停止処理中',
-  bdcap: 'VIがドライブと直接通信することはありません。200 msごとに1行のテキスト(ETAT)を同じPC上の小さなPythonサーバーへ送り、返ってきたJSONでパネルを更新します。ボタンはINITIALE、LANCER、ARRETを送ります。試験シーケンスはサーバーが実行し、VIが3秒間沈黙するとアームを停止します。',
+  bdcap: 'これはVIの設計図で、LabVIEWではまだ作成していません。VIがドライブと直接通信することはありません。200 msごとに1行のテキスト(ETAT)を同じPC上の小さなPythonサーバーへ送り、返ってきたJSONでパネルを更新します。ボタンはINITIALE、LANCER、ARRETを送ります。試験シーケンスはサーバーが実行し、VIが3秒間沈黙するとアームを停止します。',
   tcp: 'TCP通信の内容', sim: 'シミュレーション'
 },
 ar: {
@@ -132,7 +132,7 @@ ar: {
   j_wd: 'المراقب: لا رسائل من البرنامج منذ 3 ثوانٍ، إيقاف', j_abort: 'أُوقف البرنامج ولم يعد يرسل رسائل', j_run: 'البرنامج يعمل', j_man: 'حركة يدوية، الذراع {0}',
   e_busy: 'مرفوض: توجد عملية جارية. انتظر أو اضغط إيقاف.', e_init: 'مرفوض: لم يُبلغ الوضع الابتدائي. ابدأ به ثم ركّب العيّنة.', e_vi: 'البرنامج لا يعمل. اضغط زر التشغيل في شريط الأدوات.',
   a_init: 'بدأ الوضع الابتدائي', a_test: 'بدأ الاختبار', a_stop: 'الإيقاف جارٍ',
-  bdcap: 'لا يخاطب برنامج LabVIEW المحركات أبدًا. كل 200 ms يرسل سطرًا نصيًا واحدًا (ETAT) إلى خادم Python صغير على الحاسوب نفسه، ثم يملأ اللوحة من رد JSON. ترسل الأزرار INITIALE أو LANCER أو ARRET. الخادم هو الذي ينفّذ تسلسل الاختبار، ويوقف الأذرع إذا صمت البرنامج 3 ثوانٍ.',
+  bdcap: 'هذا تصميم البرنامج، ولم يُبنَ بعد في LabVIEW. وهو لا يخاطب المحركات أبدًا. كل 200 ms يرسل سطرًا نصيًا واحدًا (ETAT) إلى خادم Python صغير على الحاسوب نفسه، ثم يملأ اللوحة من رد JSON. ترسل الأزرار INITIALE أو LANCER أو ARRET. الخادم هو الذي ينفّذ تسلسل الاختبار، ويوقف الأذرع إذا صمت البرنامج 3 ثوانٍ.',
   tcp: 'الرسائل على وصلة TCP', sim: 'محاكاة'
 }
 };

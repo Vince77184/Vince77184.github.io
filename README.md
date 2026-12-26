@@ -14,6 +14,7 @@ Static site (HTML/CSS), served by GitHub Pages at https://vince77184.github.io
 Shown in the `#simulation` section of `projects/bench-biaxial*.html`. Plain JavaScript, no library, no build.
 
 - `sim/biaxial.js` — rig model, simulated text server (ETAT, INITIALE, LANCER, ARRET) and LabVIEW-style panel
+  (prototype: as of December 2026 the real VI is designed but not built, so the texts must not say it exists)
 - `sim/biaxial-text.js` — all texts, in the five languages
 - `sim/biaxial.css` — styles, all scoped under `.bsim`
 
